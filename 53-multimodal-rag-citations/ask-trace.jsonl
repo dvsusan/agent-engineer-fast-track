@@ -1,0 +1,5 @@
+{"event": "query_started", "query_id": "Q-custom", "question": "去年未报销的机票多少钱？"}
+{"event": "retrieval_completed", "query_id": "Q-custom", "intent": "amount", "top": [{"unit_id": "invoice.total", "label": "含税总额", "score": 2.1249, "page": 1, "region_type": "amount_region"}, {"unit_id": "invoice.subtotal", "label": "小计", "score": 0.7, "page": 1, "region_type": "amount_region"}, {"unit_id": "invoice.tax", "label": "税额", "score": 0.7, "page": 1, "region_type": "amount_region"}], "matched_specific_terms": []}
+{"event": "evidence_gate_rejected", "query_id": "Q-custom", "specific_terms": ["去年", "年未", "报销", "未报", "机票", "的机", "票多", "销的"]}
+{"event": "answer_refused", "query_id": "Q-custom", "top_score": 2.124878960240724}
+{"event": "answer_composed", "query_id": "Q-custom", "status": "refused", "citation_count": 0}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<rect width="960" height="540" fill="#F8FAFC"/>
+<rect x="24" y="24" width="912" height="492" rx="20" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="56" y="70" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#0F172A">差旅费用分类图</text>
+<text x="56" y="101" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#475569">总费用 2270.00 CNY</text>
+<line x1="92" y1="454" x2="916" y2="454" stroke="#94A3B8"/>
+<rect x="92.0" y="120.0" width="185.0" height="334.0" rx="9" fill="#2563EB"/>
+<text x="184.5" y="108.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#0F172A">770.00</text>
+<text x="184.5" y="484" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#334155">交通</text>
+<rect x="305.0" y="167.7" width="185.0" height="286.3" rx="9" fill="#16A34A"/>
+<text x="397.5" y="155.7" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#0F172A">660.00</text>
+<text x="397.5" y="484" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#334155">餐饮</text>
+<rect x="518.0" y="159.0" width="185.0" height="295.0" rx="9" fill="#D97706"/>
+<text x="610.5" y="147.0" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#0F172A">680.00</text>
+<text x="610.5" y="484" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#334155">住宿</text>
+<rect x="731.0" y="384.6" width="185.0" height="69.4" rx="9" fill="#64748B"/>
+<text x="823.5" y="372.6" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#0F172A">160.00</text>
+<text x="823.5" y="484" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#334155">门票</text>
+<text x="56" y="492" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#64748B">数据源：expenses.csv · 由受控 Python 沙箱生成</text>
+</svg>

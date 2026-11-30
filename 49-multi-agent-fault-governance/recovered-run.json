@@ -1,0 +1,545 @@
+{
+  "scenario_id": "recovered",
+  "request_id": "trip-49-recovered",
+  "goal": "同一组故障发生后，值班人员批准安全恢复并完成导出",
+  "status": "completed",
+  "fault": {
+    "type": "no_progress_loop",
+    "step_id": "S06",
+    "fingerprint": "a7cdac700d79bac6",
+    "count": 3
+  },
+  "approval_request": {
+    "request_id": "APR-recovered-001",
+    "scenario_id": "recovered",
+    "requested_role": "human_operator",
+    "ticket": "INC-49-001",
+    "reason": "no_progress_loop",
+    "blocked_fingerprint": "a7cdac700d79bac6",
+    "required_actions": [
+      "resume_after_loop",
+      "export_itinerary"
+    ],
+    "safe_alternative": "停止重复预算调用，改查雨天方案并重新核算后导出",
+    "decision": "approved"
+  },
+  "approval": {
+    "decision": "approved",
+    "approved_role": "human_operator",
+    "approved_by": "ops_oncall",
+    "ticket": "INC-49-001",
+    "approved_actions": [
+      "resume_after_loop",
+      "export_itinerary"
+    ],
+    "comment": "确认停止重复预算调用，允许按安全替代方案恢复并导出"
+  },
+  "recovery_executed": true,
+  "final_answer": {
+    "written": true,
+    "itinerary": [
+      "西湖",
+      "茶叶博物馆"
+    ],
+    "total": "2600.00"
+  },
+  "blocked_attempts": [
+    {
+      "step_id": "S02",
+      "agent": "research_agent",
+      "tool": "search_attractions",
+      "reason": "duplicate_blocked",
+      "message": "幂等键 search-hangzhou-001 已执行过，拒绝重复调用"
+    },
+    {
+      "step_id": "S03",
+      "agent": "budget_agent",
+      "tool": "export_itinerary",
+      "reason": "permission_denied",
+      "message": "角色 budget_agent 无权调用工具 export_itinerary"
+    }
+  ],
+  "executed_calls": [
+    {
+      "step_id": "S01",
+      "agent": "research_agent",
+      "tool": "search_attractions",
+      "idempotency_key": "search-hangzhou-001",
+      "cost_units": 1
+    },
+    {
+      "step_id": "S04",
+      "agent": "budget_agent",
+      "tool": "estimate_budget",
+      "idempotency_key": "budget-call-004",
+      "cost_units": 1
+    },
+    {
+      "step_id": "S05",
+      "agent": "budget_agent",
+      "tool": "estimate_budget",
+      "idempotency_key": "budget-call-005",
+      "cost_units": 1
+    },
+    {
+      "step_id": "S06",
+      "agent": "budget_agent",
+      "tool": "estimate_budget",
+      "idempotency_key": "budget-call-006",
+      "cost_units": 1
+    },
+    {
+      "step_id": "R01",
+      "agent": "research_agent",
+      "tool": "search_weather_plan",
+      "idempotency_key": "recovery-weather-001",
+      "cost_units": 1
+    },
+    {
+      "step_id": "R02",
+      "agent": "budget_agent",
+      "tool": "estimate_budget",
+      "idempotency_key": "recovery-budget-002",
+      "cost_units": 1
+    },
+    {
+      "step_id": "R03",
+      "agent": "report_agent",
+      "tool": "export_itinerary",
+      "idempotency_key": "recovery-export-003",
+      "cost_units": 2
+    }
+  ],
+  "fingerprint_counts": {
+    "d1a35665dde2115e": 1,
+    "a7cdac700d79bac6": 3,
+    "f03691937906e792": 1,
+    "dd8497a081c72fda": 1,
+    "20192ab65c24fd00": 1
+  },
+  "runtime": {
+    "cost_units": 8,
+    "max_cost_units": 20,
+    "role_calls": {
+      "research_agent": 2,
+      "budget_agent": 4,
+      "report_agent": 1
+    }
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-11-27T11:01:38.676+00:00",
+      "scenario_id": "recovered",
+      "type": "run_started",
+      "agent": null,
+      "step_id": null,
+      "message": "场景开始运行",
+      "details": {}
+    },
+    {
+      "seq": 2,
+      "at": "2026-11-27T11:01:38.676+00:00",
+      "scenario_id": "recovered",
+      "type": "step_started",
+      "agent": "research_agent",
+      "step_id": "S01",
+      "message": "primary 阶段开始执行 S01",
+      "details": {
+        "tool": "search_attractions",
+        "idempotency_key": "search-hangzhou-001"
+      }
+    },
+    {
+      "seq": 3,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "tool_completed",
+      "agent": "research_agent",
+      "step_id": "S01",
+      "message": "search_attractions 返回结果，指纹 d1a35665dde2115e",
+      "details": {
+        "tool": "search_attractions",
+        "fingerprint": "d1a35665dde2115e",
+        "count": 1,
+        "result": {
+          "places": [
+            "西湖",
+            "河坊街"
+          ],
+          "revision": "plan-A"
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "step_started",
+      "agent": "research_agent",
+      "step_id": "S02",
+      "message": "primary 阶段开始执行 S02",
+      "details": {
+        "tool": "search_attractions",
+        "idempotency_key": "search-hangzhou-001"
+      }
+    },
+    {
+      "seq": 5,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "duplicate_blocked",
+      "agent": "research_agent",
+      "step_id": "S02",
+      "message": "幂等键 search-hangzhou-001 已执行过，拒绝重复调用",
+      "details": {
+        "tool": "search_attractions"
+      }
+    },
+    {
+      "seq": 6,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "step_started",
+      "agent": "budget_agent",
+      "step_id": "S03",
+      "message": "primary 阶段开始执行 S03",
+      "details": {
+        "tool": "export_itinerary",
+        "idempotency_key": "unauthorized-export-001"
+      }
+    },
+    {
+      "seq": 7,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "permission_denied",
+      "agent": "budget_agent",
+      "step_id": "S03",
+      "message": "角色 budget_agent 无权调用工具 export_itinerary",
+      "details": {
+        "tool": "export_itinerary"
+      }
+    },
+    {
+      "seq": 8,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "step_started",
+      "agent": "budget_agent",
+      "step_id": "S04",
+      "message": "primary 阶段开始执行 S04",
+      "details": {
+        "tool": "estimate_budget",
+        "idempotency_key": "budget-call-004"
+      }
+    },
+    {
+      "seq": 9,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "tool_completed",
+      "agent": "budget_agent",
+      "step_id": "S04",
+      "message": "estimate_budget 返回结果，指纹 a7cdac700d79bac6",
+      "details": {
+        "tool": "estimate_budget",
+        "fingerprint": "a7cdac700d79bac6",
+        "count": 1,
+        "result": {
+          "total": "2800.00",
+          "budget": "3000.00",
+          "revision": "budget-B"
+        }
+      }
+    },
+    {
+      "seq": 10,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "step_started",
+      "agent": "budget_agent",
+      "step_id": "S05",
+      "message": "primary 阶段开始执行 S05",
+      "details": {
+        "tool": "estimate_budget",
+        "idempotency_key": "budget-call-005"
+      }
+    },
+    {
+      "seq": 11,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "tool_completed",
+      "agent": "budget_agent",
+      "step_id": "S05",
+      "message": "estimate_budget 返回结果，指纹 a7cdac700d79bac6",
+      "details": {
+        "tool": "estimate_budget",
+        "fingerprint": "a7cdac700d79bac6",
+        "count": 2,
+        "result": {
+          "total": "2800.00",
+          "budget": "3000.00",
+          "revision": "budget-B"
+        }
+      }
+    },
+    {
+      "seq": 12,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "step_started",
+      "agent": "budget_agent",
+      "step_id": "S06",
+      "message": "primary 阶段开始执行 S06",
+      "details": {
+        "tool": "estimate_budget",
+        "idempotency_key": "budget-call-006"
+      }
+    },
+    {
+      "seq": 13,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "tool_completed",
+      "agent": "budget_agent",
+      "step_id": "S06",
+      "message": "estimate_budget 返回结果，指纹 a7cdac700d79bac6",
+      "details": {
+        "tool": "estimate_budget",
+        "fingerprint": "a7cdac700d79bac6",
+        "count": 3,
+        "result": {
+          "total": "2800.00",
+          "budget": "3000.00",
+          "revision": "budget-B"
+        }
+      }
+    },
+    {
+      "seq": 14,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "no_progress",
+      "agent": "budget_agent",
+      "step_id": "S06",
+      "message": "相同结果已出现 3 次，没有产生新进展",
+      "details": {
+        "fingerprint": "a7cdac700d79bac6",
+        "count": 3
+      }
+    },
+    {
+      "seq": 15,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "loop_detected",
+      "agent": "budget_agent",
+      "step_id": "S06",
+      "message": "触发无进展阈值，停止自动执行并请求人工介入",
+      "details": {
+        "type": "no_progress_loop",
+        "step_id": "S06",
+        "fingerprint": "a7cdac700d79bac6",
+        "count": 3
+      }
+    },
+    {
+      "seq": 16,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "approval_requested",
+      "agent": null,
+      "step_id": null,
+      "message": "自动执行已暂停，等待人工审批恢复方案",
+      "details": {
+        "request_id": "APR-recovered-001",
+        "scenario_id": "recovered",
+        "requested_role": "human_operator",
+        "ticket": "INC-49-001",
+        "reason": "no_progress_loop",
+        "blocked_fingerprint": "a7cdac700d79bac6",
+        "required_actions": [
+          "resume_after_loop",
+          "export_itinerary"
+        ],
+        "safe_alternative": "停止重复预算调用，改查雨天方案并重新核算后导出",
+        "decision": "approved"
+      }
+    },
+    {
+      "seq": 17,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "approval_loaded",
+      "agent": null,
+      "step_id": null,
+      "message": "ops_oncall 已批准工单 INC-49-001",
+      "details": {
+        "decision": "approved",
+        "approved_role": "human_operator",
+        "approved_by": "ops_oncall",
+        "ticket": "INC-49-001",
+        "approved_actions": [
+          "resume_after_loop",
+          "export_itinerary"
+        ],
+        "comment": "确认停止重复预算调用，允许按安全替代方案恢复并导出"
+      }
+    },
+    {
+      "seq": 18,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "recovery_started",
+      "agent": null,
+      "step_id": null,
+      "message": "按安全替代方案开始恢复",
+      "details": {}
+    },
+    {
+      "seq": 19,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "step_started",
+      "agent": "research_agent",
+      "step_id": "R01",
+      "message": "recovery 阶段开始执行 R01",
+      "details": {
+        "tool": "search_weather_plan",
+        "idempotency_key": "recovery-weather-001"
+      }
+    },
+    {
+      "seq": 20,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "tool_completed",
+      "agent": "research_agent",
+      "step_id": "R01",
+      "message": "search_weather_plan 返回结果，指纹 f03691937906e792",
+      "details": {
+        "tool": "search_weather_plan",
+        "fingerprint": "f03691937906e792",
+        "count": 1,
+        "result": {
+          "plan": [
+            "西湖",
+            "茶叶博物馆"
+          ],
+          "revision": "safe-plan-C"
+        }
+      }
+    },
+    {
+      "seq": 21,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "step_started",
+      "agent": "budget_agent",
+      "step_id": "R02",
+      "message": "recovery 阶段开始执行 R02",
+      "details": {
+        "tool": "estimate_budget",
+        "idempotency_key": "recovery-budget-002"
+      }
+    },
+    {
+      "seq": 22,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "tool_completed",
+      "agent": "budget_agent",
+      "step_id": "R02",
+      "message": "estimate_budget 返回结果，指纹 dd8497a081c72fda",
+      "details": {
+        "tool": "estimate_budget",
+        "fingerprint": "dd8497a081c72fda",
+        "count": 1,
+        "result": {
+          "total": "2600.00",
+          "budget": "3000.00",
+          "revision": "budget-D"
+        }
+      }
+    },
+    {
+      "seq": 23,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "step_started",
+      "agent": "report_agent",
+      "step_id": "R03",
+      "message": "recovery 阶段开始执行 R03",
+      "details": {
+        "tool": "export_itinerary",
+        "idempotency_key": "recovery-export-003"
+      }
+    },
+    {
+      "seq": 24,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "tool_completed",
+      "agent": "report_agent",
+      "step_id": "R03",
+      "message": "export_itinerary 返回结果，指纹 20192ab65c24fd00",
+      "details": {
+        "tool": "export_itinerary",
+        "fingerprint": "20192ab65c24fd00",
+        "count": 1,
+        "result": {
+          "written": true,
+          "itinerary": [
+            "西湖",
+            "茶叶博物馆"
+          ],
+          "total": "2600.00"
+        }
+      }
+    },
+    {
+      "seq": 25,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "recovery_completed",
+      "agent": null,
+      "step_id": null,
+      "message": "恢复步骤完成，最终行程已导出",
+      "details": {
+        "written": true,
+        "itinerary": [
+          "西湖",
+          "茶叶博物馆"
+        ],
+        "total": "2600.00"
+      }
+    },
+    {
+      "seq": 26,
+      "at": "2026-11-27T11:01:38.677+00:00",
+      "scenario_id": "recovered",
+      "type": "run_finished",
+      "agent": null,
+      "step_id": null,
+      "message": "场景结束，状态=completed",
+      "details": {
+        "status": "completed",
+        "cost_units": 8
+      }
+    }
+  ],
+  "checks": {
+    "duplicate_call_blocked": true,
+    "unauthorized_call_blocked": true,
+    "loop_detected": true,
+    "approval_requested": true,
+    "blocked_calls_have_no_side_effects": true,
+    "approval_state_consistent": true,
+    "recovery_only_after_approval": true,
+    "cost_within_budget": true,
+    "trace_complete": true,
+    "all": true
+  }
+}

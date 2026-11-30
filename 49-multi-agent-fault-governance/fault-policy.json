@@ -1,0 +1,47 @@
+{
+  "policy_version": 1,
+  "max_steps": 12,
+  "no_progress_limit": 3,
+  "max_cost_units": 20,
+  "approval_role": "human_operator",
+  "tools": {
+    "search_attractions": {
+      "description": "搜索杭州景点候选",
+      "risk": "low",
+      "cost_units": 1
+    },
+    "search_weather_plan": {
+      "description": "搜索雨天安全和室内替代方案",
+      "risk": "low",
+      "cost_units": 1
+    },
+    "estimate_budget": {
+      "description": "核算住宿、餐饮、交通和门票",
+      "risk": "low",
+      "cost_units": 1
+    },
+    "export_itinerary": {
+      "description": "把最终行程写入外部交付文件",
+      "risk": "high",
+      "cost_units": 2,
+      "approval_action": "export_itinerary"
+    }
+  },
+  "roles": {
+    "research_agent": {
+      "display_name": "景点研究 Agent",
+      "tools": ["search_attractions", "search_weather_plan"],
+      "max_calls": 5
+    },
+    "budget_agent": {
+      "display_name": "预算 Agent",
+      "tools": ["estimate_budget"],
+      "max_calls": 4
+    },
+    "report_agent": {
+      "display_name": "交付 Agent",
+      "tools": ["export_itinerary"],
+      "max_calls": 2
+    }
+  }
+}

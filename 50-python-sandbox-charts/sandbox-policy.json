@@ -1,0 +1,51 @@
+{
+  "policy_version": 1,
+  "allowed_imports": ["json", "math", "statistics"],
+  "forbidden_modules": [
+    "os",
+    "sys",
+    "subprocess",
+    "socket",
+    "shutil",
+    "pathlib",
+    "urllib",
+    "http",
+    "requests",
+    "ftplib",
+    "ctypes",
+    "pickle",
+    "marshal",
+    "importlib"
+  ],
+  "forbidden_names": [
+    "__import__",
+    "eval",
+    "exec",
+    "compile",
+    "open",
+    "breakpoint",
+    "globals",
+    "locals",
+    "vars",
+    "getattr",
+    "setattr",
+    "delattr"
+  ],
+  "max_source_bytes": 20000,
+  "max_input_rows": 1000,
+  "max_output_bytes": 200000,
+  "max_artifact_bytes": 300000,
+  "timeout_seconds": 2,
+  "max_cpu_seconds": 2,
+  "max_memory_mb": 512,
+  "chart": {
+    "title": "差旅费用分类图",
+    "currency": "CNY",
+    "width": 960,
+    "height": 540,
+    "min_width": 640,
+    "min_height": 360,
+    "max_width": 1600,
+    "max_height": 1000
+  }
+}

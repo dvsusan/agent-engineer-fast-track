@@ -1,0 +1,13 @@
+{"seq": 1, "at": "2026-11-27T02:41:40.668+00:00", "agent": "place_agent", "type": "started", "revision": 0, "message": "景点编排 Agent 开始工作"}
+{"seq": 2, "at": "2026-11-27T02:41:40.669+00:00", "agent": "budget_agent", "type": "started", "revision": 0, "message": "预算 Agent 开始工作"}
+{"seq": 3, "at": "2026-11-27T02:41:40.669+00:00", "agent": "safety_agent", "type": "started", "revision": 0, "message": "天气与安全 Agent 开始工作"}
+{"seq": 4, "at": "2026-11-27T02:41:40.677+00:00", "agent": "place_agent", "type": "proposal_committed", "revision": 1, "message": "提案写入共享状态：plan"}
+{"seq": 5, "at": "2026-11-27T02:41:40.679+00:00", "agent": "place_agent", "type": "finished", "revision": 1, "message": "景点编排 Agent 提交成功，版本=1"}
+{"seq": 6, "at": "2026-11-27T02:41:40.685+00:00", "agent": "budget_agent", "type": "state_conflict", "revision": 1, "message": "期望版本 0，实际版本 1"}
+{"seq": 7, "at": "2026-11-27T02:41:40.685+00:00", "agent": "budget_agent", "type": "retry", "revision": 1, "message": "budget_agent 使用过期版本 0，当前版本 1；追加 1 个工作单位后重读版本"}
+{"seq": 8, "at": "2026-11-27T02:41:40.685+00:00", "agent": "budget_agent", "type": "proposal_committed", "revision": 2, "message": "提案写入共享状态：budget"}
+{"seq": 9, "at": "2026-11-27T02:41:40.685+00:00", "agent": "budget_agent", "type": "finished", "revision": 2, "message": "预算 Agent 提交成功，版本=2"}
+{"seq": 10, "at": "2026-11-27T02:41:40.704+00:00", "agent": "safety_agent", "type": "state_conflict", "revision": 2, "message": "期望版本 0，实际版本 2"}
+{"seq": 11, "at": "2026-11-27T02:41:40.704+00:00", "agent": "safety_agent", "type": "retry", "revision": 2, "message": "safety_agent 使用过期版本 0，当前版本 2；追加 1 个工作单位后重读版本"}
+{"seq": 12, "at": "2026-11-27T02:41:40.704+00:00", "agent": "safety_agent", "type": "proposal_committed", "revision": 3, "message": "提案写入共享状态：safety"}
+{"seq": 13, "at": "2026-11-27T02:41:40.704+00:00", "agent": "safety_agent", "type": "finished", "revision": 3, "message": "天气与安全 Agent 提交成功，版本=3"}

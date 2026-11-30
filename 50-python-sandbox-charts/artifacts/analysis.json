@@ -1,0 +1,41 @@
+{
+  "currency": "CNY",
+  "total": 2270.0,
+  "categories": [
+    {
+      "name": "交通",
+      "amount": 770.0
+    },
+    {
+      "name": "餐饮",
+      "amount": 660.0
+    },
+    {
+      "name": "住宿",
+      "amount": 680.0
+    },
+    {
+      "name": "门票",
+      "amount": 160.0
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-11-20",
+      "amount": 500.0
+    },
+    {
+      "date": "2026-11-21",
+      "amount": 900.0
+    },
+    {
+      "date": "2026-11-22",
+      "amount": 420.0
+    },
+    {
+      "date": "2026-11-23",
+      "amount": 450.0
+    }
+  ],
+  "record_count": 7
+}

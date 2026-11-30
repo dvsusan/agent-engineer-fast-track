@@ -1,0 +1,17 @@
+{"ts": "2026-11-29T01:58:07Z", "event": "server_started", "principal": "alice", "transport": "stdio"}
+{"ts": "2026-11-29T01:58:07Z", "event": "session_initialized", "principal": "alice", "protocol_version": "2025-06-18"}
+{"ts": "2026-11-29T01:58:07Z", "event": "notification_received", "principal": "alice", "method": "notifications/initialized"}
+{"ts": "2026-11-29T01:58:07Z", "event": "tools_listed", "principal": "alice", "tool_count": 4}
+{"ts": "2026-11-29T01:58:07Z", "event": "tool_completed", "principal": "alice", "tool": "policy.search"}
+{"ts": "2026-11-29T01:58:07Z", "event": "tool_completed", "principal": "alice", "tool": "expense.query", "expense_id": "EXP-1001"}
+{"ts": "2026-11-29T01:58:07Z", "event": "server_started", "principal": "bob", "transport": "stdio"}
+{"ts": "2026-11-29T01:58:07Z", "event": "session_initialized", "principal": "bob", "protocol_version": "2025-06-18"}
+{"ts": "2026-11-29T01:58:07Z", "event": "notification_received", "principal": "bob", "method": "notifications/initialized"}
+{"ts": "2026-11-29T01:58:07Z", "event": "tool_rejected", "principal": "bob", "tool": "expense.query", "code": "resource_scope_denied", "expense_id": "EXP-1001"}
+{"ts": "2026-11-29T01:58:07Z", "event": "export_written", "principal": "alice", "tool": "report.export", "approval_id": "APR-51-79282B", "path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/51-mcp-tool-ecosystem/exports/expense-report-2026-11.json", "expense_count": 1}
+{"ts": "2026-11-29T01:58:07Z", "event": "tool_rejected", "principal": "alice", "tool": "report.export", "code": "approval_replayed", "approval_id": "APR-51-79282B"}
+{"ts": "2026-11-29T01:58:07Z", "event": "server_started", "principal": null, "transport": "stdio"}
+{"ts": "2026-11-29T01:58:07Z", "event": "auth_denied", "principal": null, "method": "initialize"}
+{"ts": "2026-11-29T01:58:07Z", "event": "server_stopped", "principal": null}
+{"ts": "2026-11-29T01:58:07Z", "event": "server_stopped", "principal": "bob"}
+{"ts": "2026-11-29T01:58:07Z", "event": "server_stopped", "principal": "alice"}

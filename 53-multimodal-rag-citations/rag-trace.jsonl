@@ -1,0 +1,22 @@
+{"event": "index_built", "unit_count": 15, "page_count": 2, "average_length": 10.9333}
+{"event": "query_started", "query_id": "Q1", "question": "发票上的含税总额是多少？"}
+{"event": "retrieval_completed", "query_id": "Q1", "intent": "amount", "top": [{"unit_id": "invoice.total", "label": "含税总额", "score": 5.7307, "page": 1, "region_type": "amount_region"}, {"unit_id": "invoice.subtotal", "label": "小计", "score": 1.904, "page": 1, "region_type": "amount_region"}, {"unit_id": "invoice.tax", "label": "税额", "score": 1.904, "page": 1, "region_type": "amount_region"}], "matched_specific_terms": ["发票", "含税", "总额", "税总"]}
+{"event": "answer_composed", "query_id": "Q1", "status": "answered", "citation_count": 1}
+{"event": "query_started", "query_id": "Q2", "question": "住宿和餐饮一共多少钱？"}
+{"event": "retrieval_completed", "query_id": "Q2", "intent": "sum", "top": [{"unit_id": "report.table.hotel", "label": "费用表-HOTEL", "score": 3.0676, "page": 2, "region_type": "table_region"}, {"unit_id": "report.table.meals", "label": "费用表-MEALS", "score": 3.0676, "page": 2, "region_type": "table_region"}, {"unit_id": "invoice.total", "label": "含税总额", "score": 1.4249, "page": 1, "region_type": "amount_region"}], "matched_specific_terms": ["住宿"]}
+{"event": "answer_composed", "query_id": "Q2", "status": "answered", "citation_count": 2}
+{"event": "query_started", "query_id": "Q3", "question": "报表利润是多少？"}
+{"event": "retrieval_completed", "query_id": "Q3", "intent": "amount", "top": [{"unit_id": "report.profit", "label": "利润", "score": 4.5791, "page": 2, "region_type": "amount_region"}, {"unit_id": "report.revenue", "label": "收入", "score": 1.7547, "page": 2, "region_type": "amount_region"}, {"unit_id": "report.expense", "label": "费用", "score": 1.7194, "page": 2, "region_type": "amount_region"}], "matched_specific_terms": ["利润", "报表"]}
+{"event": "answer_composed", "query_id": "Q3", "status": "answered", "citation_count": 1}
+{"event": "query_started", "query_id": "Q4", "question": "含税总额在图片的哪个区域？"}
+{"event": "retrieval_completed", "query_id": "Q4", "intent": "locate", "top": [{"unit_id": "invoice.total", "label": "含税总额", "score": 4.4746, "page": 1, "region_type": "amount_region"}, {"unit_id": "invoice.invoice_no", "label": "发票编号", "score": 0.2, "page": 1, "region_type": "identity_region"}, {"unit_id": "invoice.issue_date", "label": "开票日期", "score": 0.2, "page": 1, "region_type": "date_region"}], "matched_specific_terms": ["含税", "总额", "税总"]}
+{"event": "answer_composed", "query_id": "Q4", "status": "answered", "citation_count": 1}
+{"event": "query_started", "query_id": "Q5", "question": "哪些字段需要人工复核？"}
+{"event": "retrieval_completed", "query_id": "Q5", "intent": "review", "top": [{"unit_id": "invoice.total", "label": "含税总额", "score": 6.2746, "page": 1, "region_type": "amount_region"}, {"unit_id": "invoice.invoice_no", "label": "发票编号", "score": 0.0, "page": 1, "region_type": "identity_region"}, {"unit_id": "invoice.issue_date", "label": "开票日期", "score": 0.0, "page": 1, "region_type": "date_region"}], "matched_specific_terms": ["人工", "复核", "工复"]}
+{"event": "answer_composed", "query_id": "Q5", "status": "answered", "citation_count": 1}
+{"event": "query_started", "query_id": "Q6", "question": "去年未报销的机票多少钱？"}
+{"event": "retrieval_completed", "query_id": "Q6", "intent": "amount", "top": [{"unit_id": "invoice.total", "label": "含税总额", "score": 2.1249, "page": 1, "region_type": "amount_region"}, {"unit_id": "invoice.subtotal", "label": "小计", "score": 0.7, "page": 1, "region_type": "amount_region"}, {"unit_id": "invoice.tax", "label": "税额", "score": 0.7, "page": 1, "region_type": "amount_region"}], "matched_specific_terms": []}
+{"event": "evidence_gate_rejected", "query_id": "Q6", "specific_terms": ["去年", "年未", "报销", "未报", "机票", "的机", "票多", "销的"]}
+{"event": "answer_refused", "query_id": "Q6", "top_score": 2.124878960240724}
+{"event": "answer_composed", "query_id": "Q6", "status": "refused", "citation_count": 0}
+{"event": "report_written", "report": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/53-multimodal-rag-citations/rag-report.json", "checks": {"evidence_cards_indexed": true, "two_pages_indexed": true, "q1_invoice_total": true, "q2_table_sum": true, "q3_report_profit": true, "q4_visual_region": true, "q5_review_disclosure": true, "q6_refusal": true, "answered_answers_have_citations": true, "refused_answers_have_no_citations": true, "citation_ids_unique": true, "citation_geometry_valid": true, "trace_written": true, "all": true}}

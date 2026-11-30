@@ -1,0 +1,31 @@
+{
+  "policy_version": 1,
+  "max_parallel_agents": 3,
+  "max_work_units": 12,
+  "retry_cost_units": 1,
+  "max_events": 32,
+  "max_retries": 2,
+  "rain_threshold": 0.5,
+  "arbitration_priority": ["safety", "budget", "preference"],
+  "slots": ["day1_am", "day1_pm", "day2_am", "day2_pm"],
+  "roles": {
+    "place_agent": {
+      "display_name": "景点编排 Agent",
+      "base_units": 2,
+      "max_units": 4,
+      "delay_ms": 5
+    },
+    "budget_agent": {
+      "display_name": "预算 Agent",
+      "base_units": 3,
+      "max_units": 5,
+      "delay_ms": 15
+    },
+    "safety_agent": {
+      "display_name": "天气与安全 Agent",
+      "base_units": 2,
+      "max_units": 5,
+      "delay_ms": 25
+    }
+  }
+}

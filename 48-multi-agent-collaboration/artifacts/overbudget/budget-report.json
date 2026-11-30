@@ -1,0 +1,47 @@
+{
+  "max_work_units": 12,
+  "used_units": 9,
+  "remaining_units": 3,
+  "agent_used": {
+    "place_agent": 2,
+    "budget_agent": 4,
+    "safety_agent": 3
+  },
+  "agent_limits": {
+    "place_agent": 4,
+    "budget_agent": 5,
+    "safety_agent": 5
+  },
+  "charges": [
+    {
+      "agent": "place_agent",
+      "units": 2,
+      "reason": "base",
+      "total_after_charge": 2
+    },
+    {
+      "agent": "budget_agent",
+      "units": 3,
+      "reason": "base",
+      "total_after_charge": 5
+    },
+    {
+      "agent": "safety_agent",
+      "units": 2,
+      "reason": "base",
+      "total_after_charge": 7
+    },
+    {
+      "agent": "budget_agent",
+      "units": 1,
+      "reason": "retry-1",
+      "total_after_charge": 8
+    },
+    {
+      "agent": "safety_agent",
+      "units": 1,
+      "reason": "retry-1",
+      "total_after_charge": 9
+    }
+  ]
+}

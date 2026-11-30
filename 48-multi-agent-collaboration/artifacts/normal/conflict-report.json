@@ -1,0 +1,15 @@
+{
+  "conflict_id": "C001",
+  "type": "weather_vs_preference",
+  "slot": "day2_am",
+  "winner": "safety",
+  "loser": "preference",
+  "from": "jiuxi",
+  "to": "tea_museum",
+  "reason": "day2_am 雨概率 0.80，九溪烟树不适合雨天",
+  "candidates": [
+    "jiuxi",
+    "tea_museum"
+  ],
+  "status": "resolved"
+}

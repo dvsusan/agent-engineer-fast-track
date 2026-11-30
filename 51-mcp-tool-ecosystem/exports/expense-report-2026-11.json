@@ -1,0 +1,21 @@
+{
+  "report_id": "report:expense-2026-11",
+  "generated_at": "2026-11-29T01:58:07Z",
+  "principal": "alice",
+  "approval_id": "APR-51-79282B",
+  "approver": "ops_oncall",
+  "ticket": "INC-51-001",
+  "expense_count": 1,
+  "total": "1280.00",
+  "expenses": {
+    "EXP-1001": {
+      "owner": "alice",
+      "amount": "1280.00",
+      "category": "住宿",
+      "city": "杭州",
+      "status": "pending_review",
+      "invoice": "INV-2026-1001",
+      "submitted_at": "2026-11-20"
+    }
+  }
+}

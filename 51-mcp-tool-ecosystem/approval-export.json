@@ -1,0 +1,12 @@
+{
+  "approval_id": "APR-51-79282B",
+  "approver": "ops_oncall",
+  "ticket": "INC-51-001",
+  "principal": "alice",
+  "tool": "report.export",
+  "resource": "report:expense-2026-11",
+  "issued_at": "2026-11-29T01:57:14Z",
+  "expires_at": "2026-11-30T01:57:14Z",
+  "nonce": "275afef06b073878ab8ccab1",
+  "signature": "dedbff815b6c1d435632172cdea7e6782031ff10e5b4678950a1b37c3261d2db"
+}

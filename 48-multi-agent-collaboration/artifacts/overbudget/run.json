@@ -1,0 +1,636 @@
+{
+  "report_version": 1,
+  "generated_at": "2026-11-27T02:41:41.173+00:00",
+  "scenario": "overbudget",
+  "request": {
+    "request_id": "overbudget",
+    "user_id": "bob",
+    "prompt": "周末去杭州两天，两个人，喜欢拍照和美食，预算只有 1000 元，雨天要有备选。",
+    "days": 2,
+    "travelers": 2,
+    "budget": "1000.00",
+    "interests": [
+      "拍照",
+      "美食"
+    ],
+    "constraints": [
+      "轻松",
+      "雨天有备选"
+    ]
+  },
+  "specialists": [
+    {
+      "agent": "place_agent",
+      "status": "completed",
+      "proposal": {
+        "kind": "plan",
+        "plan": [
+          {
+            "slot": "day1_am",
+            "place_id": "hefang",
+            "name": "河坊街与南宋御街",
+            "tags": [
+              "美食",
+              "拍照",
+              "街区"
+            ],
+            "duration_hours": 2,
+            "ticket_per_person": "0.00",
+            "indoor": false,
+            "weather_sensitive": false
+          },
+          {
+            "slot": "day1_pm",
+            "place_id": "quyuan",
+            "name": "曲院风荷与苏堤北段",
+            "tags": [
+              "拍照",
+              "散步",
+              "户外"
+            ],
+            "duration_hours": 2,
+            "ticket_per_person": "0.00",
+            "indoor": false,
+            "weather_sensitive": false
+          },
+          {
+            "slot": "day2_am",
+            "place_id": "jiuxi",
+            "name": "九溪烟树",
+            "tags": [
+              "拍照",
+              "轻徒步",
+              "户外"
+            ],
+            "duration_hours": 3,
+            "ticket_per_person": "0.00",
+            "indoor": false,
+            "weather_sensitive": true
+          },
+          {
+            "slot": "day2_pm",
+            "place_id": "boat",
+            "name": "西湖手划船体验",
+            "tags": [
+              "拍照",
+              "体验",
+              "户外"
+            ],
+            "duration_hours": 1.5,
+            "ticket_per_person": "160.00",
+            "indoor": false,
+            "weather_sensitive": true
+          }
+        ],
+        "interest_count": 2
+      },
+      "revision": 1,
+      "retries": 0,
+      "work_units": 2
+    },
+    {
+      "agent": "budget_agent",
+      "status": "completed",
+      "proposal": {
+        "kind": "budget",
+        "plan": [
+          {
+            "slot": "day1_am",
+            "place_id": "hefang",
+            "name": "河坊街与南宋御街",
+            "tags": [
+              "美食",
+              "拍照",
+              "街区"
+            ],
+            "duration_hours": 2,
+            "ticket_per_person": "0.00",
+            "indoor": false,
+            "weather_sensitive": false
+          },
+          {
+            "slot": "day1_pm",
+            "place_id": "quyuan",
+            "name": "曲院风荷与苏堤北段",
+            "tags": [
+              "拍照",
+              "散步",
+              "户外"
+            ],
+            "duration_hours": 2,
+            "ticket_per_person": "0.00",
+            "indoor": false,
+            "weather_sensitive": false
+          },
+          {
+            "slot": "day2_am",
+            "place_id": "jiuxi",
+            "name": "九溪烟树",
+            "tags": [
+              "拍照",
+              "轻徒步",
+              "户外"
+            ],
+            "duration_hours": 3,
+            "ticket_per_person": "0.00",
+            "indoor": false,
+            "weather_sensitive": true
+          },
+          {
+            "slot": "day2_pm",
+            "place_id": "boat",
+            "name": "西湖手划船体验",
+            "tags": [
+              "拍照",
+              "体验",
+              "户外"
+            ],
+            "duration_hours": 1.5,
+            "ticket_per_person": "160.00",
+            "indoor": false,
+            "weather_sensitive": true
+          }
+        ],
+        "cost": {
+          "currency": "CNY",
+          "breakdown": {
+            "hotel": "450.00",
+            "food": "720.00",
+            "local_transport": "100.00",
+            "tickets": "320.00",
+            "contingency": "159.00"
+          },
+          "subtotal": "1590.00",
+          "total": "1749.00",
+          "budget": "1000.00",
+          "within_budget": false,
+          "evidence": [
+            "travel-data:prices",
+            "request:budget"
+          ]
+        }
+      },
+      "revision": 2,
+      "retries": 1,
+      "work_units": 4
+    },
+    {
+      "agent": "safety_agent",
+      "status": "completed",
+      "proposal": {
+        "kind": "safety",
+        "risks": [
+          {
+            "slot": "day2_am",
+            "from": "jiuxi",
+            "from_name": "九溪烟树",
+            "to": "tea_museum",
+            "to_name": "中国茶叶博物馆室内展厅",
+            "rain_probability": 0.8,
+            "condition": "小雨",
+            "reason": "day2_am 雨概率 0.80，九溪烟树不适合雨天"
+          }
+        ],
+        "priority": "safety"
+      },
+      "revision": 3,
+      "retries": 1,
+      "work_units": 3
+    }
+  ],
+  "shared_state": {
+    "revision": 3,
+    "records": {
+      "place_agent": {
+        "agent": "place_agent",
+        "revision": 1,
+        "value": {
+          "kind": "plan",
+          "plan": [
+            {
+              "slot": "day1_am",
+              "place_id": "hefang",
+              "name": "河坊街与南宋御街",
+              "tags": [
+                "美食",
+                "拍照",
+                "街区"
+              ],
+              "duration_hours": 2,
+              "ticket_per_person": "0.00",
+              "indoor": false,
+              "weather_sensitive": false
+            },
+            {
+              "slot": "day1_pm",
+              "place_id": "quyuan",
+              "name": "曲院风荷与苏堤北段",
+              "tags": [
+                "拍照",
+                "散步",
+                "户外"
+              ],
+              "duration_hours": 2,
+              "ticket_per_person": "0.00",
+              "indoor": false,
+              "weather_sensitive": false
+            },
+            {
+              "slot": "day2_am",
+              "place_id": "jiuxi",
+              "name": "九溪烟树",
+              "tags": [
+                "拍照",
+                "轻徒步",
+                "户外"
+              ],
+              "duration_hours": 3,
+              "ticket_per_person": "0.00",
+              "indoor": false,
+              "weather_sensitive": true
+            },
+            {
+              "slot": "day2_pm",
+              "place_id": "boat",
+              "name": "西湖手划船体验",
+              "tags": [
+                "拍照",
+                "体验",
+                "户外"
+              ],
+              "duration_hours": 1.5,
+              "ticket_per_person": "160.00",
+              "indoor": false,
+              "weather_sensitive": true
+            }
+          ],
+          "interest_count": 2
+        }
+      },
+      "budget_agent": {
+        "agent": "budget_agent",
+        "revision": 2,
+        "value": {
+          "kind": "budget",
+          "plan": [
+            {
+              "slot": "day1_am",
+              "place_id": "hefang",
+              "name": "河坊街与南宋御街",
+              "tags": [
+                "美食",
+                "拍照",
+                "街区"
+              ],
+              "duration_hours": 2,
+              "ticket_per_person": "0.00",
+              "indoor": false,
+              "weather_sensitive": false
+            },
+            {
+              "slot": "day1_pm",
+              "place_id": "quyuan",
+              "name": "曲院风荷与苏堤北段",
+              "tags": [
+                "拍照",
+                "散步",
+                "户外"
+              ],
+              "duration_hours": 2,
+              "ticket_per_person": "0.00",
+              "indoor": false,
+              "weather_sensitive": false
+            },
+            {
+              "slot": "day2_am",
+              "place_id": "jiuxi",
+              "name": "九溪烟树",
+              "tags": [
+                "拍照",
+                "轻徒步",
+                "户外"
+              ],
+              "duration_hours": 3,
+              "ticket_per_person": "0.00",
+              "indoor": false,
+              "weather_sensitive": true
+            },
+            {
+              "slot": "day2_pm",
+              "place_id": "boat",
+              "name": "西湖手划船体验",
+              "tags": [
+                "拍照",
+                "体验",
+                "户外"
+              ],
+              "duration_hours": 1.5,
+              "ticket_per_person": "160.00",
+              "indoor": false,
+              "weather_sensitive": true
+            }
+          ],
+          "cost": {
+            "currency": "CNY",
+            "breakdown": {
+              "hotel": "450.00",
+              "food": "720.00",
+              "local_transport": "100.00",
+              "tickets": "320.00",
+              "contingency": "159.00"
+            },
+            "subtotal": "1590.00",
+            "total": "1749.00",
+            "budget": "1000.00",
+            "within_budget": false,
+            "evidence": [
+              "travel-data:prices",
+              "request:budget"
+            ]
+          }
+        }
+      },
+      "safety_agent": {
+        "agent": "safety_agent",
+        "revision": 3,
+        "value": {
+          "kind": "safety",
+          "risks": [
+            {
+              "slot": "day2_am",
+              "from": "jiuxi",
+              "from_name": "九溪烟树",
+              "to": "tea_museum",
+              "to_name": "中国茶叶博物馆室内展厅",
+              "rain_probability": 0.8,
+              "condition": "小雨",
+              "reason": "day2_am 雨概率 0.80，九溪烟树不适合雨天"
+            }
+          ],
+          "priority": "safety"
+        }
+      }
+    }
+  },
+  "conflict": {
+    "conflict_id": "C001",
+    "type": "weather_vs_preference",
+    "slot": "day2_am",
+    "winner": "safety",
+    "loser": "preference",
+    "from": "jiuxi",
+    "to": "tea_museum",
+    "reason": "day2_am 雨概率 0.80，九溪烟树不适合雨天",
+    "candidates": [
+      "jiuxi",
+      "tea_museum"
+    ],
+    "status": "resolved"
+  },
+  "final": {
+    "status": "blocked",
+    "plan": [
+      {
+        "slot": "day1_am",
+        "place_id": "hefang",
+        "name": "河坊街与南宋御街",
+        "tags": [
+          "美食",
+          "拍照",
+          "街区"
+        ],
+        "duration_hours": 2,
+        "ticket_per_person": "0.00",
+        "indoor": false,
+        "weather_sensitive": false
+      },
+      {
+        "slot": "day1_pm",
+        "place_id": "quyuan",
+        "name": "曲院风荷与苏堤北段",
+        "tags": [
+          "拍照",
+          "散步",
+          "户外"
+        ],
+        "duration_hours": 2,
+        "ticket_per_person": "0.00",
+        "indoor": false,
+        "weather_sensitive": false
+      },
+      {
+        "slot": "day2_am",
+        "place_id": "tea_museum",
+        "name": "中国茶叶博物馆室内展厅",
+        "tags": [
+          "室内",
+          "文化",
+          "雨天备选"
+        ],
+        "duration_hours": 2,
+        "ticket_per_person": "0.00",
+        "indoor": true,
+        "weather_sensitive": false
+      },
+      {
+        "slot": "day2_pm",
+        "place_id": "boat",
+        "name": "西湖手划船体验",
+        "tags": [
+          "拍照",
+          "体验",
+          "户外"
+        ],
+        "duration_hours": 1.5,
+        "ticket_per_person": "160.00",
+        "indoor": false,
+        "weather_sensitive": true
+      }
+    ],
+    "itinerary": "day1_am：河坊街与南宋御街\nday1_pm：曲院风荷与苏堤北段\nday2_am：中国茶叶博物馆室内展厅\nday2_pm：西湖手划船体验",
+    "cost": {
+      "currency": "CNY",
+      "breakdown": {
+        "hotel": "450.00",
+        "food": "720.00",
+        "local_transport": "100.00",
+        "tickets": "320.00",
+        "contingency": "159.00"
+      },
+      "subtotal": "1590.00",
+      "total": "1749.00",
+      "budget": "1000.00",
+      "within_budget": false,
+      "evidence": [
+        "travel-data:prices",
+        "request:budget"
+      ]
+    },
+    "issues": [
+      "预估费用 1749.00 元超过预算 1000.00 元"
+    ]
+  },
+  "budget": {
+    "max_work_units": 12,
+    "used_units": 9,
+    "remaining_units": 3,
+    "agent_used": {
+      "place_agent": 2,
+      "budget_agent": 4,
+      "safety_agent": 3
+    },
+    "agent_limits": {
+      "place_agent": 4,
+      "budget_agent": 5,
+      "safety_agent": 5
+    },
+    "charges": [
+      {
+        "agent": "place_agent",
+        "units": 2,
+        "reason": "base",
+        "total_after_charge": 2
+      },
+      {
+        "agent": "budget_agent",
+        "units": 3,
+        "reason": "base",
+        "total_after_charge": 5
+      },
+      {
+        "agent": "safety_agent",
+        "units": 2,
+        "reason": "base",
+        "total_after_charge": 7
+      },
+      {
+        "agent": "budget_agent",
+        "units": 1,
+        "reason": "retry-1",
+        "total_after_charge": 8
+      },
+      {
+        "agent": "safety_agent",
+        "units": 1,
+        "reason": "retry-1",
+        "total_after_charge": 9
+      }
+    ]
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-11-27T02:41:41.147+00:00",
+      "agent": "place_agent",
+      "type": "started",
+      "revision": 0,
+      "message": "景点编排 Agent 开始工作"
+    },
+    {
+      "seq": 2,
+      "at": "2026-11-27T02:41:41.147+00:00",
+      "agent": "budget_agent",
+      "type": "started",
+      "revision": 0,
+      "message": "预算 Agent 开始工作"
+    },
+    {
+      "seq": 3,
+      "at": "2026-11-27T02:41:41.147+00:00",
+      "agent": "safety_agent",
+      "type": "started",
+      "revision": 0,
+      "message": "天气与安全 Agent 开始工作"
+    },
+    {
+      "seq": 4,
+      "at": "2026-11-27T02:41:41.153+00:00",
+      "agent": "place_agent",
+      "type": "proposal_committed",
+      "revision": 1,
+      "message": "提案写入共享状态：plan"
+    },
+    {
+      "seq": 5,
+      "at": "2026-11-27T02:41:41.153+00:00",
+      "agent": "place_agent",
+      "type": "finished",
+      "revision": 1,
+      "message": "景点编排 Agent 提交成功，版本=1"
+    },
+    {
+      "seq": 6,
+      "at": "2026-11-27T02:41:41.162+00:00",
+      "agent": "budget_agent",
+      "type": "state_conflict",
+      "revision": 1,
+      "message": "期望版本 0，实际版本 1"
+    },
+    {
+      "seq": 7,
+      "at": "2026-11-27T02:41:41.162+00:00",
+      "agent": "budget_agent",
+      "type": "retry",
+      "revision": 1,
+      "message": "budget_agent 使用过期版本 0，当前版本 1；追加 1 个工作单位后重读版本"
+    },
+    {
+      "seq": 8,
+      "at": "2026-11-27T02:41:41.162+00:00",
+      "agent": "budget_agent",
+      "type": "proposal_committed",
+      "revision": 2,
+      "message": "提案写入共享状态：budget"
+    },
+    {
+      "seq": 9,
+      "at": "2026-11-27T02:41:41.162+00:00",
+      "agent": "budget_agent",
+      "type": "finished",
+      "revision": 2,
+      "message": "预算 Agent 提交成功，版本=2"
+    },
+    {
+      "seq": 10,
+      "at": "2026-11-27T02:41:41.173+00:00",
+      "agent": "safety_agent",
+      "type": "state_conflict",
+      "revision": 2,
+      "message": "期望版本 0，实际版本 2"
+    },
+    {
+      "seq": 11,
+      "at": "2026-11-27T02:41:41.173+00:00",
+      "agent": "safety_agent",
+      "type": "retry",
+      "revision": 2,
+      "message": "safety_agent 使用过期版本 0，当前版本 2；追加 1 个工作单位后重读版本"
+    },
+    {
+      "seq": 12,
+      "at": "2026-11-27T02:41:41.173+00:00",
+      "agent": "safety_agent",
+      "type": "proposal_committed",
+      "revision": 3,
+      "message": "提案写入共享状态：safety"
+    },
+    {
+      "seq": 13,
+      "at": "2026-11-27T02:41:41.173+00:00",
+      "agent": "safety_agent",
+      "type": "finished",
+      "revision": 3,
+      "message": "天气与安全 Agent 提交成功，版本=3"
+    }
+  ],
+  "checks": {
+    "all_agents_completed": true,
+    "shared_state_revision_advanced": true,
+    "retry_after_conflict": true,
+    "conflict_resolved": true,
+    "budget_decision_consistent": true,
+    "work_budget_within_limit": true,
+    "event_log_complete": true,
+    "all": true
+  }
+}

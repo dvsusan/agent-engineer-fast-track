@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 
+# 默认输入和输出都绑定到脚本目录，读者从任意工作目录执行命令都不会读写错文件。
 PROJECT_DIR = Path(__file__).resolve().parent
 DEFAULT_POLICY = PROJECT_DIR / "agent-policy.json"
 DEFAULT_DATA = PROJECT_DIR / "travel-data.json"
@@ -38,22 +39,27 @@ TOOL_FOR_REQUIREMENT: dict[Requirement, str] = {
 }
 
 
+# 实验统一异常基类，CLI 只捕获它并转换成可读的退出码。
 class AgentLabError(RuntimeError):
     """策略、请求、工具或路由不满足实验契约。"""
 
 
+# 策略文件不满足路由契约时抛出，表示配置错误而不是运行失败。
 class PolicyError(AgentLabError):
     """策略文件缺少必需角色、工具或路由。"""
 
 
+# 角色越权调用工具时抛出，权限检查不能交给模型提示词。
 class ToolPermissionError(AgentLabError):
     """角色尝试调用未授权工具。"""
 
 
+# 主管路由或交接预算违反策略时抛出，阻止任务被无限转派。
 class RoutingError(AgentLabError):
     """主管无法把任务分配给合法角色或交接次数超限。"""
 
 
+# 保存一次复杂度判断的不可变结果，供调度和报告共同使用。
 @dataclass(frozen=True)
 class Complexity:
     """一次任务的复杂度判断及可解释信号。"""
@@ -63,6 +69,7 @@ class Complexity:
     threshold: int
     recommended_mode: Mode
 
+    # 只暴露报告需要的字段，避免调用方依赖数据类的内部结构。
     def public_view(self) -> dict[str, Any]:
         """返回报告需要的复杂度信息。"""
         return {
@@ -73,11 +80,13 @@ class Complexity:
         }
 
 
+# 生成带时区时间戳，保证不同机器上的运行记录可以比较。
 def utc_now() -> str:
     """返回带时区的 ISO 8601 时间戳。"""
     return datetime.now(UTC).isoformat(timespec="milliseconds")
 
 
+# 原子写入 JSON 报告，防止进程中断留下半截文件。
 def atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
     """先写临时文件再替换，避免中途退出留下半截报告。"""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -86,9 +95,11 @@ def atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    # 临时文件与目标文件位于同一目录，replace 才是同文件系统内的原子替换。
     temp_path.replace(path)
 
 
+# 读取并校验 JSON 对象，把文件错误转换成统一的实验异常。
 def load_json_object(path: Path, label: str) -> dict[str, Any]:
     """读取 JSON 对象；文件名和顶层类型错误都在启动前失败。"""
     try:
@@ -102,11 +113,13 @@ def load_json_object(path: Path, label: str) -> dict[str, Any]:
     return payload
 
 
+# 按两位小数格式化金额，统一报告展示精度。
 def money(value: Decimal) -> str:
     """统一输出两位小数，避免报告里混有不同精度。"""
     return format(value.quantize(Decimal("0.01")), "f")
 
 
+# 严格解析非负金额，拒绝 NaN、无穷大和非法输入。
 def decimal_value(value: Any, label: str) -> Decimal:
     """把金额配置或请求转换成 Decimal，拒绝空值和非法数字。"""
     try:
@@ -118,10 +131,13 @@ def decimal_value(value: Any, label: str) -> Decimal:
     return parsed
 
 
+# 启动前校验策略契约，避免运行到一半才发现路由缺角色。
 def validate_policy(policy: dict[str, Any]) -> None:
     """检查角色、工具、路由和预算上限，防止策略把任务交给不存在的角色。"""
+    # 版本号先校验，避免程序把未来格式误当成当前契约继续执行。
     if policy.get("policy_version") != 1:
         raise PolicyError("只支持 policy_version=1")
+    # 所有预算都是正整数；布尔值在 Python 里也是 int，必须显式排除。
     for key in ("max_tool_calls", "max_handoffs", "multi_agent_threshold"):
         value = policy.get(key)
         if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
@@ -130,6 +146,7 @@ def validate_policy(policy: dict[str, Any]) -> None:
     roles = policy.get("roles")
     if not isinstance(roles, dict):
         raise PolicyError("roles 必须是对象")
+    # 两类 Agent 都需要各自角色；缺少任何一个，后面的路由或对照实验都会失真。
     required_roles = {
         "generalist",
         "supervisor",
@@ -146,6 +163,7 @@ def validate_policy(policy: dict[str, Any]) -> None:
 
     routing = policy.get("routing")
     expected_requirements = set(TOOL_FOR_REQUIREMENT)
+    # 路由必须恰好覆盖三种职责，既不能漏项，也不能塞入代码不认识的额外任务。
     if not isinstance(routing, dict) or set(routing) != expected_requirements:
         raise PolicyError("routing 必须覆盖 research、budget、review")
     for requirement, role_id in routing.items():
@@ -157,16 +175,19 @@ def validate_policy(policy: dict[str, Any]) -> None:
     tasks = policy.get("tasks")
     if not isinstance(tasks, dict) or set(tasks) != expected_requirements:
         raise PolicyError("tasks 必须覆盖 research、budget、review")
+    # 每个任务都要声明产物键；运行记录依靠这些键验证必需产物是否真的落盘。
     for requirement, task in tasks.items():
         if not isinstance(task, dict) or not task.get("output_key"):
             raise PolicyError(f"任务 {requirement} 缺少 output_key")
 
 
+# 启动前校验旅行数据，保证预算和雨天备选所需字段完整。
 def validate_data(data: dict[str, Any]) -> None:
     """检查旅行数据和价格字段，避免运行到预算阶段才发现缺价格。"""
     attractions = data.get("attractions")
     if not isinstance(attractions, list) or not attractions:
         raise AgentLabError("travel-data.json 缺少 attractions")
+    # 地点 ID 是报告、证据和雨天备选的关联键，重复会让引用指向不确定的记录。
     seen_ids: set[str] = set()
     for attraction in attractions:
         required = {
@@ -184,6 +205,7 @@ def validate_data(data: dict[str, Any]) -> None:
         seen_ids.add(attraction["place_id"])
 
     prices = data.get("prices")
+    # 费用字段在启动时一次校验完整，避免执行到一半才因为缺价格中断。
     required_prices = {
         "currency",
         "hotel_per_room_night",
@@ -195,8 +217,10 @@ def validate_data(data: dict[str, Any]) -> None:
         raise AgentLabError("travel-data.json 缺少价格字段")
 
 
+# 在路由前校验请求结构和类型，后续函数可以信任输入。
 def validate_request(request: dict[str, Any]) -> None:
     """检查一份旅行请求的必填字段和基本类型。"""
+    # 请求会在路由前被反复读取，先把结构和金额校验干净，后续函数才能信任输入。
     required = {
         "request_id",
         "user_id",
@@ -221,9 +245,12 @@ def validate_request(request: dict[str, Any]) -> None:
     decimal_value(request["budget"], "budget")
 
 
+# 计算可解释的复杂度分数，并据此推荐单 Agent 或多 Agent。
 def analyze_complexity(request: dict[str, Any], policy: dict[str, Any]) -> Complexity:
     """用可解释信号判断是否值得承担多 Agent 的协调成本。"""
+    # 用户原话和结构化约束都可能表达“需要复核”，合并后统一做关键词判断。
     prompt_and_constraints = f"{request['prompt']} {' '.join(request['constraints'])}"
+    # 每个信号都对应一种协调成本：天数、偏好、预算、复核和同行人数。
     signals = {
         "multi_day": request["days"] >= 2,
         "multiple_interests": len(request["interests"]) >= 2,
@@ -235,6 +262,7 @@ def analyze_complexity(request: dict[str, Any], policy: dict[str, Any]) -> Compl
         "multiple_travelers": request["travelers"] >= 2,
     }
     signal_policy = policy["complexity_signals"]
+    # 权重和阈值来自策略文件，便于用同一套代码比较不同组织策略。
     score = sum(
         int(signal_policy[name]["weight"])
         for name, active in signals.items()
@@ -250,24 +278,30 @@ def analyze_complexity(request: dict[str, Any], policy: dict[str, Any]) -> Compl
     )
 
 
+# 按请求与复杂度生成任务序列，复核只对多 Agent 推荐启用。
 def requirements_for(request: dict[str, Any], complexity: Complexity) -> list[Requirement]:
     """把任务拆成研究、预算和复核三段；复核只在复杂任务中启用。"""
     requirements: list[Requirement] = ["research"]
+    # 预算角色只在请求明确给出金额时启动，避免对不需要核价的请求增加一次交接。
     if request.get("budget") is not None:
         requirements.append("budget")
+    # 简单任务由单 Agent 自行收尾；只有推荐多 Agent 时才把复核职责独立出去。
     if complexity.recommended_mode == "multi":
         requirements.append("review")
     return requirements
 
 
+# 确定性工具注册表，负责权限检查、数据访问和结构化产物生成。
 class ToolRegistry:
     """确定性工具集；每次调用都先校验角色权限，再执行工具。"""
 
+    # 保存只读依赖，构造函数不执行工具也不修改输入。
     def __init__(self, policy: dict[str, Any], data: dict[str, Any]):
         """保存策略和数据，不在这里执行任何工具或修改输入。"""
         self.policy = policy
         self.data = data
 
+    # 先做角色白名单检查，再把调用分派到具体工具。
     def invoke(
         self,
         agent_id: str,
@@ -281,6 +315,7 @@ class ToolRegistry:
         if tool_name not in allowed_tools:
             raise ToolPermissionError(f"角色 {agent_id} 无权调用工具 {tool_name}")
 
+        # 权限校验通过后才进入工具分派，任何未知工具都会在边界处失败。
         if tool_name == "search_hangzhou":
             return self.search_hangzhou(request)
         if tool_name == "estimate_costs":
@@ -289,10 +324,12 @@ class ToolRegistry:
             return self.review_plan(request, context["research"], context["budget"])
         raise AgentLabError(f"未知工具：{tool_name}")
 
+    # 按兴趣选择户外地点，并准备一个室内雨天备选。
     def search_hangzhou(self, request: dict[str, Any]) -> dict[str, Any]:
         """按兴趣匹配户外地点，并准备一个室内雨天备选。"""
         interests = set(request["interests"])
         outdoor = [item for item in self.data["attractions"] if not item["indoor"]]
+        # 兴趣交集越多排名越靠前；同分时保留 travel-data.json 的原始顺序，保证可复现。
         scored = [
             (len(interests.intersection(item["tags"])), item)
             for item in outdoor
@@ -304,6 +341,7 @@ class ToolRegistry:
         # 日程越长允许多放一站，但最多三个，避免把一天塞成赶场。
         limit = min(3, max(2, request["days"] + 1))
         selected = matched[:limit]
+        # 室内备选是安全兜底，不是可选装饰；数据缺失时必须阻止生成不完整方案。
         fallback = next(
             (item for item in self.data["attractions"] if item["indoor"]),
             None,
@@ -334,6 +372,7 @@ class ToolRegistry:
             + [f"travel-data:place:{fallback['place_id']}"],
         }
 
+    # 用人数、天数和地点生成可解释的费用拆分与预算判断。
     def estimate_costs(
         self,
         request: dict[str, Any],
@@ -356,6 +395,7 @@ class ToolRegistry:
             for item in research["places"]
         )
         subtotal = hotel + food + transport + tickets
+        # 应急费用按未四舍五入的小计计算，只在输出时统一保留两位小数。
         contingency = subtotal * decimal_value(prices["contingency_rate"], "contingency")
         total = subtotal + contingency
 
@@ -375,6 +415,7 @@ class ToolRegistry:
             "evidence": ["travel-data:prices", "request:budget"],
         }
 
+    # 独立复核预算、偏好、天气、时长和证据，返回阻断原因。
     def review_plan(
         self,
         request: dict[str, Any],
@@ -391,6 +432,7 @@ class ToolRegistry:
             interest: interest in available_tags for interest in request["interests"]
         }
         total_hours = sum(item["duration_hours"] for item in research["places"])
+        # 五项检查彼此独立保留，读者能看出是预算、天气、偏好、时长还是证据出了问题。
         checks = {
             "budget_within_limit": bool(budget["within_budget"]),
             "rain_fallback_present": bool(research["rain_fallback"]),
@@ -398,6 +440,7 @@ class ToolRegistry:
             "duration_reasonable": total_hours <= request["days"] * 8,
             "evidence_present": bool(research["evidence"]),
         }
+        # 不因为第一项失败就短路，完整问题清单更适合定位和复盘。
         issues: list[str] = []
         if not checks["budget_within_limit"]:
             issues.append(
@@ -422,6 +465,7 @@ class ToolRegistry:
         }
 
 
+# 构造角色可见上下文，隔离单 Agent 与多 Agent 的输入边界。
 def context_for(requirement: Requirement, state: dict[str, Any], mode: Mode) -> dict[str, Any]:
     """构造角色可见上下文；多 Agent 只传当前任务需要的前序产物。"""
     if mode == "single":
@@ -436,6 +480,7 @@ def context_for(requirement: Requirement, state: dict[str, Any], mode: Mode) -> 
     return {"research": state["research"], "budget": state["budget"]}
 
 
+# 把已通过复核的产物拼成用户答案，阻断状态不伪造行程。
 def compose_final(
     request: dict[str, Any],
     state: dict[str, Any],
@@ -449,6 +494,7 @@ def compose_final(
         "passed" if budget["within_budget"] else "blocked"
     )
 
+    # 被复核或预算阻断时只返回原因，绝不能拼出一份看似可执行的行程。
     if status == "blocked":
         issues = review["issues"] if review else ["预算不足"]
         return {
@@ -460,6 +506,7 @@ def compose_final(
         }
 
     places = research["places"]
+    # 按天数均分地点，再限制到合法的天索引，避免最后一天的空列表越界。
     day_groups: list[list[dict[str, Any]]] = [[] for _ in range(request["days"])]
     group_size = max(1, (len(places) + request["days"] - 1) // request["days"])
     for index, place in enumerate(places):
@@ -482,6 +529,7 @@ def compose_final(
     }
 
 
+# 汇总一次运行的步骤、交接、产物和工程检查证据。
 def build_run_record(
     request: dict[str, Any],
     mode: Mode,
@@ -511,6 +559,7 @@ def build_run_record(
         if "review" in state
         else True
     )
+    # checks 是工程契约证据：路由、预算、产物和最终状态必须同时成立。
     checks = {
         "routing_within_policy": routing_ok,
         "tool_calls_within_budget": len(tool_calls) <= policy["max_tool_calls"],
@@ -537,6 +586,7 @@ def build_run_record(
     }
 
 
+# 让一个角色共享全部上下文并串行执行所有任务。
 def run_single_agent(
     request: dict[str, Any],
     complexity: Complexity,
@@ -556,6 +606,7 @@ def run_single_agent(
         }
     ]
 
+    # 单 Agent 的 state 在所有步骤间共享，这正是它不需要交接记录的原因。
     for requirement in requirements:
         # 所有工具调用都由同一个 generalist 完成，步骤之间共享 state，因此这里不会产生 handoff。
         tool_name = TOOL_FOR_REQUIREMENT[requirement]
@@ -604,6 +655,7 @@ def run_single_agent(
     )
 
 
+# 由主管按策略交接任务，并记录每次交接的输入输出边界。
 def run_multi_agent(
     request: dict[str, Any],
     complexity: Complexity,
@@ -636,6 +688,7 @@ def run_multi_agent(
             agents_used.append(role_id)
 
         context = context_for(requirement, state, "multi")
+        # 交接编号固定格式，便于在日志和报告之间按同一 ID 追踪。
         handoff = {
             "handoff_id": f"H{len(handoffs) + 1:03d}",
             "requirement": requirement,
@@ -647,10 +700,12 @@ def run_multi_agent(
         }
         handoffs.append(handoff)
 
+        # 先把角色可见上下文写进交接记录，再执行工具；证据不会在执行后补编。
         tool_name = TOOL_FOR_REQUIREMENT[requirement]
         artifact = tools.invoke(role_id, tool_name, request, context)
         output_key = policy["tasks"][requirement]["output_key"]
         state[output_key] = artifact
+        # 只有工具成功返回并写入 state 后，交接才标记完成。
         handoff["status"] = "completed"
         handoff["output_keys"] = [output_key]
         tool_calls.append(
@@ -694,6 +749,7 @@ def run_multi_agent(
     )
 
 
+# 校验请求后选择组织模式，是单次运行的统一入口。
 def run_agent(
     request: dict[str, Any],
     mode: Mode,
@@ -701,6 +757,7 @@ def run_agent(
     data: dict[str, Any],
 ) -> dict[str, Any]:
     """分析复杂度后运行指定组织模式。"""
+    # 单次运行也复用完整校验，不能假设调用方一定先走过批量加载。
     validate_request(request)
     complexity = analyze_complexity(request, policy)
     requirements = requirements_for(request, complexity)
@@ -710,6 +767,7 @@ def run_agent(
     return run_multi_agent(request, complexity, requirements, policy, tools)
 
 
+# 加载并校验策略、数据和请求集，返回可直接运行的输入。
 def load_inputs() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, Any]]]:
     """加载策略、旅行数据和按请求编号索引的请求集。"""
     policy = load_json_object(DEFAULT_POLICY, "策略文件")
@@ -727,12 +785,14 @@ def load_inputs() -> tuple[dict[str, Any], dict[str, Any], dict[str, dict[str, A
             raise AgentLabError("每个请求必须是对象")
         validate_request(request)
         request_id = request["request_id"]
+        # 请求编号是报告和比较表的索引键，重复会让后一个请求静默覆盖前一个。
         if request_id in requests:
             raise AgentLabError(f"请求编号重复：{request_id}")
         requests[request_id] = request
     return policy, data, requests
 
 
+# 提取比较表需要的运行指标，避免报告层重复计算。
 def metrics(run: dict[str, Any]) -> dict[str, Any]:
     """提取比较表需要的最小指标。"""
     return {
@@ -746,6 +806,7 @@ def metrics(run: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# 把复杂度信号翻译成可检查的模式选择理由。
 def recommendation_reason(run: dict[str, Any], recommended: Mode) -> str:
     """把复杂度信号翻译成一条便于读者检查的决策理由。"""
     score = run["complexity"]["score"]
@@ -758,8 +819,10 @@ def recommendation_reason(run: dict[str, Any], recommended: Mode) -> str:
     return f"复杂度 {score} 达到阈值 {threshold}，且需要 {', '.join(active)} 对应的职责隔离"
 
 
+# 运行单/多 Agent 对照和超预算演练，生成完整比较报告。
 def build_comparison(policy: dict[str, Any], data: dict[str, Any], requests: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """运行简单任务和复杂任务的两种模式，并加上一次超预算演练。"""
+    # 四条主路径使用完全相同的请求和策略，只改变组织方式，比较才有意义。
     runs = [
         run_agent(requests["simple"], "single", policy, data),
         run_agent(requests["simple"], "multi", policy, data),
@@ -790,6 +853,7 @@ def build_comparison(policy: dict[str, Any], data: dict[str, Any], requests: dic
             }
         )
 
+    # 交接记录单独抽取复杂多 Agent 路径，方便读者只看这一条链路。
     complex_multi = by_id[("complex", "multi")]
     handoff_record = {
         "record_version": 1,
@@ -814,6 +878,7 @@ def build_comparison(policy: dict[str, Any], data: dict[str, Any], requests: dic
     }
     handoff_record["checks"]["all"] = all(handoff_record["checks"].values())
 
+    # 失败演练不是只打印 blocked，还保留复核检查和完整费用拆分。
     failure_drill = {
         "request_id": overbudget["request_id"],
         "mode": overbudget["mode"],
@@ -846,6 +911,7 @@ def build_comparison(policy: dict[str, Any], data: dict[str, Any], requests: dic
     }
 
 
+# 把单次运行的关键决策和检查结果打印到终端。
 def print_run(run: dict[str, Any], output_path: Path) -> None:
     """打印一份运行的决策摘要，便于逐步验证。"""
     complexity = run["complexity"]
@@ -867,6 +933,7 @@ def print_run(run: dict[str, Any], output_path: Path) -> None:
     print(f"运行报告：{output_path}")
 
 
+# 打印两种模式的指标对照、推荐理由和失败演练。
 def print_comparison(report: dict[str, Any], output_path: Path) -> None:
     """打印单 Agent 与多 Agent 的实际步骤对照。"""
     print("Request      Mode    Agents  Tools  Handoffs  Steps  Status")
@@ -885,6 +952,7 @@ def print_comparison(report: dict[str, Any], output_path: Path) -> None:
     print(f"比较报告：{output_path}")
 
 
+# 定义 run 与 compare 两个 CLI 子命令及其参数。
 def parse_args() -> argparse.Namespace:
     """定义单次运行和完整比较两个命令。"""
     parser = argparse.ArgumentParser(description="单 Agent 与多 Agent 路由实验")
@@ -901,11 +969,13 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+# 把相对输出路径绑定到项目目录，避免依赖当前 shell 位置。
 def resolve_output(path: Path) -> Path:
     """相对输出路径绑定到项目目录，避免依赖当前 shell 的位置。"""
     return path if path.is_absolute() else (PROJECT_DIR / path).resolve()
 
 
+# 统一处理 CLI 流程，并用退出码区分配置错误和检查失败。
 def main() -> int:
     """加载输入并执行命令；配置错误返回 2，运行检查失败返回 1。"""
     args = parse_args()
@@ -918,6 +988,7 @@ def main() -> int:
             output_path = resolve_output(args.output)
             atomic_write_json(output_path, run)
             print_run(run, output_path)
+            # 退出码区分“输入/配置错误(2)”和“运行契约未通过(1)”，便于 CI 判断。
             return 0 if run["checks"]["all"] else 1
 
         report = build_comparison(policy, data, requests)
@@ -927,6 +998,7 @@ def main() -> int:
         atomic_write_json(handoff_path, report["handoff_record"])
         print_comparison(report, output_path)
         print(f"交接记录：{handoff_path}")
+        # 比较报告中的任何一项检查失败都不能以 0 退出。
         return 0 if report["checks"]["all"] else 1
     except AgentLabError as error:
         print(f"实验失败：{type(error).__name__}: {error}")

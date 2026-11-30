@@ -1,0 +1,8 @@
+{
+  "_warning": "仅用于本地教学。两个 token 不能连接任何真实服务，生产环境必须由凭证管理系统下发并定期轮换。",
+  "principals": {
+    "alice": "alice-local-demo-token",
+    "bob": "bob-local-demo-token"
+  },
+  "invalid": "invalid-local-demo-token"
+}

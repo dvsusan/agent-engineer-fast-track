@@ -7,30 +7,30 @@
   <title>码枢 — 企业研发智能体平台</title>
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f3f5f8;
       --panel: #ffffff;
-      --panel-2: #f8fafc;
-      --panel-3: #eef2f7;
-      --line: #dde4ee;
-      --text: #111827;
-      --text-2: #26374d;
-      --muted: #485b72;
-      --muted-2: #65778c;
-      --primary: #5457d8;
-      --primary-2: #7657f6;
+      --panel-2: #f7f8fa;
+      --panel-3: #eceff4;
+      --line: #d9e0e9;
+      --text: #0f172a;
+      --text-2: #29384d;
+      --muted: #506176;
+      --muted-2: #6b7c91;
+      --primary: #2457e6;
+      --primary-2: #1d4ed8;
       --green: #0f9d72;
       --amber: #d97706;
       --red: #dc3545;
       --blue: #2563eb;
       --violet: #7c3aed;
       --cyan: #0891b2;
-      --sidebar: #0b1424;
-      --sidebar-2: #101d31;
+      --sidebar: #0b1525;
+      --sidebar-2: #101b2c;
       --sidebar-text: #dce6f4;
       --sidebar-muted: #96a5bb;
-      --shadow: 0 8px 28px rgba(17, 24, 39, .06);
-      --shadow-lg: 0 24px 70px rgba(4, 10, 22, .24);
-      --radius: 15px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .04);
+      --shadow-lg: 0 24px 70px rgba(4, 10, 22, .28);
+      --radius: 10px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
     [data-theme="dark"] {
@@ -865,6 +865,134 @@
     .install-artifact .install-download { width: auto; min-width: 116px; margin: 0 0 0 auto; flex: none; }
     .installer-note { display: flex; align-items: flex-start; gap: 8px; margin-top: 13px; color: var(--muted); font-size: 10.5px; line-height: 1.55; }
     .installer-note .icon { width: 13px; height: 13px; color: var(--green); flex: none; margin-top: 1px; }
+
+    /* Enterprise visual system — restrained color, crisp edges, consistent icons */
+    .icon { width: 16px; height: 16px; stroke-width: 1.55; }
+    .icon-sm { width: 14px; height: 14px; }
+    .sidebar { background: var(--sidebar); }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 7px;
+      background: #13253c; border: 1px solid #29425e;
+      color: #dce9ff; font-size: 15px; font-weight: 750; letter-spacing: -.04em;
+      box-shadow: none;
+    }
+    .workspace { background: #0f1c2d; border-color: #22344a; border-radius: 7px; }
+    .workspace:hover { background: #13243a; }
+    .workspace-icon { background: #17304d; border: 1px solid #294666; color: #9cbcff; border-radius: 5px; font-weight: 700; }
+    .nav-item { border-left: 2px solid transparent; border-radius: 5px; padding: 8px 9px; color: #9eafc4; }
+    .nav-item:hover { background: #122237; color: #e1eaf6; }
+    .nav-item.active { background: #142941; color: #f6f9ff; border-left-color: #4f8cff; box-shadow: none; }
+    .nav-item.active .icon { color: #8db6ff; }
+    .nav-item .count { border-radius: 4px; background: #1b304a; color: #b7c8db; font-weight: 650; }
+    .usage-card { border-radius: 7px; }
+    .usage-bar span { background: #3679f5; }
+    .avatar, .avatar-sm {
+      background: #e7edf6 !important; color: #334a66 !important;
+      border: 1px solid #d1dde9; box-shadow: none !important;
+    }
+    [data-theme="dark"] .avatar, [data-theme="dark"] .avatar-sm { background: #1b2d45 !important; color: #d4e2f3 !important; border-color: #2b4059; }
+    .search-trigger, .icon-btn, .mobile-menu, .env-chip { border-radius: 6px; }
+    .icon-btn:hover, .search-trigger:hover { background: var(--panel-2); border-color: #b7c4d4; }
+    .search-trigger kbd { border-radius: 3px; background: var(--panel-2); }
+    .env-chip .dot, .cli-session-status .dot, .pipe-step.current .pipe-dot { box-shadow: none; }
+    .tag { border-radius: 4px; background: var(--panel-2); padding: 3px 6px; font-size: 10px; font-weight: 600; }
+    .tag .dot { width: 4px; height: 4px; }
+    .status { border-radius: 4px; padding: 3px 6px; font-size: 10px; }
+    .status .dot { width: 4px; height: 4px; }
+    .status.review { color: #9a6700; background: rgba(217, 119, 6, .08); border-color: rgba(217, 119, 6, .16); }
+    .eyebrow .dot { width: 4px; height: 4px; border-radius: 1px; box-shadow: none; }
+    .compliance-strip { background: var(--panel); border-color: var(--line); border-left: 3px solid var(--primary); border-radius: 7px; box-shadow: none; }
+    .compliance-strip .compliance-copy { font-size: 10.5px; }
+    .btn {
+      min-height: 34px; padding: 7px 12px; border-radius: 6px;
+      border-color: #cfd8e4; background: var(--panel); color: var(--text-2);
+      font-size: 12px; font-weight: 650; box-shadow: 0 1px 1px rgba(15, 23, 42, .03);
+    }
+    .btn:hover { background: var(--panel-2); border-color: #adbbcc; color: var(--text); }
+    .btn.primary { background: var(--primary); border-color: var(--primary-2); color: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .12); }
+    .btn.primary:hover { background: var(--primary-2); filter: none; color: #fff; }
+    .btn.ghost { background: transparent; box-shadow: none; }
+    .btn.small { min-height: 28px; border-radius: 5px; }
+    .metric-card, .card { border-radius: 8px; box-shadow: none; }
+    .metric-card::after { display: none; }
+    .card-head { padding: 15px 17px; }
+    .metric-label, .card-head p { font-size: 11px; }
+    .code-block, .snapshot, .policy-card { border-radius: 7px; }
+    .mini-bar span, .progress span { background: #3b82f6; }
+    .bar-col .bar { background: #5b84e8; opacity: 1; }
+    .bar-col:nth-child(2n) .bar { background: #2f63d5; }
+    .cli-window-head { background: #0d1727; }
+    .cli-body { background: #08111f; }
+
+    .studio-shell { border-radius: 10px; border-color: #24354d; box-shadow: 0 36px 100px rgba(2, 8, 20, .62), 0 0 0 1px rgba(0, 0, 0, .32); }
+    .studio-titlebar { background: var(--panel-2); }
+    .studio-brand-mark {
+      background: #10243c; border: 1px solid #2c4665; border-radius: 6px;
+      color: #d5e6ff; font-size: 11px; font-weight: 800; letter-spacing: -.04em; box-shadow: none;
+    }
+    .studio-edition { border-radius: 3px; background: #edf3ff; border-color: #d4e1fb; color: #2457e6; font-weight: 700; letter-spacing: 0; }
+    [data-theme="dark"] .studio-edition { background: #172a44; border-color: #2b4565; color: #9cbdff; }
+    .studio-title-context code { padding: 2px 5px; border-radius: 3px; background: var(--panel-3); color: var(--text-2); }
+    .studio-sync { color: #16835f; }
+    .studio-sync .dot, .studio-editor-state .state-dot { box-shadow: none; }
+    .studio-repo-pill { border-radius: 6px; }
+    .studio-action-btn { min-height: 32px; border-radius: 6px; font-weight: 650; box-shadow: none; }
+    .studio-action-btn:hover { background: var(--panel-2); }
+    .studio-action-btn.accent { background: var(--primary); border: 1px solid var(--primary-2); box-shadow: none; }
+    .studio-action-btn.accent:hover { background: var(--primary-2); filter: none; }
+    .studio-activity-btn { border-radius: 5px; }
+    .studio-activity-btn.active { border-left-color: #5a91ff; background: #152a44; color: #d8e7ff; }
+    .studio-tree-row { border-radius: 4px; }
+    .studio-tree-row.active { background: #15304f; color: #f2f7ff; box-shadow: inset 2px 0 0 #5a91ff; }
+    .studio-tree-row.active .icon { color: #8cb5ff; }
+    .studio-tree-row .tree-badge { border-radius: 3px; }
+    .studio-editor-tab { border-top-width: 1px; }
+    .studio-editor-tab.active { border-top-color: #5a91ff; background: #0e1b2c; }
+    .studio-editor-state.dirty .state-dot { background: #f2b84b; }
+    .studio-agent-avatar { border: 1px solid var(--line); border-radius: 7px; background: var(--panel-2); color: var(--primary); }
+    .studio-agent-status { border-radius: 4px; padding: 3px 6px; font-size: 10px; }
+    .studio-agent-status .dot { width: 4px; height: 4px; }
+    .studio-agent-status.review { color: #9a6700; background: rgba(217, 119, 6, .08); }
+    .studio-field, .studio-select { border-radius: 6px; background: var(--panel); }
+    .studio-field:focus, .studio-select:focus { border-color: #7da4f7; box-shadow: 0 0 0 2px rgba(36, 87, 230, .1); }
+    .studio-permission { border-radius: 6px; background: #f4faf7; }
+    [data-theme="dark"] .studio-permission { background: rgba(15, 157, 114, .06); }
+    .studio-agent-run {
+      min-height: 36px; border-radius: 6px; border: 1px solid var(--primary-2);
+      background: var(--primary); box-shadow: none; font-weight: 700;
+    }
+    .studio-agent-run:hover { background: var(--primary-2); filter: none; }
+    .studio-step { border-radius: 4px; }
+    .studio-step-icon { border-radius: 3px; }
+    .studio-diff-card { border-radius: 6px; }
+    .studio-diff-head { border-bottom-color: #1f3046; }
+    .studio-approval { border-radius: 6px; background: #fffaf0; }
+    [data-theme="dark"] .studio-approval { background: rgba(217, 119, 6, .06); }
+    .studio-approval-actions button { border-radius: 4px; }
+    .studio-bottom-tab .count { border-radius: 3px; }
+    .studio-statusbar { background: #0e1a2b; }
+    .installer-modal { border-radius: 9px; }
+    .installer-hero {
+      background: #0c1728; border-top: 3px solid var(--primary); border-bottom: 1px solid #223550;
+    }
+    .installer-hero::after { display: none; }
+    .installer-hero .close-btn { position: absolute; top: 13px; right: 13px; z-index: 2; color: #93a7c0; }
+    .installer-hero .close-btn:hover { background: #17283e; color: #fff; }
+    .installer-kicker { color: #94a8c1; }
+    .installer-kicker .dot { width: 5px; height: 5px; background: #5b91ff; box-shadow: none; }
+    .installer-version span { border-radius: 3px; background: #122239; border-color: #263d5a; color: #aec0d7; }
+    .install-platform-card { border-radius: 7px; background: var(--panel); }
+    .install-platform-icon { border-radius: 6px; background: var(--panel-3); border: 1px solid var(--line); color: var(--text-2); font-size: 0; }
+    .install-platform-icon .icon { width: 17px; height: 17px; }
+    .install-download { border-radius: 5px; background: var(--panel); border-color: #cfd8e4; color: var(--primary); font-weight: 650; }
+    .install-download:hover { background: var(--panel-2); border-color: #adbbcc; }
+    .install-artifact { border-radius: 7px; background: var(--panel-2); border-color: var(--line); }
+    .install-artifact-icon { border-radius: 6px; background: var(--panel-3); color: var(--text-2); border: 1px solid var(--line); }
+    .install-artifact-copy code { color: var(--primary); }
+    [data-theme="dark"] .btn { border-color: var(--line); background: var(--panel); }
+    [data-theme="dark"] .btn:hover { border-color: #3c526f; background: var(--panel-3); }
+    [data-theme="dark"] .install-download { border-color: var(--line); background: var(--panel-2); }
+    [data-theme="dark"] .install-download:hover { border-color: #3c526f; background: var(--panel-3); }
     .overview-task-table th:nth-child(1), .overview-task-table td:nth-child(1) { width: 34%; }
     .overview-task-table th:nth-child(2), .overview-task-table td:nth-child(2) { width: 24%; }
     .overview-task-table th:nth-child(3), .overview-task-table td:nth-child(3) { width: 14%; }
@@ -1060,6 +1188,13 @@
     <symbol id="i-zap" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"/></symbol>
     <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 6h8M7.2 7.6l3.6 8.8M16.8 7.6l-3.6 8.8"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4M4 19h16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01M12 7h5M12 17h5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
   </svg>
 
   <div class="app">
@@ -1429,7 +1564,7 @@
               <p>在本机独立客户端中编写代码、调用智能体、审查 Diff、运行终端与完成审批。桌面客户端与 CI 无头引擎共用同一套企业策略和审计链路。</p>
             </div>
             <div class="page-actions">
-              <button class="btn" data-install-open><svg class="icon icon-sm"><use href="#i-external"/></svg>下载安装包</button>
+              <button class="btn" data-install-open><svg class="icon icon-sm"><use href="#i-download"/></svg>下载安装包</button>
               <button class="btn primary" data-open-studio data-studio-prompt="修复退款回调重复入账：基于 event_id 实现幂等，并补充重复事件的回归测试。"><svg class="icon icon-sm"><use href="#i-play"/></svg>启动智能体</button>
             </div>
           </div>
@@ -1629,7 +1764,7 @@ open -a "CodeAxis Studio"</code><button class="cli-copy" type="button" data-cli-
         <div class="studio-command-actions">
           <button class="studio-action-btn secondary" type="button" data-open-command-palette><svg class="icon"><use href="#i-search"/></svg>命令面板 <span class="mono">⌘K</span></button>
           <button class="studio-action-btn secondary" type="button" data-studio-test><svg class="icon"><use href="#i-play"/></svg>运行测试</button>
-          <button class="studio-action-btn accent" type="button" data-studio-run><svg class="icon"><use href="#i-zap"/></svg>启动智能体</button>
+          <button class="studio-action-btn accent" type="button" data-studio-run><svg class="icon"><use href="#i-play"/></svg>启动智能体</button>
         </div>
       </div>
 
@@ -1638,7 +1773,7 @@ open -a "CodeAxis Studio"</code><button class="cli-copy" type="button" data-cli-
           <button class="studio-activity-btn active" type="button" data-toast="资源管理器已打开" aria-label="资源管理器"><svg class="icon"><use href="#i-repo"/></svg></button>
           <button class="studio-activity-btn" type="button" data-toast="全局搜索：输入关键词可检索企业代码索引" aria-label="搜索"><svg class="icon"><use href="#i-search"/></svg></button>
           <button class="studio-activity-btn" type="button" data-toast="源代码管理：当前分支 fix/refund-idempotency" aria-label="源代码管理"><svg class="icon"><use href="#i-branch"/></svg></button>
-          <button class="studio-activity-btn" type="button" data-studio-run aria-label="智能体"><svg class="icon"><use href="#i-zap"/></svg></button>
+          <button class="studio-activity-btn" type="button" data-studio-run aria-label="智能体"><svg class="icon"><use href="#i-agent"/></svg></button>
           <button class="studio-activity-btn" type="button" data-toast="策略中心：production-merge@2.4.1 已加载" aria-label="策略"><svg class="icon"><use href="#i-shield"/></svg></button>
           <span class="studio-activity-spacer"></span>
           <button class="studio-activity-btn" type="button" data-toast="Studio 设置：SSO、模型路由、遥测与更新通道" aria-label="设置"><svg class="icon"><use href="#i-settings"/></svg></button>
@@ -1648,13 +1783,13 @@ open -a "CodeAxis Studio"</code><button class="cli-copy" type="button" data-cli-
           <div class="studio-explorer-head">资源管理器<svg class="icon"><use href="#i-more"/></svg></div>
           <div class="studio-tree">
             <div class="studio-tree-group">PAYMENTS-SERVICE</div>
-            <button class="studio-tree-row folder" type="button" style="--depth:0"><svg class="icon"><use href="#i-repo"/></svg>src</button>
+            <button class="studio-tree-row folder" type="button" style="--depth:0"><svg class="icon"><use href="#i-folder"/></svg>src</button>
             <button class="studio-tree-row" type="button" data-studio-file="src/application/refund_service.py" style="--depth:1"><svg class="icon"><use href="#i-file"/></svg>refund_service.py</button>
             <button class="studio-tree-row" type="button" data-studio-file="src/domain/refund.py" style="--depth:1"><svg class="icon"><use href="#i-file"/></svg>refund.py</button>
             <button class="studio-tree-row active" type="button" data-studio-file="src/webhooks/refund_handler.py" style="--depth:2"><svg class="icon"><use href="#i-file"/></svg>refund_handler.py<span class="tree-badge">M</span></button>
-            <button class="studio-tree-row folder" type="button" style="--depth:0"><svg class="icon"><use href="#i-repo"/></svg>tests</button>
+            <button class="studio-tree-row folder" type="button" style="--depth:0"><svg class="icon"><use href="#i-folder"/></svg>tests</button>
             <button class="studio-tree-row" type="button" data-studio-file="tests/webhooks/test_refund_handler.py" style="--depth:1"><svg class="icon"><use href="#i-file"/></svg>test_refund_handler.py</button>
-            <button class="studio-tree-row folder" type="button" style="--depth:0"><svg class="icon"><use href="#i-repo"/></svg>infra</button>
+            <button class="studio-tree-row folder" type="button" style="--depth:0"><svg class="icon"><use href="#i-folder"/></svg>infra</button>
             <button class="studio-tree-row" type="button" data-studio-file="infra/config/production.yaml" style="--depth:1"><svg class="icon"><use href="#i-file"/></svg>production.yaml</button>
             <button class="studio-tree-row" type="button" data-studio-file="pyproject.toml" style="--depth:0"><svg class="icon"><use href="#i-file"/></svg>pyproject.toml</button>
             <button class="studio-tree-row" type="button" data-studio-file="README.md" style="--depth:0"><svg class="icon"><use href="#i-file"/></svg>README.md</button>
@@ -1681,7 +1816,7 @@ open -a "CodeAxis Studio"</code><button class="cli-copy" type="button" data-cli-
 
         <aside class="studio-agent" aria-label="智能体工作区">
           <div class="studio-agent-head">
-            <div class="studio-agent-avatar"><svg class="icon"><use href="#i-zap"/></svg></div>
+            <div class="studio-agent-avatar"><svg class="icon"><use href="#i-agent"/></svg></div>
             <div class="studio-agent-title"><strong>智能体工作区</strong><span>CodeAxis Agent · PAY-2481</span></div>
             <span class="studio-agent-status review" id="studioAgentStatus"><span class="dot"></span>待审批</span>
           </div>
@@ -1747,19 +1882,20 @@ open -a "CodeAxis Studio"</code><button class="cli-copy" type="button" data-cli-
   <div class="modal-backdrop" id="installerModal">
     <div class="modal installer-modal" role="dialog" aria-modal="true" aria-labelledby="installerTitle">
       <div class="installer-hero">
+        <button class="close-btn" type="button" data-close-modal aria-label="关闭下载窗口"><svg class="icon"><use href="#i-x"/></svg></button>
         <div class="installer-kicker"><span class="dot"></span>Enterprise channel · signed release</div>
         <h2 id="installerTitle">下载 CodeAxis Studio</h2>
         <p>独立安装的桌面研发客户端。内置代码编辑器、智能体工作区、Diff 审查、集成终端与人工审批，适合企业内网研发环境。</p>
         <div class="installer-version"><span>v2.6.0</span><span>macOS · Windows · Linux</span><span>SHA256 已签名</span><span>内网自动更新</span></div>
       </div>
       <div class="installer-body">
-        <div class="installer-section-head"><div><h3>选择安装包</h3><p>由企业制品库签发，下载后请校验发布清单。</p></div><button class="close-btn" type="button" data-close-modal aria-label="关闭下载窗口"><svg class="icon"><use href="#i-x"/></svg></button></div>
+        <div class="installer-section-head"><div><h3>选择安装包</h3><p>由企业制品库签发，下载后请校验发布清单。</p></div></div>
         <div class="install-platform-grid">
-          <article class="install-platform-card"><div class="install-platform-top"><span class="install-platform-icon">⌘</span><div><strong>macOS</strong><small>Apple silicon · Intel</small></div></div><p>原生安装体验，支持 Keychain、Touch ID 与系统通知。</p><button class="install-download" type="button" data-download-platform="macOS .dmg">下载 .dmg <svg class="icon"><use href="#i-external"/></svg></button></article>
-          <article class="install-platform-card"><div class="install-platform-top"><span class="install-platform-icon">⊞</span><div><strong>Windows</strong><small>Windows 10 / 11 · x64</small></div></div><p>MSI 企业静默安装，支持 Credential Manager 与域账户 SSO。</p><button class="install-download" type="button" data-download-platform="Windows .msi">下载 .msi <svg class="icon"><use href="#i-external"/></svg></button></article>
-          <article class="install-platform-card"><div class="install-platform-top"><span class="install-platform-icon">◈</span><div><strong>Linux</strong><small>Ubuntu / RHEL · amd64</small></div></div><p>AppImage 与 DEB/RPM 双通道，适合研发桌面和远程工作站。</p><button class="install-download" type="button" data-download-platform="Linux .AppImage / .deb">下载安装包 <svg class="icon"><use href="#i-external"/></svg></button></article>
+          <article class="install-platform-card"><div class="install-platform-top"><span class="install-platform-icon"><svg class="icon"><use href="#i-laptop"/></svg></span><div><strong>macOS</strong><small>Apple silicon · Intel</small></div></div><p>原生安装体验，支持 Keychain、Touch ID 与系统通知。</p><button class="install-download" type="button" data-download-platform="macOS .dmg">下载 .dmg <svg class="icon"><use href="#i-download"/></svg></button></article>
+          <article class="install-platform-card"><div class="install-platform-top"><span class="install-platform-icon"><svg class="icon"><use href="#i-monitor"/></svg></span><div><strong>Windows</strong><small>Windows 10 / 11 · x64</small></div></div><p>MSI 企业静默安装，支持 Credential Manager 与域账户 SSO。</p><button class="install-download" type="button" data-download-platform="Windows .msi">下载 .msi <svg class="icon"><use href="#i-download"/></svg></button></article>
+          <article class="install-platform-card"><div class="install-platform-top"><span class="install-platform-icon"><svg class="icon"><use href="#i-server"/></svg></span><div><strong>Linux</strong><small>Ubuntu / RHEL · amd64</small></div></div><p>AppImage 与 DEB/RPM 双通道，适合研发桌面和远程工作站。</p><button class="install-download" type="button" data-download-platform="Linux .AppImage / .deb">下载安装包 <svg class="icon"><use href="#i-download"/></svg></button></article>
         </div>
-        <div class="install-artifact"><div class="install-artifact-icon"><svg class="icon"><use href="#i-database"/></svg></div><div class="install-artifact-copy"><strong>企业内网制品库</strong><p>面向受控环境提供统一分发、版本锁定和灰度更新。</p><code>https://artifacts.xingyun.internal/codeaxis/studio/v2.6.0</code></div><button class="install-download" type="button" data-copy-install-url>复制地址 <svg class="icon"><use href="#i-external"/></svg></button></div>
+        <div class="install-artifact"><div class="install-artifact-icon"><svg class="icon"><use href="#i-database"/></svg></div><div class="install-artifact-copy"><strong>企业内网制品库</strong><p>面向受控环境提供统一分发、版本锁定和灰度更新。</p><code>https://artifacts.xingyun.internal/codeaxis/studio/v2.6.0</code></div><button class="install-download" type="button" data-copy-install-url>复制地址 <svg class="icon"><use href="#i-copy"/></svg></button></div>
         <div class="installer-note"><svg class="icon"><use href="#i-shield"/></svg><span>演示原型：生产环境下载需通过企业 SSO，并校验签名、SHA256 与设备合规状态。</span></div>
       </div>
     </div>
@@ -1774,7 +1910,7 @@ open -a "CodeAxis Studio"</code><button class="cli-copy" type="button" data-cli-
   </div>
 
   <div class="modal-backdrop" id="commandPalette">
-    <div class="command-box"><div class="command-input"><svg class="icon"><use href="#i-search"/></svg><input id="commandInput" placeholder="搜索页面和操作…"><kbd class="muted mono">ESC</kbd></div><div class="command-list" id="commandList"><button class="command-item" data-view="overview"><svg class="icon"><use href="#i-grid"/></svg>打开总览<span class="hint">导航</span></button><button class="command-item" data-view="tasks"><svg class="icon"><use href="#i-list"/></svg>打开任务<span class="hint">导航</span></button><button class="command-item" data-view="cli"><svg class="icon"><use href="#i-terminal"/></svg>打开 CLI Studio<span class="hint">导航</span></button><button class="command-item" data-open-studio><svg class="icon"><use href="#i-code"/></svg>启动桌面客户端<span class="hint">操作</span></button><button class="command-item" data-view="evaluations"><svg class="icon"><use href="#i-chart"/></svg>打开评测中心<span class="hint">导航</span></button><button class="command-item" data-view="release"><svg class="icon"><use href="#i-zap"/></svg>打开发布治理<span class="hint">导航</span></button><button class="command-item" data-view="policies"><svg class="icon"><use href="#i-shield"/></svg>打开策略中心<span class="hint">导航</span></button><button class="command-item" data-open-task><svg class="icon"><use href="#i-plus"/></svg>新建任务<span class="hint">操作</span></button><button class="command-item" data-view="audit"><svg class="icon"><use href="#i-audit"/></svg>打开审计日志<span class="hint">导航</span></button></div></div>
+    <div class="command-box"><div class="command-input"><svg class="icon"><use href="#i-search"/></svg><input id="commandInput" placeholder="搜索页面和操作…"><kbd class="muted mono">ESC</kbd></div><div class="command-list" id="commandList"><button class="command-item" data-view="overview"><svg class="icon"><use href="#i-grid"/></svg>打开总览<span class="hint">导航</span></button><button class="command-item" data-view="tasks"><svg class="icon"><use href="#i-list"/></svg>打开任务<span class="hint">导航</span></button><button class="command-item" data-view="cli"><svg class="icon"><use href="#i-terminal"/></svg>打开 CLI Studio<span class="hint">导航</span></button><button class="command-item" data-open-studio><svg class="icon"><use href="#i-laptop"/></svg>启动桌面客户端<span class="hint">操作</span></button><button class="command-item" data-view="evaluations"><svg class="icon"><use href="#i-chart"/></svg>打开评测中心<span class="hint">导航</span></button><button class="command-item" data-view="release"><svg class="icon"><use href="#i-zap"/></svg>打开发布治理<span class="hint">导航</span></button><button class="command-item" data-view="policies"><svg class="icon"><use href="#i-shield"/></svg>打开策略中心<span class="hint">导航</span></button><button class="command-item" data-open-task><svg class="icon"><use href="#i-plus"/></svg>新建任务<span class="hint">操作</span></button><button class="command-item" data-view="audit"><svg class="icon"><use href="#i-audit"/></svg>打开审计日志<span class="hint">导航</span></button></div></div>
   </div>
 
   <div class="toast-wrap" id="toastWrap"></div>

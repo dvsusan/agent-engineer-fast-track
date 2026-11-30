@@ -1,0 +1,72 @@
+{
+  "report_version": 1,
+  "generated_at": "2026-11-27T02:41:41.559+00:00",
+  "scenarios": {
+    "normal": {
+      "scenario": "normal",
+      "status": "passed",
+      "agent_count": 3,
+      "shared_state_revision": 3,
+      "retries": 2,
+      "work_units": 9,
+      "conflict": {
+        "conflict_id": "C001",
+        "type": "weather_vs_preference",
+        "slot": "day2_am",
+        "winner": "safety",
+        "loser": "preference",
+        "from": "jiuxi",
+        "to": "tea_museum",
+        "reason": "day2_am 雨概率 0.80，九溪烟树不适合雨天",
+        "candidates": [
+          "jiuxi",
+          "tea_museum"
+        ],
+        "status": "resolved"
+      },
+      "total_cost": "1749.00",
+      "budget": "3000.00",
+      "issues": []
+    },
+    "overbudget": {
+      "scenario": "overbudget",
+      "status": "blocked",
+      "agent_count": 3,
+      "shared_state_revision": 3,
+      "retries": 2,
+      "work_units": 9,
+      "conflict": {
+        "conflict_id": "C001",
+        "type": "weather_vs_preference",
+        "slot": "day2_am",
+        "winner": "safety",
+        "loser": "preference",
+        "from": "jiuxi",
+        "to": "tea_museum",
+        "reason": "day2_am 雨概率 0.80，九溪烟树不适合雨天",
+        "candidates": [
+          "jiuxi",
+          "tea_museum"
+        ],
+        "status": "resolved"
+      },
+      "total_cost": "1749.00",
+      "budget": "1000.00",
+      "issues": [
+        "预估费用 1749.00 元超过预算 1000.00 元"
+      ]
+    }
+  },
+  "checks": {
+    "normal_passed": true,
+    "overbudget_blocked": true,
+    "normal_conflict_resolved": true,
+    "parallel_agents_used": true,
+    "shared_state_versions_advanced": true,
+    "concurrent_conflicts_retried": true,
+    "budget_blocks_overage": true,
+    "work_budget_within_limit": true,
+    "all_runs_valid": true,
+    "all": true
+  }
+}

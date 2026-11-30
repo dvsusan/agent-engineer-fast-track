@@ -1,0 +1,110 @@
+{
+  "report_version": 1,
+  "generated_at": "2026-11-27T11:02:39.397+00:00",
+  "policy_version": 1,
+  "data": {
+    "record_count": 7,
+    "total": "2270.00"
+  },
+  "jobs": {
+    "safe": {
+      "job": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/50-python-sandbox-charts/jobs/safe_chart_job.py",
+      "status": "completed",
+      "returncode": 0,
+      "duration_ms": 210,
+      "stdout_truncated": false,
+      "stderr_truncated": false,
+      "subprocess_started": true,
+      "handled": true,
+      "validation": {
+        "amounts_recomputed": true,
+        "svg_valid": true,
+        "total": "2270.00",
+        "categories": 4,
+        "days": 4,
+        "width": 960,
+        "height": 540,
+        "has_script": false,
+        "has_foreign_object": false,
+        "has_external_link": false
+      },
+      "artifacts": {
+        "chart_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/50-python-sandbox-charts/artifacts/expense-chart.svg",
+        "analysis_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/50-python-sandbox-charts/artifacts/analysis.json",
+        "chart_bytes": 2332
+      },
+      "analysis": {
+        "currency": "CNY",
+        "total": 2270.0,
+        "categories": [
+          {
+            "name": "交通",
+            "amount": 770.0
+          },
+          {
+            "name": "餐饮",
+            "amount": 660.0
+          },
+          {
+            "name": "住宿",
+            "amount": 680.0
+          },
+          {
+            "name": "门票",
+            "amount": 160.0
+          }
+        ],
+        "daily": [
+          {
+            "date": "2026-11-20",
+            "amount": 500.0
+          },
+          {
+            "date": "2026-11-21",
+            "amount": 900.0
+          },
+          {
+            "date": "2026-11-22",
+            "amount": 420.0
+          },
+          {
+            "date": "2026-11-23",
+            "amount": 450.0
+          }
+        ],
+        "record_count": 7
+      }
+    },
+    "unsafe": {
+      "job": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/50-python-sandbox-charts/jobs/unsafe_network_job.py",
+      "status": "blocked_by_static_policy",
+      "code": "forbidden_import",
+      "message": "禁止导入模块：socket",
+      "subprocess_started": false,
+      "handled": true
+    },
+    "timeout": {
+      "job": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/50-python-sandbox-charts/jobs/timeout_job.py",
+      "status": "timed_out",
+      "returncode": null,
+      "duration_ms": 2007,
+      "stdout_truncated": false,
+      "stderr_truncated": false,
+      "subprocess_started": true,
+      "handled": true
+    }
+  },
+  "artifact_dir": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/50-python-sandbox-charts/artifacts",
+  "checks": {
+    "safe_job_completed": true,
+    "unsafe_job_blocked": true,
+    "unsafe_code_not_executed": true,
+    "timeout_job_terminated": true,
+    "timeout_within_bound": true,
+    "chart_generated": true,
+    "chart_validated": true,
+    "amounts_recomputed": true,
+    "no_unexpected_failure": true,
+    "all": true
+  }
+}

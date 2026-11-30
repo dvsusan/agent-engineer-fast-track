@@ -1,0 +1,8 @@
+{
+  "job": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/50-python-sandbox-charts/jobs/unsafe_network_job.py",
+  "status": "blocked_by_static_policy",
+  "code": "forbidden_import",
+  "message": "禁止导入模块：socket",
+  "subprocess_started": false,
+  "handled": true
+}

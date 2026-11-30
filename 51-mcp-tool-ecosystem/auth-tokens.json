@@ -1,0 +1,21 @@
+{
+  "principals": {
+    "alice": {
+      "display_name": "Alice Chen",
+      "token_sha256": "d51973afa017ef2c8df1cef8606ac17847848f5014cacd838c4bbd46f8c0c4c0",
+      "scopes": [
+        "policy:read",
+        "expense:read",
+        "report:write"
+      ]
+    },
+    "bob": {
+      "display_name": "Bob Li",
+      "token_sha256": "dc3ee72372643073b3c4e59e6eabdfd544486be90507c731920d8ab3133731e8",
+      "scopes": [
+        "policy:read",
+        "expense:read"
+      ]
+    }
+  }
+}

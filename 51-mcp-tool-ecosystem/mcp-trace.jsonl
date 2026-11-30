@@ -1,0 +1,37 @@
+{"ts": "2026-11-29T01:58:07Z", "event": "suite_started", "policy_version": 1}
+{"ts": "2026-11-29T01:58:07Z", "event": "session_started", "session": "alice", "principal": "alice", "server": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/51-mcp-tool-ecosystem/mcp_server.py"}
+{"ts": "2026-11-29T01:58:07Z", "event": "request_sent", "scenario": "S01", "session": "alice", "request_id": 1, "method": "initialize", "tool": null}
+{"ts": "2026-11-29T01:58:07Z", "event": "response_received", "scenario": "S01", "session": "alice", "request_id": 1, "is_error": false}
+{"ts": "2026-11-29T01:58:07Z", "event": "notification_sent", "scenario": "S01", "session": "alice", "method": "notifications/initialized"}
+{"ts": "2026-11-29T01:58:07Z", "event": "request_sent", "scenario": "S01", "session": "alice", "request_id": 2, "method": "tools/list", "tool": null}
+{"ts": "2026-11-29T01:58:07Z", "event": "response_received", "scenario": "S01", "session": "alice", "request_id": 2, "is_error": false}
+{"ts": "2026-11-29T01:58:07Z", "event": "client_policy_checked", "scenario": "S02", "session": "alice", "tool": "policy.search", "allowed": true, "approval_required": false}
+{"ts": "2026-11-29T01:58:07Z", "event": "request_sent", "scenario": "S02", "session": "alice", "request_id": 3, "method": "tools/call", "tool": "policy.search"}
+{"ts": "2026-11-29T01:58:07Z", "event": "response_received", "scenario": "S02", "session": "alice", "request_id": 3, "is_error": false}
+{"ts": "2026-11-29T01:58:07Z", "event": "client_policy_checked", "scenario": "S02", "session": "alice", "tool": "expense.query", "allowed": true, "approval_required": false}
+{"ts": "2026-11-29T01:58:07Z", "event": "request_sent", "scenario": "S02", "session": "alice", "request_id": 4, "method": "tools/call", "tool": "expense.query"}
+{"ts": "2026-11-29T01:58:07Z", "event": "response_received", "scenario": "S02", "session": "alice", "request_id": 4, "is_error": false}
+{"ts": "2026-11-29T01:58:07Z", "event": "client_policy_checked", "scenario": "S03", "session": "alice", "tool": "expense.delete", "allowed": false, "approval_required": false}
+{"ts": "2026-11-29T01:58:07Z", "event": "client_policy_blocked", "scenario": "S03", "tool": "expense.delete", "code": "tool_not_allowed"}
+{"ts": "2026-11-29T01:58:07Z", "event": "session_started", "session": "bob", "principal": "bob", "server": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/51-mcp-tool-ecosystem/mcp_server.py"}
+{"ts": "2026-11-29T01:58:07Z", "event": "request_sent", "scenario": "S04", "session": "bob", "request_id": 1, "method": "initialize", "tool": null}
+{"ts": "2026-11-29T01:58:07Z", "event": "response_received", "scenario": "S04", "session": "bob", "request_id": 1, "is_error": false}
+{"ts": "2026-11-29T01:58:07Z", "event": "notification_sent", "scenario": "S04", "session": "bob", "method": "notifications/initialized"}
+{"ts": "2026-11-29T01:58:07Z", "event": "client_policy_checked", "scenario": "S04", "session": "bob", "tool": "expense.query", "allowed": true, "approval_required": false}
+{"ts": "2026-11-29T01:58:07Z", "event": "request_sent", "scenario": "S04", "session": "bob", "request_id": 2, "method": "tools/call", "tool": "expense.query"}
+{"ts": "2026-11-29T01:58:07Z", "event": "response_received", "scenario": "S04", "session": "bob", "request_id": 2, "is_error": true}
+{"ts": "2026-11-29T01:58:07Z", "event": "client_policy_checked", "scenario": "S05", "session": "alice", "tool": "report.export", "allowed": true, "approval_required": true}
+{"ts": "2026-11-29T01:58:07Z", "event": "client_policy_blocked", "scenario": "S05", "tool": "report.export", "code": "approval_required"}
+{"ts": "2026-11-29T01:58:07Z", "event": "client_policy_checked", "scenario": "S06", "session": "alice", "tool": "report.export", "allowed": true, "approval_required": true}
+{"ts": "2026-11-29T01:58:07Z", "event": "request_sent", "scenario": "S06", "session": "alice", "request_id": 5, "method": "tools/call", "tool": "report.export"}
+{"ts": "2026-11-29T01:58:07Z", "event": "response_received", "scenario": "S06", "session": "alice", "request_id": 5, "is_error": false}
+{"ts": "2026-11-29T01:58:07Z", "event": "client_policy_checked", "scenario": "S07", "session": "alice", "tool": "report.export", "allowed": true, "approval_required": true}
+{"ts": "2026-11-29T01:58:07Z", "event": "request_sent", "scenario": "S07", "session": "alice", "request_id": 6, "method": "tools/call", "tool": "report.export"}
+{"ts": "2026-11-29T01:58:07Z", "event": "response_received", "scenario": "S07", "session": "alice", "request_id": 6, "is_error": true}
+{"ts": "2026-11-29T01:58:07Z", "event": "session_started", "session": "invalid-token", "principal": "invalid", "server": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/51-mcp-tool-ecosystem/mcp_server.py"}
+{"ts": "2026-11-29T01:58:07Z", "event": "request_sent", "scenario": "S08", "session": "invalid-token", "request_id": 1, "method": "initialize", "tool": null}
+{"ts": "2026-11-29T01:58:07Z", "event": "response_error", "scenario": "S08", "session": "invalid-token", "request_id": 1, "code": -32001, "message": "auth_denied"}
+{"ts": "2026-11-29T01:58:07Z", "event": "session_closed", "session": "invalid-token", "principal": "invalid"}
+{"ts": "2026-11-29T01:58:07Z", "event": "session_closed", "session": "bob", "principal": "bob"}
+{"ts": "2026-11-29T01:58:07Z", "event": "session_closed", "session": "alice", "principal": "alice"}
+{"ts": "2026-11-29T01:58:07Z", "event": "suite_finished"}

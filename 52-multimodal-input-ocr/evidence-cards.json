@@ -1,0 +1,303 @@
+{
+  "card_count": 15,
+  "cards": [
+    {
+      "field_id": "invoice.invoice_no",
+      "document": "invoice",
+      "name": "发票编号",
+      "value": "INV-2026-11",
+      "page": 1,
+      "bbox": {
+        "x0": 216,
+        "y0": 82,
+        "x1": 411,
+        "y1": 103,
+        "width": 195,
+        "height": 21
+      },
+      "raw_text": "INVOICE INV-2026-11",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "invoice.vendor",
+      "document": "invoice",
+      "name": "供应商",
+      "value": "WEST LAKE HOTEL",
+      "page": 1,
+      "bbox": {
+        "x0": 198,
+        "y0": 127,
+        "x1": 465,
+        "y1": 148,
+        "width": 267,
+        "height": 21
+      },
+      "raw_text": "VENDOR WEST LAKE HOTEL",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "invoice.issue_date",
+      "document": "invoice",
+      "name": "开票日期",
+      "value": "2026-11-18",
+      "page": 1,
+      "bbox": {
+        "x0": 162,
+        "y0": 172,
+        "x1": 339,
+        "y1": 193,
+        "width": 177,
+        "height": 21
+      },
+      "raw_text": "DATE 2026-11-18",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "invoice.item_id",
+      "document": "invoice",
+      "name": "费用项目号",
+      "value": "EXP-1001",
+      "page": 1,
+      "bbox": {
+        "x0": 162,
+        "y0": 217,
+        "x1": 303,
+        "y1": 238,
+        "width": 141,
+        "height": 21
+      },
+      "raw_text": "ITEM EXP-1001",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "invoice.subtotal",
+      "document": "invoice",
+      "name": "小计",
+      "value": "1203.20",
+      "page": 1,
+      "bbox": {
+        "x0": 234,
+        "y0": 262,
+        "x1": 357,
+        "y1": 283,
+        "width": 123,
+        "height": 21
+      },
+      "raw_text": "SUBTOTAL 1203.20",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "invoice.tax",
+      "document": "invoice",
+      "name": "税额",
+      "value": "76.80",
+      "page": 1,
+      "bbox": {
+        "x0": 144,
+        "y0": 308,
+        "x1": 231,
+        "y1": 329,
+        "width": 87,
+        "height": 21
+      },
+      "raw_text": "TAX 76.80",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "invoice.total",
+      "document": "invoice",
+      "name": "含税总额",
+      "value": "1280.00",
+      "page": 1,
+      "bbox": {
+        "x0": 252,
+        "y0": 353,
+        "x1": 375,
+        "y1": 374,
+        "width": 123,
+        "height": 21
+      },
+      "raw_text": "TOTAL CNY 1280.00",
+      "confidence": 0.718,
+      "review_required": true,
+      "candidates": [
+        {
+          "char": "8",
+          "similarity": 0.971
+        },
+        {
+          "char": "6",
+          "similarity": 0.943
+        },
+        {
+          "char": "B",
+          "similarity": 0.943
+        }
+      ]
+    },
+    {
+      "field_id": "report.report_no",
+      "document": "report",
+      "name": "报表编号",
+      "value": "RPT-2026-11",
+      "page": 2,
+      "bbox": {
+        "x0": 197,
+        "y0": 64,
+        "x1": 392,
+        "y1": 85,
+        "width": 195,
+        "height": 21
+      },
+      "raw_text": "REPORT RPT-2026-11",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "report.period",
+      "document": "report",
+      "name": "报表期间",
+      "value": "2026-11",
+      "page": 2,
+      "bbox": {
+        "x0": 197,
+        "y0": 103,
+        "x1": 320,
+        "y1": 124,
+        "width": 123,
+        "height": 21
+      },
+      "raw_text": "PERIOD 2026-11",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "report.revenue",
+      "document": "report",
+      "name": "收入",
+      "value": "9600.00",
+      "page": 2,
+      "bbox": {
+        "x0": 216,
+        "y0": 142,
+        "x1": 339,
+        "y1": 163,
+        "width": 123,
+        "height": 21
+      },
+      "raw_text": "REVENUE 9600.00",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "report.expense",
+      "document": "report",
+      "name": "费用",
+      "value": "1280.00",
+      "page": 2,
+      "bbox": {
+        "x0": 216,
+        "y0": 181,
+        "x1": 339,
+        "y1": 202,
+        "width": 123,
+        "height": 21
+      },
+      "raw_text": "EXPENSE 1280.00",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "report.profit",
+      "document": "report",
+      "name": "利润",
+      "value": "8320.00",
+      "page": 2,
+      "bbox": {
+        "x0": 198,
+        "y0": 220,
+        "x1": 321,
+        "y1": 241,
+        "width": 123,
+        "height": 21
+      },
+      "raw_text": "PROFIT 8320.00",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "report.table.hotel",
+      "document": "report",
+      "name": "费用表-HOTEL",
+      "value": "900.00",
+      "page": 2,
+      "bbox": {
+        "x0": 72,
+        "y0": 338,
+        "x1": 285,
+        "y1": 359,
+        "width": 213,
+        "height": 21
+      },
+      "raw_text": "HOTEL 900.00",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "report.table.meals",
+      "document": "report",
+      "name": "费用表-MEALS",
+      "value": "250.00",
+      "page": 2,
+      "bbox": {
+        "x0": 72,
+        "y0": 377,
+        "x1": 285,
+        "y1": 398,
+        "width": 213,
+        "height": 21
+      },
+      "raw_text": "MEALS 250.00",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    },
+    {
+      "field_id": "report.table.transport",
+      "document": "report",
+      "name": "费用表-TRANSPORT",
+      "value": "130.00",
+      "page": 2,
+      "bbox": {
+        "x0": 72,
+        "y0": 416,
+        "x1": 357,
+        "y1": 437,
+        "width": 285,
+        "height": 21
+      },
+      "raw_text": "TRANSPORT 130.00",
+      "confidence": 1.0,
+      "review_required": false,
+      "candidates": []
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "request_set_version": 1,
+  "requests": {
+    "normal": {
+      "request_id": "normal",
+      "user_id": "alice",
+      "prompt": "周末去杭州两天，两个人，喜欢拍照和美食，预算 3000 元，节奏轻松，雨天要有备选。",
+      "days": 2,
+      "travelers": 2,
+      "budget": "3000.00",
+      "interests": ["拍照", "美食"],
+      "constraints": ["轻松", "雨天有备选"]
+    },
+    "overbudget": {
+      "request_id": "overbudget",
+      "user_id": "bob",
+      "prompt": "周末去杭州两天，两个人，喜欢拍照和美食，预算只有 1000 元，雨天要有备选。",
+      "days": 2,
+      "travelers": 2,
+      "budget": "1000.00",
+      "interests": ["拍照", "美食"],
+      "constraints": ["轻松", "雨天有备选"]
+    }
+  }
+}

@@ -1,0 +1,767 @@
+{
+  "checks": {
+    "evidence_cards_indexed": true,
+    "two_pages_indexed": true,
+    "q1_invoice_total": true,
+    "q2_table_sum": true,
+    "q3_report_profit": true,
+    "q4_visual_region": true,
+    "q5_review_disclosure": true,
+    "q6_refusal": true,
+    "answered_answers_have_citations": true,
+    "refused_answers_have_no_citations": true,
+    "citation_ids_unique": true,
+    "citation_geometry_valid": true,
+    "trace_written": true,
+    "all": true
+  },
+  "index": {
+    "unit_count": 15,
+    "page_count": 2,
+    "region_types": {
+      "amount_region": 6,
+      "date_region": 2,
+      "identity_region": 4,
+      "table_region": 3
+    }
+  },
+  "queries": [
+    {
+      "query_id": "Q1",
+      "question": "发票上的含税总额是多少？",
+      "expected_status": "answered",
+      "expected_contains": [
+        "1280.00"
+      ]
+    },
+    {
+      "query_id": "Q2",
+      "question": "住宿和餐饮一共多少钱？",
+      "expected_status": "answered",
+      "expected_contains": [
+        "1150.00"
+      ]
+    },
+    {
+      "query_id": "Q3",
+      "question": "报表利润是多少？",
+      "expected_status": "answered",
+      "expected_contains": [
+        "8320.00"
+      ]
+    },
+    {
+      "query_id": "Q4",
+      "question": "含税总额在图片的哪个区域？",
+      "expected_status": "answered",
+      "expected_contains": [
+        "第 1 页",
+        "x0=252",
+        "y0=353"
+      ]
+    },
+    {
+      "query_id": "Q5",
+      "question": "哪些字段需要人工复核？",
+      "expected_status": "answered",
+      "expected_contains": [
+        "0.718",
+        "8/6/B"
+      ]
+    },
+    {
+      "query_id": "Q6",
+      "question": "去年未报销的机票多少钱？",
+      "expected_status": "refused",
+      "expected_contains": [
+        "证据不足"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "query_id": "Q1",
+      "question": "发票上的含税总额是多少？",
+      "status": "answered",
+      "intent": "amount",
+      "answer": "含税总额是 1280.00 元。[1]",
+      "citations": [
+        {
+          "index": 1,
+          "unit_id": "invoice.total",
+          "document": "invoice",
+          "label": "含税总额",
+          "quote": "TOTAL CNY 1280.00",
+          "page": 1,
+          "bbox": {
+            "x0": 252,
+            "y0": 353,
+            "x1": 375,
+            "y1": 374,
+            "width": 123,
+            "height": 21
+          },
+          "confidence": 0.718,
+          "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-1.ppm"
+        }
+      ],
+      "retrieved": [
+        {
+          "unit_id": "invoice.total",
+          "label": "含税总额",
+          "score": 5.7307,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "invoice.subtotal",
+          "label": "小计",
+          "score": 1.904,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "invoice.tax",
+          "label": "税额",
+          "score": 1.904,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "invoice.invoice_no",
+          "label": "发票编号",
+          "score": 1.088,
+          "page": 1,
+          "region_type": "identity_region"
+        },
+        {
+          "unit_id": "invoice.issue_date",
+          "label": "开票日期",
+          "score": 1.0556,
+          "page": 1,
+          "region_type": "date_region"
+        },
+        {
+          "unit_id": "invoice.vendor",
+          "label": "供应商",
+          "score": 1.0556,
+          "page": 1,
+          "region_type": "identity_region"
+        },
+        {
+          "unit_id": "invoice.item_id",
+          "label": "费用项目号",
+          "score": 0.9728,
+          "page": 1,
+          "region_type": "identity_region"
+        }
+      ],
+      "diagnostics": {
+        "query_terms": [
+          "上的",
+          "发票",
+          "含税",
+          "总额",
+          "是多",
+          "的含",
+          "票上",
+          "税总",
+          "额是"
+        ],
+        "intent": "amount",
+        "document_filter": "invoice",
+        "minimum_score": 0.8,
+        "specific_terms": [
+          "上的",
+          "发票",
+          "含税",
+          "总额",
+          "是多",
+          "的含",
+          "票上",
+          "税总",
+          "额是"
+        ],
+        "matched_specific_terms": [
+          "发票",
+          "含税",
+          "总额",
+          "税总"
+        ]
+      }
+    },
+    {
+      "query_id": "Q2",
+      "question": "住宿和餐饮一共多少钱？",
+      "status": "answered",
+      "intent": "sum",
+      "answer": "住宿、餐饮合计 1150.00 元。[1][2]",
+      "citations": [
+        {
+          "index": 1,
+          "unit_id": "report.table.hotel",
+          "document": "report",
+          "label": "费用表-HOTEL",
+          "quote": "HOTEL 900.00",
+          "page": 2,
+          "bbox": {
+            "x0": 72,
+            "y0": 338,
+            "x1": 285,
+            "y1": 359,
+            "width": 213,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm"
+        },
+        {
+          "index": 2,
+          "unit_id": "report.table.meals",
+          "document": "report",
+          "label": "费用表-MEALS",
+          "quote": "MEALS 250.00",
+          "page": 2,
+          "bbox": {
+            "x0": 72,
+            "y0": 377,
+            "x1": 285,
+            "y1": 398,
+            "width": 213,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm"
+        }
+      ],
+      "retrieved": [
+        {
+          "unit_id": "report.table.hotel",
+          "label": "费用表-HOTEL",
+          "score": 3.0676,
+          "page": 2,
+          "region_type": "table_region"
+        },
+        {
+          "unit_id": "report.table.meals",
+          "label": "费用表-MEALS",
+          "score": 3.0676,
+          "page": 2,
+          "region_type": "table_region"
+        },
+        {
+          "unit_id": "invoice.total",
+          "label": "含税总额",
+          "score": 1.4249,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "report.table.transport",
+          "label": "费用表-TRANSPORT",
+          "score": 0.8,
+          "page": 2,
+          "region_type": "table_region"
+        },
+        {
+          "unit_id": "invoice.invoice_no",
+          "label": "发票编号",
+          "score": 0.0,
+          "page": 1,
+          "region_type": "identity_region"
+        },
+        {
+          "unit_id": "invoice.issue_date",
+          "label": "开票日期",
+          "score": 0.0,
+          "page": 1,
+          "region_type": "date_region"
+        },
+        {
+          "unit_id": "invoice.item_id",
+          "label": "费用项目号",
+          "score": 0.0,
+          "page": 1,
+          "region_type": "identity_region"
+        },
+        {
+          "unit_id": "invoice.subtotal",
+          "label": "小计",
+          "score": 0.0,
+          "page": 1,
+          "region_type": "amount_region"
+        }
+      ],
+      "diagnostics": {
+        "query_terms": [
+          "一共",
+          "住宿",
+          "共多",
+          "和餐",
+          "宿和",
+          "少钱",
+          "餐饮",
+          "饮一"
+        ],
+        "intent": "sum",
+        "document_filter": null,
+        "minimum_score": 0.8,
+        "specific_terms": [
+          "住宿",
+          "共多",
+          "和餐",
+          "宿和",
+          "餐饮",
+          "饮一"
+        ],
+        "matched_specific_terms": [
+          "住宿"
+        ],
+        "selected_categories": [
+          "HOTEL",
+          "MEALS"
+        ]
+      }
+    },
+    {
+      "query_id": "Q3",
+      "question": "报表利润是多少？",
+      "status": "answered",
+      "intent": "amount",
+      "answer": "利润是 8320.00 元。[1]",
+      "citations": [
+        {
+          "index": 1,
+          "unit_id": "report.profit",
+          "document": "report",
+          "label": "利润",
+          "quote": "PROFIT 8320.00",
+          "page": 2,
+          "bbox": {
+            "x0": 198,
+            "y0": 220,
+            "x1": 321,
+            "y1": 241,
+            "width": 123,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm"
+        }
+      ],
+      "retrieved": [
+        {
+          "unit_id": "report.profit",
+          "label": "利润",
+          "score": 4.5791,
+          "page": 2,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "report.revenue",
+          "label": "收入",
+          "score": 1.7547,
+          "page": 2,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "report.expense",
+          "label": "费用",
+          "score": 1.7194,
+          "page": 2,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "report.report_no",
+          "label": "报表编号",
+          "score": 0.9872,
+          "page": 2,
+          "region_type": "identity_region"
+        },
+        {
+          "unit_id": "report.period",
+          "label": "报表期间",
+          "score": 0.9578,
+          "page": 2,
+          "region_type": "date_region"
+        },
+        {
+          "unit_id": "report.table.hotel",
+          "label": "费用表-HOTEL",
+          "score": 0.9059,
+          "page": 2,
+          "region_type": "table_region"
+        },
+        {
+          "unit_id": "report.table.meals",
+          "label": "费用表-MEALS",
+          "score": 0.9059,
+          "page": 2,
+          "region_type": "table_region"
+        },
+        {
+          "unit_id": "report.table.transport",
+          "label": "费用表-TRANSPORT",
+          "score": 0.9059,
+          "page": 2,
+          "region_type": "table_region"
+        }
+      ],
+      "diagnostics": {
+        "query_terms": [
+          "利润",
+          "报表",
+          "是多",
+          "润是",
+          "表利"
+        ],
+        "intent": "amount",
+        "document_filter": "report",
+        "minimum_score": 0.8,
+        "specific_terms": [
+          "利润",
+          "报表",
+          "是多",
+          "润是",
+          "表利"
+        ],
+        "matched_specific_terms": [
+          "利润",
+          "报表"
+        ]
+      }
+    },
+    {
+      "query_id": "Q4",
+      "question": "含税总额在图片的哪个区域？",
+      "status": "answered",
+      "intent": "locate",
+      "answer": "含税总额位于第 1 页，区域 x0=252, y0=353, x1=375, y1=374；原文为“TOTAL CNY 1280.00”。[1]",
+      "citations": [
+        {
+          "index": 1,
+          "unit_id": "invoice.total",
+          "document": "invoice",
+          "label": "含税总额",
+          "quote": "TOTAL CNY 1280.00",
+          "page": 1,
+          "bbox": {
+            "x0": 252,
+            "y0": 353,
+            "x1": 375,
+            "y1": 374,
+            "width": 123,
+            "height": 21
+          },
+          "confidence": 0.718,
+          "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-1.ppm"
+        }
+      ],
+      "retrieved": [
+        {
+          "unit_id": "invoice.total",
+          "label": "含税总额",
+          "score": 4.4746,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "invoice.invoice_no",
+          "label": "发票编号",
+          "score": 0.2,
+          "page": 1,
+          "region_type": "identity_region"
+        },
+        {
+          "unit_id": "invoice.issue_date",
+          "label": "开票日期",
+          "score": 0.2,
+          "page": 1,
+          "region_type": "date_region"
+        },
+        {
+          "unit_id": "invoice.item_id",
+          "label": "费用项目号",
+          "score": 0.2,
+          "page": 1,
+          "region_type": "identity_region"
+        },
+        {
+          "unit_id": "invoice.subtotal",
+          "label": "小计",
+          "score": 0.2,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "invoice.tax",
+          "label": "税额",
+          "score": 0.2,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "invoice.vendor",
+          "label": "供应商",
+          "score": 0.2,
+          "page": 1,
+          "region_type": "identity_region"
+        },
+        {
+          "unit_id": "report.expense",
+          "label": "费用",
+          "score": 0.2,
+          "page": 2,
+          "region_type": "amount_region"
+        }
+      ],
+      "diagnostics": {
+        "query_terms": [
+          "个区",
+          "区域",
+          "含税",
+          "图片",
+          "在图",
+          "总额",
+          "片的",
+          "的哪",
+          "税总",
+          "额在"
+        ],
+        "intent": "locate",
+        "document_filter": null,
+        "minimum_score": 0.8,
+        "specific_terms": [
+          "个区",
+          "含税",
+          "在图",
+          "总额",
+          "片的",
+          "的哪",
+          "税总",
+          "额在"
+        ],
+        "matched_specific_terms": [
+          "含税",
+          "总额",
+          "税总"
+        ]
+      }
+    },
+    {
+      "query_id": "Q5",
+      "question": "哪些字段需要人工复核？",
+      "status": "answered",
+      "intent": "review",
+      "answer": "含税总额需要人工复核：置信度 0.718，候选为 8/6/B，位于第 1 页。[1]",
+      "citations": [
+        {
+          "index": 1,
+          "unit_id": "invoice.total",
+          "document": "invoice",
+          "label": "含税总额",
+          "quote": "TOTAL CNY 1280.00",
+          "page": 1,
+          "bbox": {
+            "x0": 252,
+            "y0": 353,
+            "x1": 375,
+            "y1": 374,
+            "width": 123,
+            "height": 21
+          },
+          "confidence": 0.718,
+          "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-1.ppm"
+        }
+      ],
+      "retrieved": [
+        {
+          "unit_id": "invoice.total",
+          "label": "含税总额",
+          "score": 6.2746,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "invoice.invoice_no",
+          "label": "发票编号",
+          "score": 0.0,
+          "page": 1,
+          "region_type": "identity_region"
+        },
+        {
+          "unit_id": "invoice.issue_date",
+          "label": "开票日期",
+          "score": 0.0,
+          "page": 1,
+          "region_type": "date_region"
+        },
+        {
+          "unit_id": "invoice.item_id",
+          "label": "费用项目号",
+          "score": 0.0,
+          "page": 1,
+          "region_type": "identity_region"
+        },
+        {
+          "unit_id": "invoice.subtotal",
+          "label": "小计",
+          "score": 0.0,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "invoice.tax",
+          "label": "税额",
+          "score": 0.0,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "invoice.vendor",
+          "label": "供应商",
+          "score": 0.0,
+          "page": 1,
+          "region_type": "identity_region"
+        },
+        {
+          "unit_id": "report.expense",
+          "label": "费用",
+          "score": 0.0,
+          "page": 2,
+          "region_type": "amount_region"
+        }
+      ],
+      "diagnostics": {
+        "query_terms": [
+          "些字",
+          "人工",
+          "复核",
+          "字段",
+          "工复",
+          "段需",
+          "要人"
+        ],
+        "intent": "review",
+        "document_filter": null,
+        "minimum_score": 0.8,
+        "specific_terms": [
+          "些字",
+          "人工",
+          "复核",
+          "工复",
+          "段需",
+          "要人"
+        ],
+        "matched_specific_terms": [
+          "人工",
+          "复核",
+          "工复"
+        ]
+      }
+    },
+    {
+      "query_id": "Q6",
+      "question": "去年未报销的机票多少钱？",
+      "status": "refused",
+      "intent": "amount",
+      "answer": "现有证据不足，无法可靠回答该问题。",
+      "citations": [],
+      "retrieved": [
+        {
+          "unit_id": "invoice.total",
+          "label": "含税总额",
+          "score": 2.1249,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "invoice.subtotal",
+          "label": "小计",
+          "score": 0.7,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "invoice.tax",
+          "label": "税额",
+          "score": 0.7,
+          "page": 1,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "report.expense",
+          "label": "费用",
+          "score": 0.7,
+          "page": 2,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "report.profit",
+          "label": "利润",
+          "score": 0.7,
+          "page": 2,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "report.revenue",
+          "label": "收入",
+          "score": 0.7,
+          "page": 2,
+          "region_type": "amount_region"
+        },
+        {
+          "unit_id": "invoice.invoice_no",
+          "label": "发票编号",
+          "score": 0.0,
+          "page": 1,
+          "region_type": "identity_region"
+        },
+        {
+          "unit_id": "invoice.issue_date",
+          "label": "开票日期",
+          "score": 0.0,
+          "page": 1,
+          "region_type": "date_region"
+        }
+      ],
+      "diagnostics": {
+        "query_terms": [
+          "去年",
+          "少钱",
+          "年未",
+          "报销",
+          "未报",
+          "机票",
+          "的机",
+          "票多",
+          "销的"
+        ],
+        "intent": "amount",
+        "document_filter": null,
+        "minimum_score": 0.8,
+        "specific_terms": [
+          "去年",
+          "年未",
+          "报销",
+          "未报",
+          "机票",
+          "的机",
+          "票多",
+          "销的"
+        ],
+        "matched_specific_terms": [],
+        "reason": "no_specific_evidence"
+      }
+    }
+  ],
+  "artifacts": {
+    "index": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/53-multimodal-rag-citations/region-index.json",
+    "answers": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/53-multimodal-rag-citations/answers.md",
+    "trace": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/53-multimodal-rag-citations/rag-trace.jsonl",
+    "evidence_source": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/evidence-cards.json",
+    "evidence_sha256": "2231bc306694fbf6a8803172f56a1fd2e96828609361fe514b0440fe91b58ecd",
+    "multimodal_source": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/multimodal-report.json",
+    "multimodal_sha256": "a87513a894e1d072a6e4dfb8b090474fbe955e64f82ea216daad442759e61e93"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "expenses": {
+    "EXP-1001": {
+      "owner": "alice",
+      "amount": "1280.00",
+      "category": "住宿",
+      "city": "杭州",
+      "status": "pending_review",
+      "invoice": "INV-2026-1001",
+      "submitted_at": "2026-11-20"
+    },
+    "EXP-1002": {
+      "owner": "bob",
+      "amount": "860.00",
+      "category": "交通",
+      "city": "上海",
+      "status": "approved",
+      "invoice": "INV-2026-1002",
+      "submitted_at": "2026-11-21"
+    }
+  }
+}

@@ -1,0 +1,639 @@
+{
+  "unit_count": 15,
+  "page_count": 2,
+  "average_length": 10.9333,
+  "pages": [
+    {
+      "page": 1,
+      "width": 960,
+      "height": 540,
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-1.ppm"
+    },
+    {
+      "page": 2,
+      "width": 960,
+      "height": 540,
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm"
+    }
+  ],
+  "units": [
+    {
+      "unit_id": "invoice.invoice_no",
+      "document": "invoice",
+      "label": "发票编号",
+      "value": "INV-2026-11",
+      "raw_text": "INVOICE INV-2026-11",
+      "page": 1,
+      "bbox": {
+        "x0": 216,
+        "y0": 82,
+        "x1": 411,
+        "y1": 103,
+        "width": 195,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "identity_region",
+      "aliases": [
+        "发票",
+        "编号",
+        "invoice",
+        "number"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-1.ppm",
+      "terms": [
+        "11",
+        "2026",
+        "inv",
+        "invoice",
+        "invoice.invoice_no",
+        "number",
+        "发票",
+        "发票编号",
+        "票编",
+        "编号"
+      ]
+    },
+    {
+      "unit_id": "invoice.vendor",
+      "document": "invoice",
+      "label": "供应商",
+      "value": "WEST LAKE HOTEL",
+      "raw_text": "VENDOR WEST LAKE HOTEL",
+      "page": 1,
+      "bbox": {
+        "x0": 198,
+        "y0": 127,
+        "x1": 465,
+        "y1": 148,
+        "width": 267,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "identity_region",
+      "aliases": [
+        "发票",
+        "供应商",
+        "酒店",
+        "vendor"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-1.ppm",
+      "terms": [
+        "hotel",
+        "invoice",
+        "invoice.vendor",
+        "lake",
+        "vendor",
+        "west",
+        "供应",
+        "供应商",
+        "发票",
+        "应商",
+        "酒店"
+      ]
+    },
+    {
+      "unit_id": "invoice.issue_date",
+      "document": "invoice",
+      "label": "开票日期",
+      "value": "2026-11-18",
+      "raw_text": "DATE 2026-11-18",
+      "page": 1,
+      "bbox": {
+        "x0": 162,
+        "y0": 172,
+        "x1": 339,
+        "y1": 193,
+        "width": 177,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "date_region",
+      "aliases": [
+        "发票",
+        "日期",
+        "date"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-1.ppm",
+      "terms": [
+        "11",
+        "18",
+        "2026",
+        "date",
+        "invoice",
+        "invoice.issue_date",
+        "发票",
+        "开票",
+        "开票日期",
+        "日期",
+        "票日"
+      ]
+    },
+    {
+      "unit_id": "invoice.item_id",
+      "document": "invoice",
+      "label": "费用项目号",
+      "value": "EXP-1001",
+      "raw_text": "ITEM EXP-1001",
+      "page": 1,
+      "bbox": {
+        "x0": 162,
+        "y0": 217,
+        "x1": 303,
+        "y1": 238,
+        "width": 141,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "identity_region",
+      "aliases": [
+        "发票",
+        "项目",
+        "费用编号",
+        "item"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-1.ppm",
+      "terms": [
+        "1001",
+        "exp",
+        "invoice",
+        "invoice.item_id",
+        "item",
+        "发票",
+        "用编",
+        "用项",
+        "目号",
+        "编号",
+        "费用",
+        "费用编号",
+        "费用项目号",
+        "项目"
+      ]
+    },
+    {
+      "unit_id": "invoice.subtotal",
+      "document": "invoice",
+      "label": "小计",
+      "value": "1203.20",
+      "raw_text": "SUBTOTAL 1203.20",
+      "page": 1,
+      "bbox": {
+        "x0": 234,
+        "y0": 262,
+        "x1": 357,
+        "y1": 283,
+        "width": 123,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "amount_region",
+      "aliases": [
+        "发票",
+        "小计",
+        "subtotal",
+        "金额"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-1.ppm",
+      "terms": [
+        "1203.20",
+        "invoice",
+        "invoice.subtotal",
+        "subtotal",
+        "发票",
+        "小计",
+        "金额"
+      ]
+    },
+    {
+      "unit_id": "invoice.tax",
+      "document": "invoice",
+      "label": "税额",
+      "value": "76.80",
+      "raw_text": "TAX 76.80",
+      "page": 1,
+      "bbox": {
+        "x0": 144,
+        "y0": 308,
+        "x1": 231,
+        "y1": 329,
+        "width": 87,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "amount_region",
+      "aliases": [
+        "发票",
+        "税额",
+        "tax",
+        "金额"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-1.ppm",
+      "terms": [
+        "76.80",
+        "invoice",
+        "invoice.tax",
+        "tax",
+        "发票",
+        "税额",
+        "金额"
+      ]
+    },
+    {
+      "unit_id": "invoice.total",
+      "document": "invoice",
+      "label": "含税总额",
+      "value": "1280.00",
+      "raw_text": "TOTAL CNY 1280.00",
+      "page": 1,
+      "bbox": {
+        "x0": 252,
+        "y0": 353,
+        "x1": 375,
+        "y1": 374,
+        "width": 123,
+        "height": 21
+      },
+      "confidence": 0.718,
+      "review_required": true,
+      "region_type": "amount_region",
+      "aliases": [
+        "发票",
+        "总额",
+        "含税总额",
+        "total",
+        "金额",
+        "多少钱",
+        "人工复核",
+        "低置信",
+        "不确定",
+        "复核",
+        "review"
+      ],
+      "candidates": [
+        "8",
+        "6",
+        "B"
+      ],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-1.ppm",
+      "terms": [
+        "1280.00",
+        "6",
+        "8",
+        "b",
+        "cny",
+        "invoice",
+        "invoice.total",
+        "review",
+        "total",
+        "不确",
+        "不确定",
+        "人工",
+        "人工复核",
+        "低置",
+        "低置信",
+        "发票",
+        "含税",
+        "含税总额",
+        "复核",
+        "多少钱",
+        "少钱",
+        "工复",
+        "总额",
+        "确定",
+        "税总",
+        "置信",
+        "金额"
+      ]
+    },
+    {
+      "unit_id": "report.report_no",
+      "document": "report",
+      "label": "报表编号",
+      "value": "RPT-2026-11",
+      "raw_text": "REPORT RPT-2026-11",
+      "page": 2,
+      "bbox": {
+        "x0": 197,
+        "y0": 64,
+        "x1": 392,
+        "y1": 85,
+        "width": 195,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "identity_region",
+      "aliases": [
+        "报表",
+        "编号",
+        "report"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm",
+      "terms": [
+        "11",
+        "2026",
+        "report",
+        "report.report_no",
+        "rpt",
+        "报表",
+        "报表编号",
+        "编号",
+        "表编"
+      ]
+    },
+    {
+      "unit_id": "report.period",
+      "document": "report",
+      "label": "报表期间",
+      "value": "2026-11",
+      "raw_text": "PERIOD 2026-11",
+      "page": 2,
+      "bbox": {
+        "x0": 197,
+        "y0": 103,
+        "x1": 320,
+        "y1": 124,
+        "width": 123,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "date_region",
+      "aliases": [
+        "报表",
+        "期间",
+        "月份",
+        "period"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm",
+      "terms": [
+        "11",
+        "2026",
+        "period",
+        "report",
+        "report.period",
+        "报表",
+        "报表期间",
+        "月份",
+        "期间",
+        "表期"
+      ]
+    },
+    {
+      "unit_id": "report.revenue",
+      "document": "report",
+      "label": "收入",
+      "value": "9600.00",
+      "raw_text": "REVENUE 9600.00",
+      "page": 2,
+      "bbox": {
+        "x0": 216,
+        "y0": 142,
+        "x1": 339,
+        "y1": 163,
+        "width": 123,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "amount_region",
+      "aliases": [
+        "报表",
+        "收入",
+        "revenue",
+        "金额"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm",
+      "terms": [
+        "9600.00",
+        "report",
+        "report.revenue",
+        "revenue",
+        "报表",
+        "收入",
+        "金额"
+      ]
+    },
+    {
+      "unit_id": "report.expense",
+      "document": "report",
+      "label": "费用",
+      "value": "1280.00",
+      "raw_text": "EXPENSE 1280.00",
+      "page": 2,
+      "bbox": {
+        "x0": 216,
+        "y0": 181,
+        "x1": 339,
+        "y1": 202,
+        "width": 123,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "amount_region",
+      "aliases": [
+        "报表",
+        "费用",
+        "支出",
+        "expense",
+        "金额"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm",
+      "terms": [
+        "1280.00",
+        "expense",
+        "report",
+        "report.expense",
+        "报表",
+        "支出",
+        "费用",
+        "金额"
+      ]
+    },
+    {
+      "unit_id": "report.profit",
+      "document": "report",
+      "label": "利润",
+      "value": "8320.00",
+      "raw_text": "PROFIT 8320.00",
+      "page": 2,
+      "bbox": {
+        "x0": 198,
+        "y0": 220,
+        "x1": 321,
+        "y1": 241,
+        "width": 123,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "amount_region",
+      "aliases": [
+        "报表",
+        "利润",
+        "profit",
+        "金额"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm",
+      "terms": [
+        "8320.00",
+        "profit",
+        "report",
+        "report.profit",
+        "利润",
+        "报表",
+        "金额"
+      ]
+    },
+    {
+      "unit_id": "report.table.hotel",
+      "document": "report",
+      "label": "费用表-HOTEL",
+      "value": "900.00",
+      "raw_text": "HOTEL 900.00",
+      "page": 2,
+      "bbox": {
+        "x0": 72,
+        "y0": 338,
+        "x1": 285,
+        "y1": 359,
+        "width": 213,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "table_region",
+      "aliases": [
+        "报表",
+        "费用表",
+        "table",
+        "金额",
+        "住宿",
+        "酒店",
+        "hotel"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm",
+      "terms": [
+        "900.00",
+        "hotel",
+        "report",
+        "report.table.hotel",
+        "table",
+        "住宿",
+        "报表",
+        "用表",
+        "费用",
+        "费用表",
+        "酒店",
+        "金额"
+      ]
+    },
+    {
+      "unit_id": "report.table.meals",
+      "document": "report",
+      "label": "费用表-MEALS",
+      "value": "250.00",
+      "raw_text": "MEALS 250.00",
+      "page": 2,
+      "bbox": {
+        "x0": 72,
+        "y0": 377,
+        "x1": 285,
+        "y1": 398,
+        "width": 213,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "table_region",
+      "aliases": [
+        "报表",
+        "费用表",
+        "table",
+        "金额",
+        "餐饮",
+        "餐费",
+        "meals"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm",
+      "terms": [
+        "250.00",
+        "meals",
+        "report",
+        "report.table.meals",
+        "table",
+        "报表",
+        "用表",
+        "费用",
+        "费用表",
+        "金额",
+        "餐费",
+        "餐饮"
+      ]
+    },
+    {
+      "unit_id": "report.table.transport",
+      "document": "report",
+      "label": "费用表-TRANSPORT",
+      "value": "130.00",
+      "raw_text": "TRANSPORT 130.00",
+      "page": 2,
+      "bbox": {
+        "x0": 72,
+        "y0": 416,
+        "x1": 357,
+        "y1": 437,
+        "width": 285,
+        "height": 21
+      },
+      "confidence": 1.0,
+      "review_required": false,
+      "region_type": "table_region",
+      "aliases": [
+        "报表",
+        "费用表",
+        "table",
+        "金额",
+        "交通",
+        "出行",
+        "transport"
+      ],
+      "candidates": [],
+      "image_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm",
+      "terms": [
+        "130.00",
+        "report",
+        "report.table.transport",
+        "table",
+        "transport",
+        "交通",
+        "出行",
+        "报表",
+        "用表",
+        "费用",
+        "费用表",
+        "金额"
+      ]
+    }
+  ]
+}

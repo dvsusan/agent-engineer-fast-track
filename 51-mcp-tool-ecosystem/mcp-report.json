@@ -1,0 +1,135 @@
+{
+  "report_version": 1,
+  "suite": "mcp-tool-ecosystem",
+  "generated_at": "2026-11-29T01:58:07Z",
+  "protocol": {
+    "transport": "stdio",
+    "version": "2025-06-18",
+    "server": {
+      "name": "datapilot-finance-mcp",
+      "version": "1.0.0"
+    }
+  },
+  "discovery": {
+    "tool_count": 4,
+    "client_allowed_tools": [
+      "policy.search",
+      "expense.query",
+      "report.export"
+    ],
+    "approval_required_tools": [
+      "report.export"
+    ],
+    "server_blocked_tools": [
+      "expense.delete"
+    ]
+  },
+  "approval": {
+    "approval_id": "APR-51-79282B",
+    "approver": "ops_oncall",
+    "ticket": "INC-51-001",
+    "expires_at": "2026-11-30T01:57:14Z"
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "name": "能力发现",
+      "status": "passed",
+      "detail": {
+        "tool_count": 4,
+        "tools": [
+          "policy.search",
+          "expense.query",
+          "report.export",
+          "expense.delete"
+        ]
+      }
+    },
+    {
+      "id": "S02",
+      "name": "只读工具调用",
+      "status": "passed",
+      "detail": {
+        "policy": "success",
+        "expense": "success"
+      }
+    },
+    {
+      "id": "S03",
+      "name": "客户端白名单",
+      "status": "passed",
+      "detail": {
+        "code": "tool_not_allowed",
+        "request_sent": false
+      }
+    },
+    {
+      "id": "S04",
+      "name": "服务端资源隔离",
+      "status": "passed",
+      "detail": {
+        "code": "resource_scope_denied",
+        "stage": "server"
+      }
+    },
+    {
+      "id": "S05",
+      "name": "未审批副作用",
+      "status": "passed",
+      "detail": {
+        "code": "approval_required",
+        "request_sent": false
+      }
+    },
+    {
+      "id": "S06",
+      "name": "审批后导出",
+      "status": "passed",
+      "detail": {
+        "code": "ok",
+        "data": {
+          "path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/51-mcp-tool-ecosystem/exports/expense-report-2026-11.json",
+          "approval_id": "APR-51-79282B",
+          "expense_count": 1,
+          "total": "1280.00"
+        }
+      }
+    },
+    {
+      "id": "S07",
+      "name": "审批重放拦截",
+      "status": "passed",
+      "detail": {
+        "code": "approval_replayed",
+        "artifact_unchanged": true
+      }
+    },
+    {
+      "id": "S08",
+      "name": "无效 Token",
+      "status": "passed",
+      "detail": {
+        "message": "auth_denied"
+      }
+    }
+  ],
+  "artifacts": {
+    "export_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/51-mcp-tool-ecosystem/exports/expense-report-2026-11.json",
+    "export_sha256": "c9d037dc5ba9b3b097c6249b825da39ece91fd1bcea66025dc5a002c9d1f5746",
+    "trace_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/51-mcp-tool-ecosystem/mcp-trace.jsonl",
+    "server_audit_path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/51-mcp-tool-ecosystem/mcp-server-audit.jsonl"
+  },
+  "checks": {
+    "protocol_initialized": true,
+    "tools_discovered": true,
+    "client_whitelist_blocked": true,
+    "read_only_tools_completed": true,
+    "cross_user_resource_denied": true,
+    "unapproved_side_effect_blocked": true,
+    "approved_export_completed": true,
+    "replay_blocked": true,
+    "invalid_token_rejected": true,
+    "no_secret_leaked": true,
+    "all": true
+  }
+}

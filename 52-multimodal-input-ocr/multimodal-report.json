@@ -1,0 +1,1168 @@
+{
+  "checks": {
+    "two_pages_rendered": true,
+    "invoice_fields_complete": true,
+    "report_fields_complete": true,
+    "table_rows_complete": true,
+    "low_confidence_detected": true,
+    "validation_passed": true,
+    "invalid_amount_rejected": true,
+    "all_bboxes_non_empty": true,
+    "trace_has_events": true,
+    "all": true
+  },
+  "pages": [
+    {
+      "page": 1,
+      "width": 960,
+      "height": 540,
+      "line_count": 7,
+      "lines": [
+        {
+          "page": 1,
+          "text": "INVOICE INV-2026-11",
+          "bbox": {
+            "x0": 72,
+            "y0": 82,
+            "x1": 411,
+            "y1": 103,
+            "width": 339,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "INVOICE",
+              "bbox": {
+                "x0": 72,
+                "y0": 82,
+                "x1": 195,
+                "y1": 103,
+                "width": 123,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "INV-2026-11",
+              "bbox": {
+                "x0": 216,
+                "y0": 82,
+                "x1": 411,
+                "y1": 103,
+                "width": 195,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 1,
+          "text": "VENDOR WEST LAKE HOTEL",
+          "bbox": {
+            "x0": 72,
+            "y0": 127,
+            "x1": 465,
+            "y1": 148,
+            "width": 393,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "VENDOR",
+              "bbox": {
+                "x0": 72,
+                "y0": 127,
+                "x1": 177,
+                "y1": 148,
+                "width": 105,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "WEST",
+              "bbox": {
+                "x0": 198,
+                "y0": 127,
+                "x1": 267,
+                "y1": 148,
+                "width": 69,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "LAKE",
+              "bbox": {
+                "x0": 288,
+                "y0": 127,
+                "x1": 357,
+                "y1": 148,
+                "width": 69,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "HOTEL",
+              "bbox": {
+                "x0": 378,
+                "y0": 127,
+                "x1": 465,
+                "y1": 148,
+                "width": 87,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 1,
+          "text": "DATE 2026-11-18",
+          "bbox": {
+            "x0": 72,
+            "y0": 172,
+            "x1": 339,
+            "y1": 193,
+            "width": 267,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "DATE",
+              "bbox": {
+                "x0": 72,
+                "y0": 172,
+                "x1": 141,
+                "y1": 193,
+                "width": 69,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "2026-11-18",
+              "bbox": {
+                "x0": 162,
+                "y0": 172,
+                "x1": 339,
+                "y1": 193,
+                "width": 177,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 1,
+          "text": "ITEM EXP-1001",
+          "bbox": {
+            "x0": 72,
+            "y0": 217,
+            "x1": 303,
+            "y1": 238,
+            "width": 231,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "ITEM",
+              "bbox": {
+                "x0": 72,
+                "y0": 217,
+                "x1": 141,
+                "y1": 238,
+                "width": 69,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "EXP-1001",
+              "bbox": {
+                "x0": 162,
+                "y0": 217,
+                "x1": 303,
+                "y1": 238,
+                "width": 141,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 1,
+          "text": "SUBTOTAL 1203.20",
+          "bbox": {
+            "x0": 72,
+            "y0": 262,
+            "x1": 357,
+            "y1": 283,
+            "width": 285,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "SUBTOTAL",
+              "bbox": {
+                "x0": 72,
+                "y0": 262,
+                "x1": 213,
+                "y1": 283,
+                "width": 141,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "1203.20",
+              "bbox": {
+                "x0": 234,
+                "y0": 262,
+                "x1": 357,
+                "y1": 283,
+                "width": 123,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 1,
+          "text": "TAX 76.80",
+          "bbox": {
+            "x0": 72,
+            "y0": 308,
+            "x1": 231,
+            "y1": 329,
+            "width": 159,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "TAX",
+              "bbox": {
+                "x0": 72,
+                "y0": 308,
+                "x1": 123,
+                "y1": 329,
+                "width": 51,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "76.80",
+              "bbox": {
+                "x0": 144,
+                "y0": 308,
+                "x1": 231,
+                "y1": 329,
+                "width": 87,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 1,
+          "text": "TOTAL CNY 1280.00",
+          "bbox": {
+            "x0": 72,
+            "y0": 353,
+            "x1": 375,
+            "y1": 374,
+            "width": 303,
+            "height": 21
+          },
+          "confidence": 0.718,
+          "tokens": [
+            {
+              "text": "TOTAL",
+              "bbox": {
+                "x0": 72,
+                "y0": 353,
+                "x1": 159,
+                "y1": 374,
+                "width": 87,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "CNY",
+              "bbox": {
+                "x0": 180,
+                "y0": 353,
+                "x1": 231,
+                "y1": 374,
+                "width": 51,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "1280.00",
+              "bbox": {
+                "x0": 252,
+                "y0": 353,
+                "x1": 375,
+                "y1": 374,
+                "width": 123,
+                "height": 21
+              },
+              "confidence": 0.718
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "width": 960,
+      "height": 540,
+      "line_count": 10,
+      "lines": [
+        {
+          "page": 2,
+          "text": "REPORT RPT-2026-11",
+          "bbox": {
+            "x0": 71,
+            "y0": 64,
+            "x1": 392,
+            "y1": 85,
+            "width": 321,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "REPORT",
+              "bbox": {
+                "x0": 71,
+                "y0": 64,
+                "x1": 176,
+                "y1": 85,
+                "width": 105,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "RPT-2026-11",
+              "bbox": {
+                "x0": 197,
+                "y0": 64,
+                "x1": 392,
+                "y1": 85,
+                "width": 195,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "text": "PERIOD 2026-11",
+          "bbox": {
+            "x0": 71,
+            "y0": 103,
+            "x1": 320,
+            "y1": 124,
+            "width": 249,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "PERIOD",
+              "bbox": {
+                "x0": 71,
+                "y0": 103,
+                "x1": 176,
+                "y1": 124,
+                "width": 105,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "2026-11",
+              "bbox": {
+                "x0": 197,
+                "y0": 103,
+                "x1": 320,
+                "y1": 124,
+                "width": 123,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "text": "REVENUE 9600.00",
+          "bbox": {
+            "x0": 72,
+            "y0": 142,
+            "x1": 339,
+            "y1": 163,
+            "width": 267,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "REVENUE",
+              "bbox": {
+                "x0": 72,
+                "y0": 142,
+                "x1": 195,
+                "y1": 163,
+                "width": 123,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "9600.00",
+              "bbox": {
+                "x0": 216,
+                "y0": 142,
+                "x1": 339,
+                "y1": 163,
+                "width": 123,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "text": "EXPENSE 1280.00",
+          "bbox": {
+            "x0": 72,
+            "y0": 181,
+            "x1": 339,
+            "y1": 202,
+            "width": 267,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "EXPENSE",
+              "bbox": {
+                "x0": 72,
+                "y0": 181,
+                "x1": 195,
+                "y1": 202,
+                "width": 123,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "1280.00",
+              "bbox": {
+                "x0": 216,
+                "y0": 181,
+                "x1": 339,
+                "y1": 202,
+                "width": 123,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "text": "PROFIT 8320.00",
+          "bbox": {
+            "x0": 72,
+            "y0": 220,
+            "x1": 321,
+            "y1": 241,
+            "width": 249,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "PROFIT",
+              "bbox": {
+                "x0": 72,
+                "y0": 220,
+                "x1": 177,
+                "y1": 241,
+                "width": 105,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "8320.00",
+              "bbox": {
+                "x0": 198,
+                "y0": 220,
+                "x1": 321,
+                "y1": 241,
+                "width": 123,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "text": "TABLE EXPENSES",
+          "bbox": {
+            "x0": 72,
+            "y0": 259,
+            "x1": 321,
+            "y1": 280,
+            "width": 249,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "TABLE",
+              "bbox": {
+                "x0": 72,
+                "y0": 259,
+                "x1": 159,
+                "y1": 280,
+                "width": 87,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "EXPENSES",
+              "bbox": {
+                "x0": 180,
+                "y0": 259,
+                "x1": 321,
+                "y1": 280,
+                "width": 141,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "text": "CATEGORY AMOUNT",
+          "bbox": {
+            "x0": 72,
+            "y0": 299,
+            "x1": 339,
+            "y1": 320,
+            "width": 267,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "CATEGORY",
+              "bbox": {
+                "x0": 72,
+                "y0": 299,
+                "x1": 213,
+                "y1": 320,
+                "width": 141,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "AMOUNT",
+              "bbox": {
+                "x0": 234,
+                "y0": 299,
+                "x1": 339,
+                "y1": 320,
+                "width": 105,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "text": "HOTEL 900.00",
+          "bbox": {
+            "x0": 72,
+            "y0": 338,
+            "x1": 285,
+            "y1": 359,
+            "width": 213,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "HOTEL",
+              "bbox": {
+                "x0": 72,
+                "y0": 338,
+                "x1": 159,
+                "y1": 359,
+                "width": 87,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "900.00",
+              "bbox": {
+                "x0": 180,
+                "y0": 338,
+                "x1": 285,
+                "y1": 359,
+                "width": 105,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "text": "MEALS 250.00",
+          "bbox": {
+            "x0": 72,
+            "y0": 377,
+            "x1": 285,
+            "y1": 398,
+            "width": 213,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "MEALS",
+              "bbox": {
+                "x0": 72,
+                "y0": 377,
+                "x1": 159,
+                "y1": 398,
+                "width": 87,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "250.00",
+              "bbox": {
+                "x0": 180,
+                "y0": 377,
+                "x1": 285,
+                "y1": 398,
+                "width": 105,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "text": "TRANSPORT 130.00",
+          "bbox": {
+            "x0": 72,
+            "y0": 416,
+            "x1": 357,
+            "y1": 437,
+            "width": 285,
+            "height": 21
+          },
+          "confidence": 1.0,
+          "tokens": [
+            {
+              "text": "TRANSPORT",
+              "bbox": {
+                "x0": 72,
+                "y0": 416,
+                "x1": 231,
+                "y1": 437,
+                "width": 159,
+                "height": 21
+              },
+              "confidence": 1.0
+            },
+            {
+              "text": "130.00",
+              "bbox": {
+                "x0": 252,
+                "y0": 416,
+                "x1": 357,
+                "y1": 437,
+                "width": 105,
+                "height": 21
+              },
+              "confidence": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": {
+    "invoice": {
+      "fields": {
+        "invoice_no": "INV-2026-11",
+        "vendor": "WEST LAKE HOTEL",
+        "issue_date": "2026-11-18",
+        "item_id": "EXP-1001",
+        "subtotal": "1203.20",
+        "tax": "76.80",
+        "total": "1280.00"
+      },
+      "evidence": [
+        {
+          "field_id": "invoice.invoice_no",
+          "document": "invoice",
+          "name": "发票编号",
+          "value": "INV-2026-11",
+          "page": 1,
+          "bbox": {
+            "x0": 216,
+            "y0": 82,
+            "x1": 411,
+            "y1": 103,
+            "width": 195,
+            "height": 21
+          },
+          "raw_text": "INVOICE INV-2026-11",
+          "confidence": 1.0,
+          "review_required": false,
+          "candidates": []
+        },
+        {
+          "field_id": "invoice.vendor",
+          "document": "invoice",
+          "name": "供应商",
+          "value": "WEST LAKE HOTEL",
+          "page": 1,
+          "bbox": {
+            "x0": 198,
+            "y0": 127,
+            "x1": 465,
+            "y1": 148,
+            "width": 267,
+            "height": 21
+          },
+          "raw_text": "VENDOR WEST LAKE HOTEL",
+          "confidence": 1.0,
+          "review_required": false,
+          "candidates": []
+        },
+        {
+          "field_id": "invoice.issue_date",
+          "document": "invoice",
+          "name": "开票日期",
+          "value": "2026-11-18",
+          "page": 1,
+          "bbox": {
+            "x0": 162,
+            "y0": 172,
+            "x1": 339,
+            "y1": 193,
+            "width": 177,
+            "height": 21
+          },
+          "raw_text": "DATE 2026-11-18",
+          "confidence": 1.0,
+          "review_required": false,
+          "candidates": []
+        },
+        {
+          "field_id": "invoice.item_id",
+          "document": "invoice",
+          "name": "费用项目号",
+          "value": "EXP-1001",
+          "page": 1,
+          "bbox": {
+            "x0": 162,
+            "y0": 217,
+            "x1": 303,
+            "y1": 238,
+            "width": 141,
+            "height": 21
+          },
+          "raw_text": "ITEM EXP-1001",
+          "confidence": 1.0,
+          "review_required": false,
+          "candidates": []
+        },
+        {
+          "field_id": "invoice.subtotal",
+          "document": "invoice",
+          "name": "小计",
+          "value": "1203.20",
+          "page": 1,
+          "bbox": {
+            "x0": 234,
+            "y0": 262,
+            "x1": 357,
+            "y1": 283,
+            "width": 123,
+            "height": 21
+          },
+          "raw_text": "SUBTOTAL 1203.20",
+          "confidence": 1.0,
+          "review_required": false,
+          "candidates": []
+        },
+        {
+          "field_id": "invoice.tax",
+          "document": "invoice",
+          "name": "税额",
+          "value": "76.80",
+          "page": 1,
+          "bbox": {
+            "x0": 144,
+            "y0": 308,
+            "x1": 231,
+            "y1": 329,
+            "width": 87,
+            "height": 21
+          },
+          "raw_text": "TAX 76.80",
+          "confidence": 1.0,
+          "review_required": false,
+          "candidates": []
+        },
+        {
+          "field_id": "invoice.total",
+          "document": "invoice",
+          "name": "含税总额",
+          "value": "1280.00",
+          "page": 1,
+          "bbox": {
+            "x0": 252,
+            "y0": 353,
+            "x1": 375,
+            "y1": 374,
+            "width": 123,
+            "height": 21
+          },
+          "raw_text": "TOTAL CNY 1280.00",
+          "confidence": 0.718,
+          "review_required": true,
+          "candidates": [
+            {
+              "char": "8",
+              "similarity": 0.971
+            },
+            {
+              "char": "6",
+              "similarity": 0.943
+            },
+            {
+              "char": "B",
+              "similarity": 0.943
+            }
+          ]
+        }
+      ]
+    },
+    "report": {
+      "fields": {
+        "report_no": "RPT-2026-11",
+        "period": "2026-11",
+        "revenue": "9600.00",
+        "expense": "1280.00",
+        "profit": "8320.00"
+      },
+      "table": {
+        "columns": [
+          "CATEGORY",
+          "AMOUNT"
+        ],
+        "rows": [
+          {
+            "category": "HOTEL",
+            "amount": "900.00",
+            "category_bbox": {
+              "x0": 72,
+              "y0": 338,
+              "x1": 159,
+              "y1": 359,
+              "width": 87,
+              "height": 21
+            },
+            "amount_bbox": {
+              "x0": 180,
+              "y0": 338,
+              "x1": 285,
+              "y1": 359,
+              "width": 105,
+              "height": 21
+            },
+            "bbox": {
+              "x0": 72,
+              "y0": 338,
+              "x1": 285,
+              "y1": 359,
+              "width": 213,
+              "height": 21
+            },
+            "confidence": 1.0
+          },
+          {
+            "category": "MEALS",
+            "amount": "250.00",
+            "category_bbox": {
+              "x0": 72,
+              "y0": 377,
+              "x1": 159,
+              "y1": 398,
+              "width": 87,
+              "height": 21
+            },
+            "amount_bbox": {
+              "x0": 180,
+              "y0": 377,
+              "x1": 285,
+              "y1": 398,
+              "width": 105,
+              "height": 21
+            },
+            "bbox": {
+              "x0": 72,
+              "y0": 377,
+              "x1": 285,
+              "y1": 398,
+              "width": 213,
+              "height": 21
+            },
+            "confidence": 1.0
+          },
+          {
+            "category": "TRANSPORT",
+            "amount": "130.00",
+            "category_bbox": {
+              "x0": 72,
+              "y0": 416,
+              "x1": 231,
+              "y1": 437,
+              "width": 159,
+              "height": 21
+            },
+            "amount_bbox": {
+              "x0": 252,
+              "y0": 416,
+              "x1": 357,
+              "y1": 437,
+              "width": 105,
+              "height": 21
+            },
+            "bbox": {
+              "x0": 72,
+              "y0": 416,
+              "x1": 357,
+              "y1": 437,
+              "width": 285,
+              "height": 21
+            },
+            "confidence": 1.0
+          }
+        ],
+        "page": 2,
+        "total": "1280.00"
+      },
+      "evidence": [
+        {
+          "field_id": "report.report_no",
+          "document": "report",
+          "name": "报表编号",
+          "value": "RPT-2026-11",
+          "page": 2,
+          "bbox": {
+            "x0": 197,
+            "y0": 64,
+            "x1": 392,
+            "y1": 85,
+            "width": 195,
+            "height": 21
+          },
+          "raw_text": "REPORT RPT-2026-11",
+          "confidence": 1.0,
+          "review_required": false,
+          "candidates": []
+        },
+        {
+          "field_id": "report.period",
+          "document": "report",
+          "name": "报表期间",
+          "value": "2026-11",
+          "page": 2,
+          "bbox": {
+            "x0": 197,
+            "y0": 103,
+            "x1": 320,
+            "y1": 124,
+            "width": 123,
+            "height": 21
+          },
+          "raw_text": "PERIOD 2026-11",
+          "confidence": 1.0,
+          "review_required": false,
+          "candidates": []
+        },
+        {
+          "field_id": "report.revenue",
+          "document": "report",
+          "name": "收入",
+          "value": "9600.00",
+          "page": 2,
+          "bbox": {
+            "x0": 216,
+            "y0": 142,
+            "x1": 339,
+            "y1": 163,
+            "width": 123,
+            "height": 21
+          },
+          "raw_text": "REVENUE 9600.00",
+          "confidence": 1.0,
+          "review_required": false,
+          "candidates": []
+        },
+        {
+          "field_id": "report.expense",
+          "document": "report",
+          "name": "费用",
+          "value": "1280.00",
+          "page": 2,
+          "bbox": {
+            "x0": 216,
+            "y0": 181,
+            "x1": 339,
+            "y1": 202,
+            "width": 123,
+            "height": 21
+          },
+          "raw_text": "EXPENSE 1280.00",
+          "confidence": 1.0,
+          "review_required": false,
+          "candidates": []
+        },
+        {
+          "field_id": "report.profit",
+          "document": "report",
+          "name": "利润",
+          "value": "8320.00",
+          "page": 2,
+          "bbox": {
+            "x0": 198,
+            "y0": 220,
+            "x1": 321,
+            "y1": 241,
+            "width": 123,
+            "height": 21
+          },
+          "raw_text": "PROFIT 8320.00",
+          "confidence": 1.0,
+          "review_required": false,
+          "candidates": []
+        }
+      ]
+    }
+  },
+  "validation": {
+    "checks": [
+      {
+        "name": "invoice_subtotal_plus_tax",
+        "passed": true,
+        "left": "1280.00",
+        "right": "1280.00"
+      },
+      {
+        "name": "invoice_total_matches_report_expense",
+        "passed": true,
+        "left": "1280.00",
+        "right": "1280.00"
+      },
+      {
+        "name": "table_total_matches_report_expense",
+        "passed": true,
+        "left": "1280.00",
+        "right": "1280.00"
+      },
+      {
+        "name": "report_revenue_minus_expense",
+        "passed": true,
+        "left": "8320.00",
+        "right": "8320.00"
+      }
+    ],
+    "passed": true
+  },
+  "review_queue": [
+    {
+      "field_id": "invoice.total",
+      "document": "invoice",
+      "name": "含税总额",
+      "value": "1280.00",
+      "page": 1,
+      "bbox": {
+        "x0": 252,
+        "y0": 353,
+        "x1": 375,
+        "y1": 374,
+        "width": 123,
+        "height": 21
+      },
+      "confidence": 0.718,
+      "reason": "low_confidence_ocr",
+      "candidates": [
+        {
+          "char": "8",
+          "similarity": 0.971
+        },
+        {
+          "char": "6",
+          "similarity": 0.943
+        },
+        {
+          "char": "B",
+          "similarity": 0.943
+        }
+      ]
+    }
+  ],
+  "evidence_card_count": 15,
+  "artifacts": {
+    "pdf": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/fixtures/statement.pdf",
+    "pdf_sha256": "6f856fa52af393b21d62cdb1338d11bb7de6337b866c980dc56aec254f21d9be",
+    "rendered_pages": [
+      "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-1.ppm",
+      "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/rendered-pages/page-2.ppm"
+    ],
+    "evidence_cards": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/evidence-cards.json",
+    "trace": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/ocr-trace.jsonl"
+  }
+}

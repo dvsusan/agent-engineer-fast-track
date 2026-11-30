@@ -1,0 +1,21 @@
+{"event": "pipeline_started", "pdf": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/fixtures/statement.pdf", "pdf_sha256": "6f856fa52af393b21d62cdb1338d11bb7de6337b866c980dc56aec254f21d9be"}
+{"event": "pdf_rendered", "page_count": 2, "files": ["page-1.ppm", "page-2.ppm"]}
+{"event": "page_recognized", "page": 1, "width": 960, "height": 540, "line_count": 7, "texts": ["INVOICE INV-2026-11", "VENDOR WEST LAKE HOTEL", "DATE 2026-11-18", "ITEM EXP-1001", "SUBTOTAL 1203.20", "TAX 76.80", "TOTAL CNY 1280.00"]}
+{"event": "page_recognized", "page": 2, "width": 960, "height": 540, "line_count": 10, "texts": ["REPORT RPT-2026-11", "PERIOD 2026-11", "REVENUE 9600.00", "EXPENSE 1280.00", "PROFIT 8320.00", "TABLE EXPENSES", "CATEGORY AMOUNT", "HOTEL 900.00", "MEALS 250.00", "TRANSPORT 130.00"]}
+{"event": "field_extracted", "field_id": "invoice.invoice_no", "value": "INV-2026-11", "page": 1, "confidence": 1.0, "review_required": false}
+{"event": "field_extracted", "field_id": "invoice.vendor", "value": "WEST LAKE HOTEL", "page": 1, "confidence": 1.0, "review_required": false}
+{"event": "field_extracted", "field_id": "invoice.issue_date", "value": "2026-11-18", "page": 1, "confidence": 1.0, "review_required": false}
+{"event": "field_extracted", "field_id": "invoice.item_id", "value": "EXP-1001", "page": 1, "confidence": 1.0, "review_required": false}
+{"event": "field_extracted", "field_id": "invoice.subtotal", "value": "1203.20", "page": 1, "confidence": 1.0, "review_required": false}
+{"event": "field_extracted", "field_id": "invoice.tax", "value": "76.80", "page": 1, "confidence": 1.0, "review_required": false}
+{"event": "field_extracted", "field_id": "invoice.total", "value": "1280.00", "page": 1, "confidence": 0.718, "review_required": true}
+{"event": "field_extracted", "field_id": "report.report_no", "value": "RPT-2026-11", "page": 2, "confidence": 1.0, "review_required": false}
+{"event": "field_extracted", "field_id": "report.period", "value": "2026-11", "page": 2, "confidence": 1.0, "review_required": false}
+{"event": "field_extracted", "field_id": "report.revenue", "value": "9600.00", "page": 2, "confidence": 1.0, "review_required": false}
+{"event": "field_extracted", "field_id": "report.expense", "value": "1280.00", "page": 2, "confidence": 1.0, "review_required": false}
+{"event": "field_extracted", "field_id": "report.profit", "value": "8320.00", "page": 2, "confidence": 1.0, "review_required": false}
+{"event": "table_extracted", "page": 2, "rows": 3, "total": "1280.00"}
+{"event": "validation_completed", "passed": true, "checks": [{"name": "invoice_subtotal_plus_tax", "passed": true, "left": "1280.00", "right": "1280.00"}, {"name": "invoice_total_matches_report_expense", "passed": true, "left": "1280.00", "right": "1280.00"}, {"name": "table_total_matches_report_expense", "passed": true, "left": "1280.00", "right": "1280.00"}, {"name": "report_revenue_minus_expense", "passed": true, "left": "8320.00", "right": "8320.00"}]}
+{"event": "negative_validation_completed", "rejected_invalid_total": true}
+{"event": "review_enqueued", "field_id": "invoice.total", "confidence": 0.718}
+{"event": "report_written", "report": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/multimodal-report.json", "evidence": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/evidence-cards.json", "checks": {"two_pages_rendered": true, "invoice_fields_complete": true, "report_fields_complete": true, "table_rows_complete": true, "low_confidence_detected": true, "validation_passed": true, "invalid_amount_rejected": true, "all_bboxes_non_empty": true, "trace_has_events": true, "all": true}}

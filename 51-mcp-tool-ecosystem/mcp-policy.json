@@ -1,0 +1,35 @@
+{
+  "policy_version": 1,
+  "transport": "stdio",
+  "protocol_version": "2025-06-18",
+  "server": {
+    "name": "datapilot-finance-mcp",
+    "version": "1.0.0"
+  },
+  "client": {
+    "name": "datapilot-mcp-connector",
+    "version": "1.0.0"
+  },
+  "client_allowed_tools": [
+    "policy.search",
+    "expense.query",
+    "report.export"
+  ],
+  "approval_required_tools": [
+    "report.export"
+  ],
+  "server_blocked_tools": [
+    "expense.delete"
+  ],
+  "tool_scopes": {
+    "policy.search": "policy:read",
+    "expense.query": "expense:read",
+    "report.export": "report:write",
+    "expense.delete": "expense:write"
+  },
+  "request_timeout_seconds": 3,
+  "max_response_bytes": 120000,
+  "approval_ttl_seconds": 86400,
+  "report_resource": "report:expense-2026-11",
+  "report_file_name": "expense-report-2026-11.json"
+}

@@ -200,3 +200,119 @@ uv sync --python 3.15
 ```
 
 本课不调用外部模型，所有角色都使用确定性工具，方便单独观察架构选择。简单请求复杂度为 `1/3`，推荐单 Agent；复杂请求命中五个信号，复杂度为 `5/3`，推荐多 Agent，并产生 `H001/H002/H003` 三次结构化交接。超预算方案会在独立复核阶段得到 `blocked`，`comparison-report.json` 的十项检查应全部为 `true`。
+
+## 第 48 课：多 Agent 共享状态、并发、预算与冲突仲裁
+
+```bash
+cd 48-multi-agent-collaboration
+uv sync --python 3.15
+.venv/bin/python collaboration.py run \
+  --scenario normal \
+  --artifacts-dir artifacts/normal
+.venv/bin/python collaboration.py run \
+  --scenario overbudget \
+  --artifacts-dir artifacts/overbudget
+.venv/bin/python collaboration.py compare --output comparison-report.json
+```
+
+三个角色通过 `asyncio.gather()` 并发启动，并写入带版本号的共享看板。景点角色先提交版本 1，预算和安全角色因使用旧版本各重试一次，最终版本为 3。天气安全角色发现 `day2_am` 雨概率 0.80，主管按 `safety > budget > preference` 把九溪烟树替换为中国茶叶博物馆室内展厅。正常场景费用 1749 元、预算 3000 元，状态 `passed`；低预算场景费用 1749 元、预算 1000 元，状态 `blocked`。工作预算消耗 9/12，`comparison-report.json` 的九项明细检查全部为 `true`。
+
+## 第 49 课：多 Agent 故障治理
+
+```bash
+cd 49-multi-agent-fault-governance
+uv sync --python 3.15
+.venv/bin/python fault_governance.py run \
+  --scenario faulty \
+  --output faulty-run.json \
+  --trace faulty-trace.jsonl
+.venv/bin/python fault_governance.py run \
+  --scenario recovered \
+  --output recovered-run.json \
+  --trace recovered-trace.jsonl
+.venv/bin/python fault_governance.py compare \
+  --output governance-report.json \
+  --trace incident-trace.jsonl
+```
+
+`faulty` 场景重复调用被幂等键拦截，越权工具在角色白名单处停止，连续三次相同结果触发无进展循环，最终停在 `waiting_approval`。`recovered` 场景带着结构化审批恢复，执行 `resume_after_loop` 和 `export_itinerary` 后完成行程。`governance-report.json` 的九项比较检查应全部为 `true`，合并 Trace 包含两场景共 43 条事件。
+
+## 第 50 课：Python 沙箱与安全图表
+
+```bash
+cd 50-python-sandbox-charts
+uv sync --python 3.15
+.venv/bin/python sandbox_runner.py run \
+  --job jobs/safe_chart_job.py \
+  --artifacts artifacts \
+  --output safe-run.json
+.venv/bin/python sandbox_runner.py run \
+  --job jobs/unsafe_network_job.py \
+  --output unsafe-run.json
+.venv/bin/python sandbox_runner.py run \
+  --job jobs/timeout_job.py \
+  --output timeout-run.json
+.venv/bin/python sandbox_runner.py suite --output sandbox-report.json
+```
+
+父进程先扫描作业源码，再在临时目录启动独立 Python 子进程。安全作业生成 `artifacts/expense-chart.svg` 和 `artifacts/analysis.json`；网络作业在 AST 检查阶段返回 `blocked_by_static_policy` 且不启动子进程；无限循环在 2 秒上限触发后返回 `timed_out`。父进程从原始 CSV 重算总额、分类和每日金额，SVG 还必须通过尺寸、脚本标签和外部链接校验，`sandbox-report.json` 九项检查应全部为 `true`。
+
+## 第 51 课：MCP 工具生态与副作用审批
+
+先准备本地演示密钥和审批令牌：
+
+```bash
+cd 51-mcp-tool-ecosystem
+uv sync --python 3.15
+export MCP_APPROVAL_SECRET="chapter-51-local-demo-secret"
+.venv/bin/python mcp_approval.py issue \
+  --principal alice \
+  --tool report.export \
+  --resource report:expense-2026-11 \
+  --approver ops_oncall \
+  --ticket INC-51-001 \
+  --ttl-seconds 86400 \
+  --output approval-export.json
+```
+
+然后运行受控 MCP stdio 套件：
+
+```bash
+.venv/bin/python mcp_connector.py suite \
+  --approval approval-export.json \
+  --output mcp-report.json \
+  --trace mcp-trace.jsonl \
+  --server-audit mcp-server-audit.jsonl
+```
+
+连接器会启动独立 `mcp_server.py` 子进程，依次完成 `initialize`、`tools/list` 和 `tools/call`。客户端白名单拦住 `expense.delete` 与未审批导出，服务端拒绝无效 Token 和 Bob 读取 Alice 费用，签名审批允许 Alice 导出一次，同一 nonce 第二次调用返回 `approval_replayed`。`mcp-report.json` 的十项检查应全部为 `true`，客户端 Trace 和服务器审计都不得包含 Token 或签名密钥。
+
+## 第 52 课：多模态输入、OCR 与表格证据链
+
+先确认 Poppler 可用，再生成票据截图与两页 PDF：
+
+```bash
+cd 52-multimodal-input-ocr
+uv sync --python 3.15
+pdftoppm -v
+.venv/bin/python multimodal_pipeline.py generate
+```
+
+运行完整抽取套件：
+
+```bash
+.venv/bin/python multimodal_pipeline.py suite
+```
+
+流水线会把 PDF 重新渲染成 PPM，识别发票和报表共 17 行文字，抽取 7 个发票字段、5 个报表字段和 3 行费用明细。`multimodal-report.json` 应包含 15 张证据卡对应的字段坐标和复核队列，`validation.checks` 的四项金额恒等式全部为 `true`，`invalid_amount_rejected` 也必须为 `true`。如果缺少 `pdftoppm`，先安装 Poppler，不要把渲染失败误判为 OCR 失败。
+
+## 第 53 课：多模态 RAG 与页码引用
+
+```bash
+cd 53-multimodal-rag-citations
+uv sync --python 3.15
+.venv/bin/python multimodal_rag.py build
+.venv/bin/python multimodal_rag.py suite
+```
+
+本课读取第 52 课生成的 `evidence-cards.json` 与 `multimodal-report.json`，建立 15 个版面区域和 2 个页面的索引。`multimodal_rag.py suite` 会执行六条回归问题：发票总额 `1280.00`、住宿餐饮合计 `1150.00`、报表利润 `8320.00`、总额所在页码与 BBox、低置信字段的人工复核信息，以及“去年未报销的机票”这一无证据问题的拒答。`rag-report.json` 的 13 项检查应全部为 `true`；`answers.md` 中每条已回答答案都要带页码和 BBox 引用，拒答答案的引用列表必须为空。

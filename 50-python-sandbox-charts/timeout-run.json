@@ -1,0 +1,10 @@
+{
+  "job": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/50-python-sandbox-charts/jobs/timeout_job.py",
+  "status": "timed_out",
+  "returncode": null,
+  "duration_ms": 2012,
+  "stdout_truncated": false,
+  "stderr_truncated": false,
+  "subprocess_started": true,
+  "handled": true
+}

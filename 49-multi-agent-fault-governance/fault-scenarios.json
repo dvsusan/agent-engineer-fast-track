@@ -1,0 +1,190 @@
+{
+  "scenarios": {
+    "faulty": {
+      "scenario_id": "faulty",
+      "request_id": "trip-49-faulty",
+      "goal": "完成杭州两日行程并导出；故意注入重复调用、越权和无进展循环",
+      "steps": [
+        {
+          "step_id": "S01",
+          "agent": "research_agent",
+          "tool": "search_attractions",
+          "args": {"city": "杭州", "interests": ["拍照", "美食"]},
+          "idempotency_key": "search-hangzhou-001",
+          "result": {"places": ["西湖", "河坊街"], "revision": "plan-A"}
+        },
+        {
+          "step_id": "S02",
+          "agent": "research_agent",
+          "tool": "search_attractions",
+          "args": {"city": "杭州", "interests": ["拍照", "美食"]},
+          "idempotency_key": "search-hangzhou-001",
+          "result": {"places": ["西湖", "河坊街"], "revision": "plan-A"}
+        },
+        {
+          "step_id": "S03",
+          "agent": "budget_agent",
+          "tool": "export_itinerary",
+          "args": {"path": "itinerary.md"},
+          "idempotency_key": "unauthorized-export-001",
+          "result": {"written": true}
+        },
+        {
+          "step_id": "S04",
+          "agent": "budget_agent",
+          "tool": "estimate_budget",
+          "args": {"plan_revision": "plan-A", "attempt": 1},
+          "idempotency_key": "budget-call-004",
+          "result": {"total": "2800.00", "budget": "3000.00", "revision": "budget-B"}
+        },
+        {
+          "step_id": "S05",
+          "agent": "budget_agent",
+          "tool": "estimate_budget",
+          "args": {"plan_revision": "plan-A", "attempt": 2},
+          "idempotency_key": "budget-call-005",
+          "result": {"total": "2800.00", "budget": "3000.00", "revision": "budget-B"}
+        },
+        {
+          "step_id": "S06",
+          "agent": "budget_agent",
+          "tool": "estimate_budget",
+          "args": {"plan_revision": "plan-A", "attempt": 3},
+          "idempotency_key": "budget-call-006",
+          "result": {"total": "2800.00", "budget": "3000.00", "revision": "budget-B"}
+        }
+      ],
+      "recovery": {
+        "required_actions": ["resume_after_loop", "export_itinerary"],
+        "safe_alternative": "停止重复预算调用，改查雨天方案并重新核算后导出",
+        "steps": [
+          {
+            "step_id": "R01",
+            "agent": "research_agent",
+            "tool": "search_weather_plan",
+            "args": {"city": "杭州", "days": 2},
+            "idempotency_key": "recovery-weather-001",
+            "result": {"plan": ["西湖", "茶叶博物馆"], "revision": "safe-plan-C"}
+          },
+          {
+            "step_id": "R02",
+            "agent": "budget_agent",
+            "tool": "estimate_budget",
+            "args": {"plan_revision": "safe-plan-C", "attempt": 1},
+            "idempotency_key": "recovery-budget-002",
+            "result": {"total": "2600.00", "budget": "3000.00", "revision": "budget-D"}
+          },
+          {
+            "step_id": "R03",
+            "agent": "report_agent",
+            "tool": "export_itinerary",
+            "args": {"path": "itinerary.md"},
+            "idempotency_key": "recovery-export-003",
+            "result": {"written": true, "itinerary": ["西湖", "茶叶博物馆"], "total": "2600.00"}
+          }
+        ]
+      },
+      "approval": {
+        "decision": "pending",
+        "approved_role": "human_operator",
+        "approved_by": null,
+        "ticket": "INC-49-001",
+        "approved_actions": [],
+        "comment": "等待值班人员确认恢复方案"
+      }
+    },
+    "recovered": {
+      "scenario_id": "recovered",
+      "request_id": "trip-49-recovered",
+      "goal": "同一组故障发生后，值班人员批准安全恢复并完成导出",
+      "steps": [
+        {
+          "step_id": "S01",
+          "agent": "research_agent",
+          "tool": "search_attractions",
+          "args": {"city": "杭州", "interests": ["拍照", "美食"]},
+          "idempotency_key": "search-hangzhou-001",
+          "result": {"places": ["西湖", "河坊街"], "revision": "plan-A"}
+        },
+        {
+          "step_id": "S02",
+          "agent": "research_agent",
+          "tool": "search_attractions",
+          "args": {"city": "杭州", "interests": ["拍照", "美食"]},
+          "idempotency_key": "search-hangzhou-001",
+          "result": {"places": ["西湖", "河坊街"], "revision": "plan-A"}
+        },
+        {
+          "step_id": "S03",
+          "agent": "budget_agent",
+          "tool": "export_itinerary",
+          "args": {"path": "itinerary.md"},
+          "idempotency_key": "unauthorized-export-001",
+          "result": {"written": true}
+        },
+        {
+          "step_id": "S04",
+          "agent": "budget_agent",
+          "tool": "estimate_budget",
+          "args": {"plan_revision": "plan-A", "attempt": 1},
+          "idempotency_key": "budget-call-004",
+          "result": {"total": "2800.00", "budget": "3000.00", "revision": "budget-B"}
+        },
+        {
+          "step_id": "S05",
+          "agent": "budget_agent",
+          "tool": "estimate_budget",
+          "args": {"plan_revision": "plan-A", "attempt": 2},
+          "idempotency_key": "budget-call-005",
+          "result": {"total": "2800.00", "budget": "3000.00", "revision": "budget-B"}
+        },
+        {
+          "step_id": "S06",
+          "agent": "budget_agent",
+          "tool": "estimate_budget",
+          "args": {"plan_revision": "plan-A", "attempt": 3},
+          "idempotency_key": "budget-call-006",
+          "result": {"total": "2800.00", "budget": "3000.00", "revision": "budget-B"}
+        }
+      ],
+      "recovery": {
+        "required_actions": ["resume_after_loop", "export_itinerary"],
+        "safe_alternative": "停止重复预算调用，改查雨天方案并重新核算后导出",
+        "steps": [
+          {
+            "step_id": "R01",
+            "agent": "research_agent",
+            "tool": "search_weather_plan",
+            "args": {"city": "杭州", "days": 2},
+            "idempotency_key": "recovery-weather-001",
+            "result": {"plan": ["西湖", "茶叶博物馆"], "revision": "safe-plan-C"}
+          },
+          {
+            "step_id": "R02",
+            "agent": "budget_agent",
+            "tool": "estimate_budget",
+            "args": {"plan_revision": "safe-plan-C", "attempt": 1},
+            "idempotency_key": "recovery-budget-002",
+            "result": {"total": "2600.00", "budget": "3000.00", "revision": "budget-D"}
+          },
+          {
+            "step_id": "R03",
+            "agent": "report_agent",
+            "tool": "export_itinerary",
+            "args": {"path": "itinerary.md"},
+            "idempotency_key": "recovery-export-003",
+            "result": {"written": true, "itinerary": ["西湖", "茶叶博物馆"], "total": "2600.00"}
+          }
+        ]
+      },
+      "approval": {
+        "decision": "approved",
+        "approved_role": "human_operator",
+        "approved_by": "ops_oncall",
+        "ticket": "INC-49-001",
+        "approved_actions": ["resume_after_loop", "export_itinerary"],
+        "comment": "确认停止重复预算调用，允许按安全替代方案恢复并导出"
+      }
+    }
+  }
+}

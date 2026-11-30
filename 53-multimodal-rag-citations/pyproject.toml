@@ -1,0 +1,6 @@
+[project]
+name = "datapilot-multimodal-rag-citations"
+version = "0.1.0"
+description = "Chapter 53 multimodal RAG with layout regions, BM25 retrieval, page citations, table aggregation, and refusal checks"
+requires-python = ">=3.15"
+dependencies = []
