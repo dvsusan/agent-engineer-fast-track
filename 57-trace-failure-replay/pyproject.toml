@@ -1,0 +1,9 @@
+[project]
+name = "datapilot-trace-failure-replay"
+version = "0.1.0"
+description = "Chapter 57 OpenTelemetry tracing, LangSmith run-tree mapping, metrics, and failure replay"
+requires-python = ">=3.15"
+dependencies = [
+    "opentelemetry-api>=1.36.0",
+    "opentelemetry-sdk>=1.36.0",
+]

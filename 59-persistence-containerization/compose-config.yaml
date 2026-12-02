@@ -1,0 +1,74 @@
+name: datapilot-59
+services:
+  postgres:
+    environment:
+      POSTGRES_DB: datapilot
+      POSTGRES_PASSWORD: [REDACTED]
+      POSTGRES_USER: datapilot
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      timeout: 5s
+      interval: 5s
+      retries: 12
+      start_period: 10s
+    image: pgvector/pgvector:pg16
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 5432
+        published: "5433"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: volume
+        source: pgdata
+        target: /var/lib/postgresql/data
+        volume: {}
+      - type: bind
+        source: /Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/59-persistence-containerization/initdb
+        target: /docker-entrypoint-initdb.d
+        read_only: true
+        bind:
+          create_host_path: true
+  redis:
+    command:
+      - sh
+      - -c
+      - redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"
+    environment:
+      REDIS_PASSWORD: [REDACTED]
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - redis-cli -a "$$REDIS_PASSWORD" ping | grep PONG
+      timeout: 3s
+      interval: 5s
+      retries: 12
+      start_period: 5s
+    image: redis:7-alpine
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 6379
+        published: "6380"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: volume
+        source: redisdata
+        target: /data
+        volume: {}
+networks:
+  default:
+    name: datapilot-59_default
+volumes:
+  pgdata:
+    name: datapilot-59_pgdata
+  redisdata:
+    name: datapilot-59_redisdata

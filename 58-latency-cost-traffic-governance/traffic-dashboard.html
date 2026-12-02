@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataPilot 流量治理看板</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --green: #16a34a;
+  --green-soft: #ecfdf5;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --shadow: 0 1px 2px rgba(15,23,42,.04), 0 12px 32px rgba(15,23,42,.06);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 8% 0%, #e8efff 0, transparent 34rem), var(--bg);
+  color: var(--ink);
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 24px 56px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #1d4ed8, #38bdf8); color: #fff; font-weight: 800; letter-spacing: -.04em;
+  box-shadow: 0 8px 20px rgba(37,99,235,.25);
+}
+.brand h1 { font-size: 19px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+.brand p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pill.ok { color: #166534; background: var(--green-soft); border: 1px solid #bbf7d0; }
+.pill.bad { color: #991b1b; background: var(--red-soft); border: 1px solid #fecaca; }
+.hero {
+  position: relative; overflow: hidden; border-radius: 20px; padding: 28px 30px; color: #fff;
+  background: linear-gradient(120deg, #0f172a 0%, #172554 58%, #1d4ed8 100%);
+  box-shadow: var(--shadow); margin-bottom: 18px;
+}
+.hero::after { content: ""; position: absolute; width: 380px; height: 380px; right: -100px; top: -170px; border-radius: 50%; background: rgba(56,189,248,.18); }
+.hero h2 { margin: 0 0 8px; font-size: 26px; letter-spacing: -.02em; }
+.hero p { margin: 0; max-width: 760px; color: #cbd5e1; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 18px; color: #bfdbfe; font-size: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.kpi { padding: 18px; }
+.kpi span { color: var(--muted); font-size: 12px; display: block; }
+.kpi strong { display: block; margin-top: 6px; font-size: 25px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.kpi small { color: var(--muted); font-size: 11px; }
+.kpi .accent { color: var(--blue); }
+.grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; margin-bottom: 18px; }
+.panel { padding: 20px; }
+.panel h3 { margin: 0 0 4px; font-size: 16px; }
+.panel .sub { margin: 0 0 16px; color: var(--muted); font-size: 12px; }
+.bars { display: grid; gap: 12px; }
+.bar-row { display: grid; grid-template-columns: 82px 1fr 44px; gap: 10px; align-items: center; font-size: 12px; }
+.bar-track { height: 9px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2563eb, #38bdf8); }
+.bar-fill.green { background: linear-gradient(90deg, #16a34a, #4ade80); }
+.bar-fill.amber { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.bar-fill.red { background: linear-gradient(90deg, #dc2626, #f87171); }
+.bar-row b { text-align: right; font-variant-numeric: tabular-nums; }
+.budget-grid { display: grid; gap: 12px; }
+.budget-item { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.budget-item:last-child { border-bottom: 0; }
+.budget-head { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; margin-bottom: 6px; }
+.budget-head span { color: var(--muted); }
+.meter { height: 10px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
+.meter > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2563eb, #60a5fa); }
+.meter.warn > i { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.meter.danger > i { background: linear-gradient(90deg, #dc2626, #f87171); }
+.spark { margin-top: 14px; }
+.spark svg { width: 100%; height: 84px; display: block; }
+.table-panel { padding: 0; overflow: hidden; }
+.table-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px; border-bottom: 1px solid var(--line); }
+.table-head h3 { margin: 0; }
+.table-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 980px; }
+th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+th { background: #f8fafc; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+td { font-size: 12px; font-variant-numeric: tabular-nums; }
+tr:hover td { background: #fbfdff; }
+.tag { display: inline-flex; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.tag.ok { color: #166534; background: var(--green-soft); }
+.tag.warn { color: #92400e; background: var(--amber-soft); }
+.tag.bad { color: #991b1b; background: var(--red-soft); }
+.tag.neutral { color: #334155; background: #f1f5f9; }
+.mono { font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; color: var(--muted); }
+.foot { margin-top: 20px; color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+@media (max-width: 1050px) { .kpis { grid-template-columns: repeat(3, 1fr); } .grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .wrap { padding: 18px 14px 40px; } .kpis { grid-template-columns: repeat(2, 1fr); } .hero { padding: 22px; } .hero h2 { font-size: 22px; } .topbar { align-items: flex-start; flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">DP</div>
+      <div><h1>DataPilot 流量治理看板</h1><p>缓存、限流、路由与预算的同一份事实</p></div>
+    </div>
+    <span class="pill ok">治理门禁通过</span>
+  </header>
+
+  <section class="hero">
+    <h2>每一次请求，都有延迟、成本和拒绝理由</h2>
+    <p>本页由第 58 课治理套件直接生成。Redis 负责缓存、窗口计数和预算账本，模型路由负责在质量、成本和可用性之间做选择。</p>
+    <div class="meta">
+      <span>请求 32 条</span>
+      <span>成功率 87.5%</span>
+      <span>生成时间 2026-12-01T01:42:21+00:00</span>
+      <span>账期 20251201</span>
+    </div>
+  </section>
+
+  <section class="kpis">
+    <article class="card kpi"><span>请求总数</span><strong class="">32</strong><small>含缓存、限流与预算拒绝</small></article>
+    <article class="card kpi"><span>缓存命中率</span><strong class="accent">65.6%</strong><small>21 次命中 / 10 次未命中</small></article>
+    <article class="card kpi"><span>P95 延迟</span><strong class="">220 ms</strong><small>P50 2 ms</small></article>
+    <article class="card kpi"><span>总成本</span><strong class="">$0.001995</strong><small>课程计费口径</small></article>
+    <article class="card kpi"><span>每成功请求成本</span><strong class="accent">$0.000071</strong><small>28 条成功请求</small></article>
+    <article class="card kpi"><span>拒绝请求</span><strong class="">3</strong><small>限流 1 / 预算 2</small></article>
+  </section>
+
+  <section class="grid">
+    <article class="card panel">
+      <h3>模型流量分布</h3>
+      <p class="sub">只统计真正发生的模型调用；缓存命中不会产生模型费用。</p>
+      <div class="bars"><div class="bar-row"><span>deepseek</span><div class="bar-track"><div class="bar-fill " style="width:43%"></div></div><b>3</b></div><div class="bar-row"><span>qwen</span><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><b>7</b></div></div>
+      <div class="spark"><svg viewBox="0 0 600 84" role="img" aria-label="请求延迟趋势"><polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="0.0,28.2 19.4,77.4 38.7,28.2 58.1,28.2 77.4,6.0 96.8,17.1 116.1,28.2 135.5,77.7 154.8,77.7 174.2,55.8 193.5,28.2 212.9,77.4 232.3,77.4 251.6,77.4 271.0,77.4 290.3,77.4 309.7,77.4 329.0,77.4 348.4,77.4 367.7,77.4 387.1,77.4 406.5,77.4 425.8,77.4 445.2,77.4 464.5,77.4 483.9,77.4 503.2,77.4 522.6,77.4 541.9,77.4 561.3,77.4 580.6,77.7 600.0,77.4" stroke-linejoin="round" stroke-linecap="round"/><line x1="0" y1="83" x2="600" y2="83" stroke="#e2e8f0"/></svg></div>
+    </article>
+    <article class="card panel">
+      <h3>预算水位</h3>
+      <p class="sub">用户与全局预算都按 UTC 自然日重置，金额以微美元整数记账。</p>
+      <div class="budget-grid"><div class="budget-item"><div class="budget-head"><b>全局预算</b><span>$0.001998 / $0.010000</span></div><div class="meter "><i style="width:20.0%"></i></div></div><div class="budget-item"><div class="budget-head"><b>alice</b><span>$0.000232 / $1.000000</span></div><div class="meter "><i style="width:0.0%"></i></div></div><div class="budget-item"><div class="budget-head"><b>bob</b><span>$0.001650 / $1.000000</span></div><div class="meter "><i style="width:0.2%"></i></div></div><div class="budget-item"><div class="budget-head"><b>budget-user</b><span>$0.000000 / $0.000500</span></div><div class="meter "><i style="width:0.0%"></i></div></div><div class="budget-item"><div class="budget-head"><b>down-user</b><span>$0.000000 / $1.000000</span></div><div class="meter "><i style="width:0.0%"></i></div></div><div class="budget-item"><div class="budget-head"><b>global-user</b><span>$0.000000 / $10.000000</span></div><div class="meter "><i style="width:0.0%"></i></div></div><div class="budget-item"><div class="budget-head"><b>rate-user</b><span>$0.000116 / $100.000000</span></div><div class="meter "><i style="width:0.0%"></i></div></div></div>
+    </article>
+  </section>
+
+  <section class="card table-panel">
+    <div class="table-head">
+      <div><h3>请求明细</h3><p>按执行顺序展示每一条请求的入口、缓存、模型、成本与最终状态。</p></div>
+      <span class="tag neutral">共 32 条</span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>场景</th><th>用户</th><th>状态</th><th>模型</th><th>缓存</th><th>延迟</th><th>成本</th><th>原因</th></tr></thead>
+        <tbody><tr><td>S01</td><td>alice</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>miss</td><td>180 ms</td><td>$0.000115</td><td class="mono">simple_low_cost</td></tr>
+<tr><td>S02</td><td>alice</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>S03</td><td>alice</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>miss</td><td>180 ms</td><td>$0.000115</td><td class="mono">simple_low_cost</td></tr>
+<tr><td>S04</td><td>bob</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>miss</td><td>180 ms</td><td>$0.000115</td><td class="mono">simple_low_cost</td></tr>
+<tr><td>S05</td><td>bob</td><td><span class="tag ok">answered</span></td><td>deepseek</td><td>miss</td><td>260 ms</td><td>$0.000886</td><td class="mono">complex_primary</td></tr>
+<tr><td>S06</td><td>bob</td><td><span class="tag warn">answered_degraded</span></td><td>qwen</td><td>miss</td><td>220 ms</td><td>$0.000324</td><td class="mono">fallback_deepseek_to_qwen</td></tr>
+<tr><td>S07</td><td>bob</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>miss</td><td>180 ms</td><td>$0.000324</td><td class="mono">cost_cap_fallback</td></tr>
+<tr><td>S08</td><td>budget-user</td><td><span class="tag bad">budget_denied</span></td><td>none</td><td>miss</td><td>1 ms</td><td>$0.000000</td><td class="mono">用户 budget-user 的每日预算不足</td></tr>
+<tr><td>S09</td><td>global-user</td><td><span class="tag bad">budget_denied</span></td><td>none</td><td>miss</td><td>1 ms</td><td>$0.000000</td><td class="mono">全局每日预算不足</td></tr>
+<tr><td>S10</td><td>down-user</td><td><span class="tag bad">failed</span></td><td>none</td><td>miss</td><td>80 ms</td><td>$0.000000</td><td class="mono">all_models_unavailable</td></tr>
+<tr><td>R01</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>miss</td><td>180 ms</td><td>$0.000115</td><td class="mono">simple_low_cost</td></tr>
+<tr><td>R02</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R03</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R04</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R05</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R06</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R07</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R08</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R09</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R10</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R11</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R12</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R13</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R14</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R15</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R16</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R17</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R18</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R19</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R20</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr>
+<tr><td>R21</td><td>rate-user</td><td><span class="tag warn">rate_limited</span></td><td>none</td><td>skipped</td><td>1 ms</td><td>$0.000000</td><td class="mono">window_limit_20</td></tr>
+<tr><td>R22</td><td>rate-user</td><td><span class="tag ok">answered</span></td><td>qwen</td><td>hit</td><td>2 ms</td><td>$0.000000</td><td class="mono">served_from_cache</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>课程计费口径：Qwen 输入 $0.12 / 输出 $0.36 每百万 token；DeepSeek 输入 $0.28 / 输出 $1.10 每百万 token。</span>
+    <span>该价格仅用于教学，不是供应商实时账单。</span>
+  </footer>
+</div>
+</body>
+</html>

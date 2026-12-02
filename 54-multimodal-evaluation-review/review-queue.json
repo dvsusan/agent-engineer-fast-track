@@ -1,0 +1,31 @@
+{
+  "count": 1,
+  "items": [
+    {
+      "field_id": "invoice.total",
+      "document": "invoice",
+      "name": "含税总额",
+      "value": "1280.00",
+      "page": 1,
+      "bbox": {
+        "x0": 252,
+        "y0": 353,
+        "x1": 375,
+        "y1": 374,
+        "width": 123,
+        "height": 21
+      },
+      "confidence": 0.718,
+      "candidates": [
+        "8",
+        "6",
+        "B"
+      ],
+      "reasons": [
+        "low_confidence_ocr",
+        "low_confidence",
+        "candidate_gap_lt_0.05"
+      ]
+    }
+  ]
+}

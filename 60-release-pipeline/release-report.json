@@ -1,0 +1,462 @@
+{
+  "generated_at": "2026-12-01T06:52:16+00:00",
+  "signer_source": "course-demo",
+  "signer_fingerprint": "823212247ac7",
+  "stack_gate": true,
+  "checks": {
+    "releases_10": true,
+    "stable_promoted": true,
+    "canary_error_rollback": true,
+    "latency_rollback": true,
+    "cost_rollback": true,
+    "secret_blocked": true,
+    "test_blocked": true,
+    "approval_blocked": true,
+    "rollback_idempotent": true,
+    "hotfix_promoted": true,
+    "stack_gate_blocked": true,
+    "expected_outcomes": true,
+    "signatures_valid": true,
+    "history_recorded": true,
+    "no_secret_leak": true,
+    "all": true
+  },
+  "results": [
+    {
+      "release_id": "R01",
+      "version": "2.1.0",
+      "previous_version": "2.0.0",
+      "outcome": "promoted",
+      "deployed_version": "2.1.0",
+      "reason": "healthy_canary",
+      "state": {
+        "current_version": "2.1.0",
+        "previous_version": "2.0.0",
+        "status": "released",
+        "traffic_percent": 100,
+        "candidate_version": "",
+        "history": [
+          {
+            "release_id": "R01",
+            "stage": "canary",
+            "outcome": "started",
+            "detail": "10% traffic"
+          },
+          {
+            "release_id": "R01",
+            "stage": "promote_50",
+            "outcome": "passed",
+            "detail": "50% traffic"
+          },
+          {
+            "release_id": "R01",
+            "stage": "promote_100",
+            "outcome": "passed",
+            "detail": "100% traffic"
+          },
+          {
+            "release_id": "R01",
+            "stage": "released",
+            "outcome": "passed",
+            "detail": "2.1.0"
+          }
+        ]
+      },
+      "manifest": {
+        "payload": {
+          "release_id": "R01",
+          "version": "2.1.0",
+          "previous_version": "2.0.0",
+          "image": "ghcr.io/dvsusan/datapilot:2.1.0",
+          "image_digest": "60a4bde1ee254396861263a554c4cb1efb7dd3992832064fa73c43459bef86b6",
+          "stack_sha256": "e5e45320a43294930331683e8d0c0d577408c3ebc9d08da8c0dbc234c1d17543",
+          "created_at": "2026-12-01T06:52:16+00:00"
+        },
+        "signature": "70815dc900a8e227dc8a17a571e475d320b2e160d42a7cf1af8ec6fce57e0c9d",
+        "signer_fingerprint": "823212247ac7",
+        "signer_source": "course-demo"
+      },
+      "signature_valid": true,
+      "secret_findings": [],
+      "idempotent_rollback": false
+    },
+    {
+      "release_id": "R02",
+      "version": "2.2.0",
+      "previous_version": "2.1.0",
+      "outcome": "rolled_back",
+      "deployed_version": "2.1.0",
+      "reason": "error_rate:0.065>0.020",
+      "state": {
+        "current_version": "2.1.0",
+        "previous_version": "",
+        "status": "rolled_back",
+        "traffic_percent": 100,
+        "candidate_version": "",
+        "history": [
+          {
+            "release_id": "R02",
+            "stage": "canary",
+            "outcome": "started",
+            "detail": "10% traffic"
+          },
+          {
+            "release_id": "R02",
+            "stage": "rollback",
+            "outcome": "passed",
+            "detail": "error_rate:0.065>0.020"
+          }
+        ]
+      },
+      "manifest": {
+        "payload": {
+          "release_id": "R02",
+          "version": "2.2.0",
+          "previous_version": "2.1.0",
+          "image": "ghcr.io/dvsusan/datapilot:2.2.0",
+          "image_digest": "c117088224b8b77fbf72dd35014ab657e1e5643d0d80930d9c955b03fda9e326",
+          "stack_sha256": "e5e45320a43294930331683e8d0c0d577408c3ebc9d08da8c0dbc234c1d17543",
+          "created_at": "2026-12-01T06:52:16+00:00"
+        },
+        "signature": "0ae705d08c22fe195ac7bf807f30bce8806676900135372982d9601678fe05ef",
+        "signer_fingerprint": "823212247ac7",
+        "signer_source": "course-demo"
+      },
+      "signature_valid": true,
+      "secret_findings": [],
+      "idempotent_rollback": false
+    },
+    {
+      "release_id": "R03",
+      "version": "2.3.0",
+      "previous_version": "2.1.0",
+      "outcome": "rolled_back",
+      "deployed_version": "2.1.0",
+      "reason": "p95_ms:1800>1200",
+      "state": {
+        "current_version": "2.1.0",
+        "previous_version": "",
+        "status": "rolled_back",
+        "traffic_percent": 100,
+        "candidate_version": "",
+        "history": [
+          {
+            "release_id": "R03",
+            "stage": "canary",
+            "outcome": "started",
+            "detail": "10% traffic"
+          },
+          {
+            "release_id": "R03",
+            "stage": "rollback",
+            "outcome": "passed",
+            "detail": "p95_ms:1800>1200"
+          }
+        ]
+      },
+      "manifest": {
+        "payload": {
+          "release_id": "R03",
+          "version": "2.3.0",
+          "previous_version": "2.1.0",
+          "image": "ghcr.io/dvsusan/datapilot:2.3.0",
+          "image_digest": "6f7a99e52470deee5c43af03520834da5015bea2d99dc69da6122e44d2fdbf0d",
+          "stack_sha256": "e5e45320a43294930331683e8d0c0d577408c3ebc9d08da8c0dbc234c1d17543",
+          "created_at": "2026-12-01T06:52:16+00:00"
+        },
+        "signature": "ba632152657eda6128f35cf8148270932e4a428aa651d81c3f8167beb9253f77",
+        "signer_fingerprint": "823212247ac7",
+        "signer_source": "course-demo"
+      },
+      "signature_valid": true,
+      "secret_findings": [],
+      "idempotent_rollback": false
+    },
+    {
+      "release_id": "R04",
+      "version": "2.4.0",
+      "previous_version": "2.1.0",
+      "outcome": "rolled_back",
+      "deployed_version": "2.1.0",
+      "reason": "cost_usd:0.0500>0.0100",
+      "state": {
+        "current_version": "2.1.0",
+        "previous_version": "",
+        "status": "rolled_back",
+        "traffic_percent": 100,
+        "candidate_version": "",
+        "history": [
+          {
+            "release_id": "R04",
+            "stage": "canary",
+            "outcome": "started",
+            "detail": "10% traffic"
+          },
+          {
+            "release_id": "R04",
+            "stage": "rollback",
+            "outcome": "passed",
+            "detail": "cost_usd:0.0500>0.0100"
+          }
+        ]
+      },
+      "manifest": {
+        "payload": {
+          "release_id": "R04",
+          "version": "2.4.0",
+          "previous_version": "2.1.0",
+          "image": "ghcr.io/dvsusan/datapilot:2.4.0",
+          "image_digest": "da399630009e4a8dabd9ac71e421343747a3a03707911d29d670fe2615b755ab",
+          "stack_sha256": "e5e45320a43294930331683e8d0c0d577408c3ebc9d08da8c0dbc234c1d17543",
+          "created_at": "2026-12-01T06:52:16+00:00"
+        },
+        "signature": "ba6da7dd6c9cac5a594d8368da55152eaed255fbfc8014918c65d0ddda9e770c",
+        "signer_fingerprint": "823212247ac7",
+        "signer_source": "course-demo"
+      },
+      "signature_valid": true,
+      "secret_findings": [],
+      "idempotent_rollback": false
+    },
+    {
+      "release_id": "R05",
+      "version": "2.5.0",
+      "previous_version": "2.1.0",
+      "outcome": "blocked",
+      "deployed_version": "2.1.0",
+      "reason": "secret_leak",
+      "state": {
+        "current_version": "2.1.0",
+        "previous_version": "",
+        "status": "blocked",
+        "traffic_percent": 100,
+        "candidate_version": "",
+        "history": [
+          {
+            "release_id": "R05",
+            "stage": "preflight",
+            "outcome": "blocked",
+            "detail": "secret_leak"
+          }
+        ]
+      },
+      "manifest": null,
+      "signature_valid": false,
+      "secret_findings": [
+        {
+          "source": "fixture://release-input",
+          "kind": "provider_key",
+          "fingerprint": "fbb721aa0a8d"
+        }
+      ],
+      "idempotent_rollback": false
+    },
+    {
+      "release_id": "R06",
+      "version": "2.6.0",
+      "previous_version": "2.1.0",
+      "outcome": "blocked",
+      "deployed_version": "2.1.0",
+      "reason": "test_failed",
+      "state": {
+        "current_version": "2.1.0",
+        "previous_version": "",
+        "status": "blocked",
+        "traffic_percent": 100,
+        "candidate_version": "",
+        "history": [
+          {
+            "release_id": "R06",
+            "stage": "preflight",
+            "outcome": "blocked",
+            "detail": "test_failed"
+          }
+        ]
+      },
+      "manifest": null,
+      "signature_valid": false,
+      "secret_findings": [],
+      "idempotent_rollback": false
+    },
+    {
+      "release_id": "R07",
+      "version": "2.7.0",
+      "previous_version": "2.1.0",
+      "outcome": "blocked",
+      "deployed_version": "2.1.0",
+      "reason": "approval_missing",
+      "state": {
+        "current_version": "2.1.0",
+        "previous_version": "",
+        "status": "blocked",
+        "traffic_percent": 100,
+        "candidate_version": "",
+        "history": [
+          {
+            "release_id": "R07",
+            "stage": "preflight",
+            "outcome": "blocked",
+            "detail": "approval_missing"
+          }
+        ]
+      },
+      "manifest": null,
+      "signature_valid": false,
+      "secret_findings": [],
+      "idempotent_rollback": false
+    },
+    {
+      "release_id": "R08",
+      "version": "2.8.0",
+      "previous_version": "2.1.0",
+      "outcome": "rolled_back",
+      "deployed_version": "2.1.0",
+      "reason": "error_rate:0.080>0.020",
+      "state": {
+        "current_version": "2.1.0",
+        "previous_version": "",
+        "status": "rolled_back",
+        "traffic_percent": 100,
+        "candidate_version": "",
+        "history": [
+          {
+            "release_id": "R08",
+            "stage": "canary",
+            "outcome": "started",
+            "detail": "10% traffic"
+          },
+          {
+            "release_id": "R08",
+            "stage": "rollback",
+            "outcome": "passed",
+            "detail": "error_rate:0.080>0.020"
+          },
+          {
+            "release_id": "R08",
+            "stage": "rollback_repeat",
+            "outcome": "ignored",
+            "detail": "already rolled back"
+          }
+        ]
+      },
+      "manifest": {
+        "payload": {
+          "release_id": "R08",
+          "version": "2.8.0",
+          "previous_version": "2.1.0",
+          "image": "ghcr.io/dvsusan/datapilot:2.8.0",
+          "image_digest": "63321591e52de5557969dd46669a0653e63fc854384fbc5711368eac619d7182",
+          "stack_sha256": "e5e45320a43294930331683e8d0c0d577408c3ebc9d08da8c0dbc234c1d17543",
+          "created_at": "2026-12-01T06:52:16+00:00"
+        },
+        "signature": "e3c4a9a6a7a1e1abecc64119e25bd7bb0138bd2ee5e0b4bc44bff16a94ba8e28",
+        "signer_fingerprint": "823212247ac7",
+        "signer_source": "course-demo"
+      },
+      "signature_valid": true,
+      "secret_findings": [],
+      "idempotent_rollback": true
+    },
+    {
+      "release_id": "R09",
+      "version": "2.2.1",
+      "previous_version": "2.1.0",
+      "outcome": "promoted",
+      "deployed_version": "2.2.1",
+      "reason": "healthy_canary",
+      "state": {
+        "current_version": "2.2.1",
+        "previous_version": "2.1.0",
+        "status": "released",
+        "traffic_percent": 100,
+        "candidate_version": "",
+        "history": [
+          {
+            "release_id": "R09",
+            "stage": "canary",
+            "outcome": "started",
+            "detail": "10% traffic"
+          },
+          {
+            "release_id": "R09",
+            "stage": "promote_50",
+            "outcome": "passed",
+            "detail": "50% traffic"
+          },
+          {
+            "release_id": "R09",
+            "stage": "promote_100",
+            "outcome": "passed",
+            "detail": "100% traffic"
+          },
+          {
+            "release_id": "R09",
+            "stage": "released",
+            "outcome": "passed",
+            "detail": "2.2.1"
+          }
+        ]
+      },
+      "manifest": {
+        "payload": {
+          "release_id": "R09",
+          "version": "2.2.1",
+          "previous_version": "2.1.0",
+          "image": "ghcr.io/dvsusan/datapilot:2.2.1",
+          "image_digest": "9c6e850c6e3a0a422c9f8aa7408a89061af377d41ba2ee4e58474fb4ccb7e61c",
+          "stack_sha256": "e5e45320a43294930331683e8d0c0d577408c3ebc9d08da8c0dbc234c1d17543",
+          "created_at": "2026-12-01T06:52:16+00:00"
+        },
+        "signature": "50133aa115cf9ef9cfd403bffe070323a22413de4ec7743e7091063d364dceb2",
+        "signer_fingerprint": "823212247ac7",
+        "signer_source": "course-demo"
+      },
+      "signature_valid": true,
+      "secret_findings": [],
+      "idempotent_rollback": false
+    },
+    {
+      "release_id": "R10",
+      "version": "2.9.0",
+      "previous_version": "2.1.0",
+      "outcome": "blocked",
+      "deployed_version": "2.1.0",
+      "reason": "stack_gate",
+      "state": {
+        "current_version": "2.1.0",
+        "previous_version": "",
+        "status": "blocked",
+        "traffic_percent": 100,
+        "candidate_version": "",
+        "history": [
+          {
+            "release_id": "R10",
+            "stage": "preflight",
+            "outcome": "blocked",
+            "detail": "stack_gate"
+          }
+        ]
+      },
+      "manifest": null,
+      "signature_valid": false,
+      "secret_findings": [],
+      "idempotent_rollback": false
+    }
+  ],
+  "history_count": 21,
+  "final_state": {
+    "current_version": "2.1.0",
+    "previous_version": "",
+    "status": "blocked",
+    "traffic_percent": 100,
+    "candidate_version": "",
+    "history": [
+      {
+        "release_id": "R10",
+        "stage": "preflight",
+        "outcome": "blocked",
+        "detail": "stack_gate"
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "checks": {
+    "requests_12": true,
+    "failure_two": true,
+    "spans_have_parents": true,
+    "logs_correlated": true,
+    "metrics_computed": true,
+    "langsmith_tree_valid": true,
+    "failure_diagnosed": true,
+    "cross_layer_evidence": true,
+    "replay_recovered": true,
+    "replay_is_separate": true,
+    "no_secret_leak": true,
+    "all": true
+  },
+  "metrics": {
+    "requests": 12,
+    "failed_requests": 2,
+    "degraded_requests": 5,
+    "outcomes": {
+      "answered": 5,
+      "answered_degraded": 2,
+      "answered_review": 1,
+      "blocked": 1,
+      "denied": 1,
+      "failed": 1,
+      "rate_limited": 1
+    },
+    "error_spans": 7,
+    "errors_by_component": {
+      "model": 4,
+      "tool": 3
+    },
+    "operations": {
+      "agent.request": {
+        "count": 12,
+        "p50_ms": 820.0,
+        "p95_ms": 1000.0,
+        "max_ms": 1000.0
+      },
+      "answer.compose": {
+        "count": 9,
+        "p50_ms": 20.0,
+        "p95_ms": 20.0,
+        "max_ms": 20.0
+      },
+      "cache.read": {
+        "count": 2,
+        "p50_ms": 20.0,
+        "p95_ms": 20.0,
+        "max_ms": 20.0
+      },
+      "model.deepseek.generate": {
+        "count": 9,
+        "p50_ms": 200.0,
+        "p95_ms": 300.0,
+        "max_ms": 300.0
+      },
+      "model.qwen.generate": {
+        "count": 2,
+        "p50_ms": 190.0,
+        "p95_ms": 260.0,
+        "max_ms": 260.0
+      },
+      "router.rate_limit": {
+        "count": 1,
+        "p50_ms": 20.0,
+        "p95_ms": 20.0,
+        "max_ms": 20.0
+      },
+      "security.scan": {
+        "count": 12,
+        "p50_ms": 30.0,
+        "p95_ms": 30.0,
+        "max_ms": 30.0
+      },
+      "tool.expense.lookup": {
+        "count": 10,
+        "p50_ms": 250.0,
+        "p95_ms": 300.0,
+        "max_ms": 300.0
+      }
+    }
+  },
+  "failure": {
+    "trace_id": "aab539fe52f5054b465127bdfe7d28e7",
+    "scenario_id": "S04",
+    "reason": "tool_retry_exhausted",
+    "failed_layer": "tool",
+    "root_cause": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/57-trace-failure-replay/root-cause.md"
+  },
+  "langsmith": {
+    "run_tree": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/57-trace-failure-replay/langsmith-run-tree.json",
+    "uploaded": false,
+    "note": "本地验证跳过了外部上传；生产环境需配置 LANGSMITH_API_KEY。"
+  },
+  "replay": {
+    "original_trace_id": "aab539fe52f5054b465127bdfe7d28e7",
+    "replay_trace_id": "fa35602ee54e33d8b71f5a42f1c63789",
+    "scenario_id": "R04",
+    "outcome": "answered_degraded",
+    "degraded": true,
+    "failed": false,
+    "recovered": true
+  },
+  "artifacts": {
+    "spans": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/57-trace-failure-replay/trace-spans.jsonl",
+    "logs": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/57-trace-failure-replay/agent-logs.jsonl",
+    "metrics": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/57-trace-failure-replay/trace-metrics.json",
+    "failure": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/57-trace-failure-replay/failure-trace.json",
+    "root_cause": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/57-trace-failure-replay/root-cause.md",
+    "replay_spans": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/57-trace-failure-replay/replay-spans.jsonl",
+    "replay_report": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/57-trace-failure-replay/replay-report.json"
+  }
+}

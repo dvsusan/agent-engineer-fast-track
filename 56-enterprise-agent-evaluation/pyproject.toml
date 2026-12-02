@@ -1,0 +1,6 @@
+[project]
+name = "datapilot-enterprise-agent-evaluation"
+version = "0.1.0"
+description = "Chapter 56 enterprise Agent regression evaluation with tools, trace, security, and rubric judging"
+requires-python = ">=3.15"
+dependencies = []

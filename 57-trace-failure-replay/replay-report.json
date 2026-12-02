@@ -1,0 +1,9 @@
+{
+  "original_trace_id": "aab539fe52f5054b465127bdfe7d28e7",
+  "replay_trace_id": "fa35602ee54e33d8b71f5a42f1c63789",
+  "scenario_id": "R04",
+  "outcome": "answered_degraded",
+  "degraded": true,
+  "failed": false,
+  "recovered": true
+}

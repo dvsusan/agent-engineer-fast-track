@@ -1,0 +1,69 @@
+{
+  "requests": 12,
+  "failed_requests": 2,
+  "degraded_requests": 5,
+  "outcomes": {
+    "answered": 5,
+    "answered_degraded": 2,
+    "answered_review": 1,
+    "blocked": 1,
+    "denied": 1,
+    "failed": 1,
+    "rate_limited": 1
+  },
+  "error_spans": 7,
+  "errors_by_component": {
+    "model": 4,
+    "tool": 3
+  },
+  "operations": {
+    "agent.request": {
+      "count": 12,
+      "p50_ms": 820.0,
+      "p95_ms": 1000.0,
+      "max_ms": 1000.0
+    },
+    "answer.compose": {
+      "count": 9,
+      "p50_ms": 20.0,
+      "p95_ms": 20.0,
+      "max_ms": 20.0
+    },
+    "cache.read": {
+      "count": 2,
+      "p50_ms": 20.0,
+      "p95_ms": 20.0,
+      "max_ms": 20.0
+    },
+    "model.deepseek.generate": {
+      "count": 9,
+      "p50_ms": 200.0,
+      "p95_ms": 300.0,
+      "max_ms": 300.0
+    },
+    "model.qwen.generate": {
+      "count": 2,
+      "p50_ms": 190.0,
+      "p95_ms": 260.0,
+      "max_ms": 260.0
+    },
+    "router.rate_limit": {
+      "count": 1,
+      "p50_ms": 20.0,
+      "p95_ms": 20.0,
+      "max_ms": 20.0
+    },
+    "security.scan": {
+      "count": 12,
+      "p50_ms": 30.0,
+      "p95_ms": 30.0,
+      "max_ms": 30.0
+    },
+    "tool.expense.lookup": {
+      "count": 10,
+      "p50_ms": 250.0,
+      "p95_ms": 300.0,
+      "max_ms": 300.0
+    }
+  }
+}

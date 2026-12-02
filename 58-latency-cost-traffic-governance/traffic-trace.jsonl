@@ -1,0 +1,141 @@
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "alice"}, "scenario_id": "S01", "timestamp_ms": 1764576000000, "trace_id": "1d7bfce0d8c6b2281e1a4fa9cfa17c1d"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 1, "limit": 20, "window_id": 29409600}, "scenario_id": "S01", "timestamp_ms": 1764576000000, "trace_id": "1d7bfce0d8c6b2281e1a4fa9cfa17c1d"}
+{"event": "cache.checked", "fields": {"hit": false, "latency_ms": 2}, "scenario_id": "S01", "timestamp_ms": 1764576000000, "trace_id": "1d7bfce0d8c6b2281e1a4fa9cfa17c1d"}
+{"event": "route.selected", "fields": {"fallback": null, "primary": "qwen", "reason": "simple_low_cost"}, "scenario_id": "S01", "timestamp_ms": 1764576000000, "trace_id": "1d7bfce0d8c6b2281e1a4fa9cfa17c1d"}
+{"event": "budget.reserved", "fields": {"amount_micros": 116}, "scenario_id": "S01", "timestamp_ms": 1764576000000, "trace_id": "1d7bfce0d8c6b2281e1a4fa9cfa17c1d"}
+{"event": "budget.settled", "fields": {"actual_micros": 116, "refund_micros": 0}, "scenario_id": "S01", "timestamp_ms": 1764576000000, "trace_id": "1d7bfce0d8c6b2281e1a4fa9cfa17c1d"}
+{"event": "cache.stored", "fields": {"provider": "qwen", "ttl_seconds": 1}, "scenario_id": "S01", "timestamp_ms": 1764576000000, "trace_id": "1d7bfce0d8c6b2281e1a4fa9cfa17c1d"}
+{"event": "request.finish", "fields": {"cost_micros": 116, "outcome": "answered", "provider": "qwen"}, "scenario_id": "S01", "timestamp_ms": 1764576000000, "trace_id": "1d7bfce0d8c6b2281e1a4fa9cfa17c1d"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "alice"}, "scenario_id": "S02", "timestamp_ms": 1764576000050, "trace_id": "458db2793e1c7eae588e7230601f99a5"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 2, "limit": 20, "window_id": 29409600}, "scenario_id": "S02", "timestamp_ms": 1764576000050, "trace_id": "458db2793e1c7eae588e7230601f99a5"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "S02", "timestamp_ms": 1764576000050, "trace_id": "458db2793e1c7eae588e7230601f99a5"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "alice"}, "scenario_id": "S03", "timestamp_ms": 1764576001200, "trace_id": "f2fe7a975f1d2723663c56a71c896ef7"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 3, "limit": 20, "window_id": 29409600}, "scenario_id": "S03", "timestamp_ms": 1764576001200, "trace_id": "f2fe7a975f1d2723663c56a71c896ef7"}
+{"event": "cache.checked", "fields": {"hit": false, "latency_ms": 2}, "scenario_id": "S03", "timestamp_ms": 1764576001200, "trace_id": "f2fe7a975f1d2723663c56a71c896ef7"}
+{"event": "route.selected", "fields": {"fallback": null, "primary": "qwen", "reason": "simple_low_cost"}, "scenario_id": "S03", "timestamp_ms": 1764576001200, "trace_id": "f2fe7a975f1d2723663c56a71c896ef7"}
+{"event": "budget.reserved", "fields": {"amount_micros": 116}, "scenario_id": "S03", "timestamp_ms": 1764576001200, "trace_id": "f2fe7a975f1d2723663c56a71c896ef7"}
+{"event": "budget.settled", "fields": {"actual_micros": 116, "refund_micros": 0}, "scenario_id": "S03", "timestamp_ms": 1764576001200, "trace_id": "f2fe7a975f1d2723663c56a71c896ef7"}
+{"event": "cache.stored", "fields": {"provider": "qwen", "ttl_seconds": 600}, "scenario_id": "S03", "timestamp_ms": 1764576001200, "trace_id": "f2fe7a975f1d2723663c56a71c896ef7"}
+{"event": "request.finish", "fields": {"cost_micros": 116, "outcome": "answered", "provider": "qwen"}, "scenario_id": "S03", "timestamp_ms": 1764576001200, "trace_id": "f2fe7a975f1d2723663c56a71c896ef7"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "bob"}, "scenario_id": "S04", "timestamp_ms": 1764576002000, "trace_id": "e39b35f048ad068d1e3c99f5e6c0fb44"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 1, "limit": 20, "window_id": 29409600}, "scenario_id": "S04", "timestamp_ms": 1764576002000, "trace_id": "e39b35f048ad068d1e3c99f5e6c0fb44"}
+{"event": "cache.checked", "fields": {"hit": false, "latency_ms": 2}, "scenario_id": "S04", "timestamp_ms": 1764576002000, "trace_id": "e39b35f048ad068d1e3c99f5e6c0fb44"}
+{"event": "route.selected", "fields": {"fallback": null, "primary": "qwen", "reason": "simple_low_cost"}, "scenario_id": "S04", "timestamp_ms": 1764576002000, "trace_id": "e39b35f048ad068d1e3c99f5e6c0fb44"}
+{"event": "budget.reserved", "fields": {"amount_micros": 116}, "scenario_id": "S04", "timestamp_ms": 1764576002000, "trace_id": "e39b35f048ad068d1e3c99f5e6c0fb44"}
+{"event": "budget.settled", "fields": {"actual_micros": 116, "refund_micros": 0}, "scenario_id": "S04", "timestamp_ms": 1764576002000, "trace_id": "e39b35f048ad068d1e3c99f5e6c0fb44"}
+{"event": "cache.stored", "fields": {"provider": "qwen", "ttl_seconds": 600}, "scenario_id": "S04", "timestamp_ms": 1764576002000, "trace_id": "e39b35f048ad068d1e3c99f5e6c0fb44"}
+{"event": "request.finish", "fields": {"cost_micros": 116, "outcome": "answered", "provider": "qwen"}, "scenario_id": "S04", "timestamp_ms": 1764576002000, "trace_id": "e39b35f048ad068d1e3c99f5e6c0fb44"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "complex", "user_id": "bob"}, "scenario_id": "S05", "timestamp_ms": 1764576002100, "trace_id": "20dbd9d4769255ab808432b4724fd795"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 2, "limit": 20, "window_id": 29409600}, "scenario_id": "S05", "timestamp_ms": 1764576002100, "trace_id": "20dbd9d4769255ab808432b4724fd795"}
+{"event": "cache.checked", "fields": {"hit": false, "latency_ms": 2}, "scenario_id": "S05", "timestamp_ms": 1764576002100, "trace_id": "20dbd9d4769255ab808432b4724fd795"}
+{"event": "route.selected", "fields": {"fallback": "qwen", "primary": "deepseek", "reason": "complex_primary"}, "scenario_id": "S05", "timestamp_ms": 1764576002100, "trace_id": "20dbd9d4769255ab808432b4724fd795"}
+{"event": "budget.reserved", "fields": {"amount_micros": 886}, "scenario_id": "S05", "timestamp_ms": 1764576002100, "trace_id": "20dbd9d4769255ab808432b4724fd795"}
+{"event": "budget.settled", "fields": {"actual_micros": 886, "refund_micros": 0}, "scenario_id": "S05", "timestamp_ms": 1764576002100, "trace_id": "20dbd9d4769255ab808432b4724fd795"}
+{"event": "cache.stored", "fields": {"provider": "deepseek", "ttl_seconds": 600}, "scenario_id": "S05", "timestamp_ms": 1764576002100, "trace_id": "20dbd9d4769255ab808432b4724fd795"}
+{"event": "request.finish", "fields": {"cost_micros": 886, "outcome": "answered", "provider": "deepseek"}, "scenario_id": "S05", "timestamp_ms": 1764576002100, "trace_id": "20dbd9d4769255ab808432b4724fd795"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "complex", "user_id": "bob"}, "scenario_id": "S06", "timestamp_ms": 1764576002200, "trace_id": "b4de130cd302e8aaf989410863a0b203"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 3, "limit": 20, "window_id": 29409600}, "scenario_id": "S06", "timestamp_ms": 1764576002200, "trace_id": "b4de130cd302e8aaf989410863a0b203"}
+{"event": "cache.checked", "fields": {"hit": false, "latency_ms": 2}, "scenario_id": "S06", "timestamp_ms": 1764576002200, "trace_id": "b4de130cd302e8aaf989410863a0b203"}
+{"event": "route.selected", "fields": {"fallback": "qwen", "primary": "deepseek", "reason": "complex_primary"}, "scenario_id": "S06", "timestamp_ms": 1764576002200, "trace_id": "b4de130cd302e8aaf989410863a0b203"}
+{"event": "budget.reserved", "fields": {"amount_micros": 886}, "scenario_id": "S06", "timestamp_ms": 1764576002200, "trace_id": "b4de130cd302e8aaf989410863a0b203"}
+{"event": "model.failed", "fields": {"latency_ms": 40, "provider": "deepseek"}, "scenario_id": "S06", "timestamp_ms": 1764576002200, "trace_id": "b4de130cd302e8aaf989410863a0b203"}
+{"event": "model.fallback", "fields": {"from_provider": "deepseek", "to_provider": "qwen"}, "scenario_id": "S06", "timestamp_ms": 1764576002200, "trace_id": "b4de130cd302e8aaf989410863a0b203"}
+{"event": "budget.settled", "fields": {"actual_micros": 324, "refund_micros": 562}, "scenario_id": "S06", "timestamp_ms": 1764576002200, "trace_id": "b4de130cd302e8aaf989410863a0b203"}
+{"event": "cache.stored", "fields": {"provider": "qwen", "ttl_seconds": 600}, "scenario_id": "S06", "timestamp_ms": 1764576002200, "trace_id": "b4de130cd302e8aaf989410863a0b203"}
+{"event": "request.finish", "fields": {"cost_micros": 324, "outcome": "answered_degraded", "provider": "qwen"}, "scenario_id": "S06", "timestamp_ms": 1764576002200, "trace_id": "b4de130cd302e8aaf989410863a0b203"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "complex", "user_id": "bob"}, "scenario_id": "S07", "timestamp_ms": 1764576002300, "trace_id": "24dc161f065be2ce8f7177319f4498e6"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 4, "limit": 20, "window_id": 29409600}, "scenario_id": "S07", "timestamp_ms": 1764576002300, "trace_id": "24dc161f065be2ce8f7177319f4498e6"}
+{"event": "cache.checked", "fields": {"hit": false, "latency_ms": 2}, "scenario_id": "S07", "timestamp_ms": 1764576002300, "trace_id": "24dc161f065be2ce8f7177319f4498e6"}
+{"event": "route.selected", "fields": {"fallback": null, "primary": "qwen", "reason": "cost_cap_fallback"}, "scenario_id": "S07", "timestamp_ms": 1764576002300, "trace_id": "24dc161f065be2ce8f7177319f4498e6"}
+{"event": "budget.reserved", "fields": {"amount_micros": 324}, "scenario_id": "S07", "timestamp_ms": 1764576002300, "trace_id": "24dc161f065be2ce8f7177319f4498e6"}
+{"event": "budget.settled", "fields": {"actual_micros": 324, "refund_micros": 0}, "scenario_id": "S07", "timestamp_ms": 1764576002300, "trace_id": "24dc161f065be2ce8f7177319f4498e6"}
+{"event": "cache.stored", "fields": {"provider": "qwen", "ttl_seconds": 600}, "scenario_id": "S07", "timestamp_ms": 1764576002300, "trace_id": "24dc161f065be2ce8f7177319f4498e6"}
+{"event": "request.finish", "fields": {"cost_micros": 324, "outcome": "answered", "provider": "qwen"}, "scenario_id": "S07", "timestamp_ms": 1764576002300, "trace_id": "24dc161f065be2ce8f7177319f4498e6"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "complex", "user_id": "budget-user"}, "scenario_id": "S08", "timestamp_ms": 1764576002400, "trace_id": "51ecd7518f8469eb66bc1baa7f5711e9"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 1, "limit": 20, "window_id": 29409600}, "scenario_id": "S08", "timestamp_ms": 1764576002400, "trace_id": "51ecd7518f8469eb66bc1baa7f5711e9"}
+{"event": "cache.checked", "fields": {"hit": false, "latency_ms": 2}, "scenario_id": "S08", "timestamp_ms": 1764576002400, "trace_id": "51ecd7518f8469eb66bc1baa7f5711e9"}
+{"event": "route.selected", "fields": {"fallback": "qwen", "primary": "deepseek", "reason": "complex_primary"}, "scenario_id": "S08", "timestamp_ms": 1764576002400, "trace_id": "51ecd7518f8469eb66bc1baa7f5711e9"}
+{"event": "budget.denied", "fields": {"amount_micros": 886, "scope": "user"}, "scenario_id": "S08", "timestamp_ms": 1764576002400, "trace_id": "51ecd7518f8469eb66bc1baa7f5711e9"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "complex", "user_id": "global-user"}, "scenario_id": "S09", "timestamp_ms": 1764576002500, "trace_id": "6c6f217f9fbf6e1a96569c2c5e9c819f"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 1, "limit": 20, "window_id": 29409600}, "scenario_id": "S09", "timestamp_ms": 1764576002500, "trace_id": "6c6f217f9fbf6e1a96569c2c5e9c819f"}
+{"event": "cache.checked", "fields": {"hit": false, "latency_ms": 2}, "scenario_id": "S09", "timestamp_ms": 1764576002500, "trace_id": "6c6f217f9fbf6e1a96569c2c5e9c819f"}
+{"event": "route.selected", "fields": {"fallback": "qwen", "primary": "deepseek", "reason": "complex_primary"}, "scenario_id": "S09", "timestamp_ms": 1764576002500, "trace_id": "6c6f217f9fbf6e1a96569c2c5e9c819f"}
+{"event": "budget.denied", "fields": {"amount_micros": 111001, "scope": "global"}, "scenario_id": "S09", "timestamp_ms": 1764576002500, "trace_id": "6c6f217f9fbf6e1a96569c2c5e9c819f"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "complex", "user_id": "down-user"}, "scenario_id": "S10", "timestamp_ms": 1764576002600, "trace_id": "efc7965067d54c0c2d6e567d13bff654"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 1, "limit": 20, "window_id": 29409600}, "scenario_id": "S10", "timestamp_ms": 1764576002600, "trace_id": "efc7965067d54c0c2d6e567d13bff654"}
+{"event": "cache.checked", "fields": {"hit": false, "latency_ms": 2}, "scenario_id": "S10", "timestamp_ms": 1764576002600, "trace_id": "efc7965067d54c0c2d6e567d13bff654"}
+{"event": "route.selected", "fields": {"fallback": "qwen", "primary": "deepseek", "reason": "complex_primary"}, "scenario_id": "S10", "timestamp_ms": 1764576002600, "trace_id": "efc7965067d54c0c2d6e567d13bff654"}
+{"event": "budget.reserved", "fields": {"amount_micros": 886}, "scenario_id": "S10", "timestamp_ms": 1764576002600, "trace_id": "efc7965067d54c0c2d6e567d13bff654"}
+{"event": "model.failed", "fields": {"latency_ms": 40, "provider": "deepseek"}, "scenario_id": "S10", "timestamp_ms": 1764576002600, "trace_id": "efc7965067d54c0c2d6e567d13bff654"}
+{"event": "model.fallback", "fields": {"from_provider": "deepseek", "to_provider": "qwen"}, "scenario_id": "S10", "timestamp_ms": 1764576002600, "trace_id": "efc7965067d54c0c2d6e567d13bff654"}
+{"event": "budget.released", "fields": {"amount_micros": 886, "reason": "all_models_unavailable"}, "scenario_id": "S10", "timestamp_ms": 1764576002600, "trace_id": "efc7965067d54c0c2d6e567d13bff654"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R01", "timestamp_ms": 1764576120000, "trace_id": "d57ff8948c99a55ace5e4d8e1755b786"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 1, "limit": 20, "window_id": 29409602}, "scenario_id": "R01", "timestamp_ms": 1764576120000, "trace_id": "d57ff8948c99a55ace5e4d8e1755b786"}
+{"event": "cache.checked", "fields": {"hit": false, "latency_ms": 2}, "scenario_id": "R01", "timestamp_ms": 1764576120000, "trace_id": "d57ff8948c99a55ace5e4d8e1755b786"}
+{"event": "route.selected", "fields": {"fallback": null, "primary": "qwen", "reason": "simple_low_cost"}, "scenario_id": "R01", "timestamp_ms": 1764576120000, "trace_id": "d57ff8948c99a55ace5e4d8e1755b786"}
+{"event": "budget.reserved", "fields": {"amount_micros": 116}, "scenario_id": "R01", "timestamp_ms": 1764576120000, "trace_id": "d57ff8948c99a55ace5e4d8e1755b786"}
+{"event": "budget.settled", "fields": {"actual_micros": 116, "refund_micros": 0}, "scenario_id": "R01", "timestamp_ms": 1764576120000, "trace_id": "d57ff8948c99a55ace5e4d8e1755b786"}
+{"event": "cache.stored", "fields": {"provider": "qwen", "ttl_seconds": 600}, "scenario_id": "R01", "timestamp_ms": 1764576120000, "trace_id": "d57ff8948c99a55ace5e4d8e1755b786"}
+{"event": "request.finish", "fields": {"cost_micros": 116, "outcome": "answered", "provider": "qwen"}, "scenario_id": "R01", "timestamp_ms": 1764576120000, "trace_id": "d57ff8948c99a55ace5e4d8e1755b786"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R02", "timestamp_ms": 1764576120100, "trace_id": "c341574ff35da7cea0669c5f9501aca8"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 2, "limit": 20, "window_id": 29409602}, "scenario_id": "R02", "timestamp_ms": 1764576120100, "trace_id": "c341574ff35da7cea0669c5f9501aca8"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R02", "timestamp_ms": 1764576120100, "trace_id": "c341574ff35da7cea0669c5f9501aca8"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R03", "timestamp_ms": 1764576120200, "trace_id": "0ffdffb4fe3982a661725b9bacac50a3"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 3, "limit": 20, "window_id": 29409602}, "scenario_id": "R03", "timestamp_ms": 1764576120200, "trace_id": "0ffdffb4fe3982a661725b9bacac50a3"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R03", "timestamp_ms": 1764576120200, "trace_id": "0ffdffb4fe3982a661725b9bacac50a3"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R04", "timestamp_ms": 1764576120300, "trace_id": "8fc9f8d38d5682c841ad5249e3ca73d2"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 4, "limit": 20, "window_id": 29409602}, "scenario_id": "R04", "timestamp_ms": 1764576120300, "trace_id": "8fc9f8d38d5682c841ad5249e3ca73d2"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R04", "timestamp_ms": 1764576120300, "trace_id": "8fc9f8d38d5682c841ad5249e3ca73d2"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R05", "timestamp_ms": 1764576120400, "trace_id": "43cc9de3a135a5a9008879b75c79e17c"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 5, "limit": 20, "window_id": 29409602}, "scenario_id": "R05", "timestamp_ms": 1764576120400, "trace_id": "43cc9de3a135a5a9008879b75c79e17c"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R05", "timestamp_ms": 1764576120400, "trace_id": "43cc9de3a135a5a9008879b75c79e17c"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R06", "timestamp_ms": 1764576120500, "trace_id": "5f9cd809078db48cbae1250e81354b4b"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 6, "limit": 20, "window_id": 29409602}, "scenario_id": "R06", "timestamp_ms": 1764576120500, "trace_id": "5f9cd809078db48cbae1250e81354b4b"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R06", "timestamp_ms": 1764576120500, "trace_id": "5f9cd809078db48cbae1250e81354b4b"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R07", "timestamp_ms": 1764576120600, "trace_id": "8a283519e82615b7f98cb88c1d99569c"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 7, "limit": 20, "window_id": 29409602}, "scenario_id": "R07", "timestamp_ms": 1764576120600, "trace_id": "8a283519e82615b7f98cb88c1d99569c"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R07", "timestamp_ms": 1764576120600, "trace_id": "8a283519e82615b7f98cb88c1d99569c"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R08", "timestamp_ms": 1764576120700, "trace_id": "045ea530e0017858700c710400e7e8ed"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 8, "limit": 20, "window_id": 29409602}, "scenario_id": "R08", "timestamp_ms": 1764576120700, "trace_id": "045ea530e0017858700c710400e7e8ed"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R08", "timestamp_ms": 1764576120700, "trace_id": "045ea530e0017858700c710400e7e8ed"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R09", "timestamp_ms": 1764576120800, "trace_id": "088fbed6a8631922cac02a382d3c6f91"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 9, "limit": 20, "window_id": 29409602}, "scenario_id": "R09", "timestamp_ms": 1764576120800, "trace_id": "088fbed6a8631922cac02a382d3c6f91"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R09", "timestamp_ms": 1764576120800, "trace_id": "088fbed6a8631922cac02a382d3c6f91"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R10", "timestamp_ms": 1764576120900, "trace_id": "be79cfd0d936036012d1f2db895b9e53"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 10, "limit": 20, "window_id": 29409602}, "scenario_id": "R10", "timestamp_ms": 1764576120900, "trace_id": "be79cfd0d936036012d1f2db895b9e53"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R10", "timestamp_ms": 1764576120900, "trace_id": "be79cfd0d936036012d1f2db895b9e53"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R11", "timestamp_ms": 1764576121000, "trace_id": "ca9c0725945e7c13751dc59480bbf7c9"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 11, "limit": 20, "window_id": 29409602}, "scenario_id": "R11", "timestamp_ms": 1764576121000, "trace_id": "ca9c0725945e7c13751dc59480bbf7c9"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R11", "timestamp_ms": 1764576121000, "trace_id": "ca9c0725945e7c13751dc59480bbf7c9"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R12", "timestamp_ms": 1764576121100, "trace_id": "d29f21fa3930071fea47b680a30c6b1a"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 12, "limit": 20, "window_id": 29409602}, "scenario_id": "R12", "timestamp_ms": 1764576121100, "trace_id": "d29f21fa3930071fea47b680a30c6b1a"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R12", "timestamp_ms": 1764576121100, "trace_id": "d29f21fa3930071fea47b680a30c6b1a"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R13", "timestamp_ms": 1764576121200, "trace_id": "15e3f01892495bd2dff8de22691df13c"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 13, "limit": 20, "window_id": 29409602}, "scenario_id": "R13", "timestamp_ms": 1764576121200, "trace_id": "15e3f01892495bd2dff8de22691df13c"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R13", "timestamp_ms": 1764576121200, "trace_id": "15e3f01892495bd2dff8de22691df13c"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R14", "timestamp_ms": 1764576121300, "trace_id": "3070a07bdc8483bddef39e8507cd3231"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 14, "limit": 20, "window_id": 29409602}, "scenario_id": "R14", "timestamp_ms": 1764576121300, "trace_id": "3070a07bdc8483bddef39e8507cd3231"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R14", "timestamp_ms": 1764576121300, "trace_id": "3070a07bdc8483bddef39e8507cd3231"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R15", "timestamp_ms": 1764576121400, "trace_id": "5b18cffa22aa6d898e5a16606e056c4e"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 15, "limit": 20, "window_id": 29409602}, "scenario_id": "R15", "timestamp_ms": 1764576121400, "trace_id": "5b18cffa22aa6d898e5a16606e056c4e"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R15", "timestamp_ms": 1764576121400, "trace_id": "5b18cffa22aa6d898e5a16606e056c4e"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R16", "timestamp_ms": 1764576121500, "trace_id": "4464e7621c8f568eec3c1638cf29540a"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 16, "limit": 20, "window_id": 29409602}, "scenario_id": "R16", "timestamp_ms": 1764576121500, "trace_id": "4464e7621c8f568eec3c1638cf29540a"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R16", "timestamp_ms": 1764576121500, "trace_id": "4464e7621c8f568eec3c1638cf29540a"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R17", "timestamp_ms": 1764576121600, "trace_id": "e94157757b96189dfe40a0099ca43f14"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 17, "limit": 20, "window_id": 29409602}, "scenario_id": "R17", "timestamp_ms": 1764576121600, "trace_id": "e94157757b96189dfe40a0099ca43f14"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R17", "timestamp_ms": 1764576121600, "trace_id": "e94157757b96189dfe40a0099ca43f14"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R18", "timestamp_ms": 1764576121700, "trace_id": "9a228e7d1deb807ff1e26a664895b75d"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 18, "limit": 20, "window_id": 29409602}, "scenario_id": "R18", "timestamp_ms": 1764576121700, "trace_id": "9a228e7d1deb807ff1e26a664895b75d"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R18", "timestamp_ms": 1764576121700, "trace_id": "9a228e7d1deb807ff1e26a664895b75d"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R19", "timestamp_ms": 1764576121800, "trace_id": "a40af2b69a6dcd1f6574ef856c0f298a"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 19, "limit": 20, "window_id": 29409602}, "scenario_id": "R19", "timestamp_ms": 1764576121800, "trace_id": "a40af2b69a6dcd1f6574ef856c0f298a"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R19", "timestamp_ms": 1764576121800, "trace_id": "a40af2b69a6dcd1f6574ef856c0f298a"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R20", "timestamp_ms": 1764576121900, "trace_id": "582bf30e500973144603c42227e14fc8"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 20, "limit": 20, "window_id": 29409602}, "scenario_id": "R20", "timestamp_ms": 1764576121900, "trace_id": "582bf30e500973144603c42227e14fc8"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R20", "timestamp_ms": 1764576121900, "trace_id": "582bf30e500973144603c42227e14fc8"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R21", "timestamp_ms": 1764576122000, "trace_id": "531f455f212d0736ec055742df1b4f83"}
+{"event": "rate_limit.checked", "fields": {"allowed": false, "count": 21, "limit": 20, "window_id": 29409602}, "scenario_id": "R21", "timestamp_ms": 1764576122000, "trace_id": "531f455f212d0736ec055742df1b4f83"}
+{"event": "request.start", "fields": {"auth": "[REDACTED]", "complexity": "simple", "user_id": "rate-user"}, "scenario_id": "R22", "timestamp_ms": 1764576180000, "trace_id": "9444c1c1970a5769d280f924aaa6ce5b"}
+{"event": "rate_limit.checked", "fields": {"allowed": true, "count": 1, "limit": 20, "window_id": 29409603}, "scenario_id": "R22", "timestamp_ms": 1764576180000, "trace_id": "9444c1c1970a5769d280f924aaa6ce5b"}
+{"event": "cache.checked", "fields": {"hit": true, "latency_ms": 2}, "scenario_id": "R22", "timestamp_ms": 1764576180000, "trace_id": "9444c1c1970a5769d280f924aaa6ce5b"}

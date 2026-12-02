@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-01T06:49:57+00:00",
+  "compose_command": [
+    "docker-compose"
+  ],
+  "docker_daemon": false,
+  "checks": {
+    "env_required_keys": true,
+    "env_passwords_are_template": true,
+    "env_no_real_secret": true,
+    "compose_services": true,
+    "compose_postgres_image": true,
+    "compose_redis_image": true,
+    "compose_healthchecks": true,
+    "compose_loopback_ports": true,
+    "compose_named_volumes": true,
+    "compose_init_mount": true,
+    "compose_redis_aof": true,
+    "compose_restart_policy": true,
+    "compose_password_interpolation": true,
+    "compose_no_secret_literal": true,
+    "sql_vector_extension": true,
+    "sql_documents_table": true,
+    "sql_vector_column": true,
+    "sql_hnsw_index": true,
+    "sql_audit_table": true,
+    "sql_migration_table": true,
+    "sql_idempotent_seed": true,
+    "sql_no_destructive": true,
+    "compose_config_rendered": true,
+    "all": true
+  },
+  "issues": [],
+  "summary": {
+    "services": [
+      "postgres",
+      "redis"
+    ],
+    "volumes": [
+      "pgdata",
+      "redisdata"
+    ],
+    "checks_total": 24,
+    "checks_passed": 24
+  },
+  "hashes": {
+    "compose_sha256": "e5e45320a43294930331683e8d0c0d577408c3ebc9d08da8c0dbc234c1d17543",
+    "sql_sha256": "6e91cd321707e0d1ac0508d8b1fd628d29b95fe95405e33382cc1db999083344"
+  },
+  "artifacts": {
+    "rendered_compose": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/59-persistence-containerization/compose-config.yaml",
+    "plan": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/59-persistence-containerization/stack-plan.md"
+  }
+}

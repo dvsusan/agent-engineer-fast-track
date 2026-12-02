@@ -1,0 +1,201 @@
+{
+  "trace_id": "aab539fe52f5054b465127bdfe7d28e7",
+  "scenario_id": "S04",
+  "root_status": "ERROR",
+  "root_description": "tool_timeout_cache_fallback",
+  "failed_layer": "tool",
+  "primary_error_span": {
+    "trace_id": "aab539fe52f5054b465127bdfe7d28e7",
+    "span_id": "f8da7833da6dac32",
+    "parent_span_id": "75fceddabf28a683",
+    "name": "tool.expense.lookup",
+    "component": "tool",
+    "start_time_ns": 1764576000620000000,
+    "end_time_ns": 1764576000920000000,
+    "duration_ms": 300.0,
+    "status": "ERROR",
+    "status_description": "tool_timeout",
+    "attributes": {
+      "component": "tool",
+      "tool.name": "expense.lookup",
+      "tool.attempt": 2,
+      "tool.timeout_ms": 300
+    },
+    "events": [
+      {
+        "name": "tool.timeout",
+        "timestamp_ns": 1764576000910000000,
+        "attributes": {
+          "attempt": 2
+        }
+      }
+    ]
+  },
+  "reason": "tool_retry_exhausted",
+  "timeline": [
+    {
+      "trace_id": "aab539fe52f5054b465127bdfe7d28e7",
+      "span_id": "75fceddabf28a683",
+      "parent_span_id": null,
+      "name": "agent.request",
+      "component": "agent",
+      "start_time_ns": 1764576000000000000,
+      "end_time_ns": 1764576001000000000,
+      "duration_ms": 1000.0,
+      "status": "ERROR",
+      "status_description": "tool_timeout_cache_fallback",
+      "attributes": {
+        "component": "agent",
+        "scenario.id": "S04",
+        "user.id": "alice",
+        "request.mode": "tool_cache_fallback",
+        "prompt.sha256": "e4ae8d528643dec3",
+        "request.outcome": "answered_degraded",
+        "request.degraded": true
+      },
+      "events": [
+        {
+          "name": "request.degraded",
+          "timestamp_ns": 1764576001000000000,
+          "attributes": {
+            "failure_kind": "tool_timeout_cache_fallback"
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "aab539fe52f5054b465127bdfe7d28e7",
+      "span_id": "ad0134a4c55ea29a",
+      "parent_span_id": "75fceddabf28a683",
+      "name": "security.scan",
+      "component": "security",
+      "start_time_ns": 1764576000010000000,
+      "end_time_ns": 1764576000040000000,
+      "duration_ms": 30.0,
+      "status": "UNSET",
+      "status_description": "",
+      "attributes": {
+        "component": "security",
+        "security.result": "allowed"
+      },
+      "events": []
+    },
+    {
+      "trace_id": "aab539fe52f5054b465127bdfe7d28e7",
+      "span_id": "367a933e04cd9615",
+      "parent_span_id": "75fceddabf28a683",
+      "name": "model.deepseek.generate",
+      "component": "model",
+      "start_time_ns": 1764576000050000000,
+      "end_time_ns": 1764576000250000000,
+      "duration_ms": 200.0,
+      "status": "OK",
+      "status_description": "",
+      "attributes": {
+        "component": "model",
+        "model.provider": "deepseek",
+        "model.name": "deepseek-chat",
+        "model.input_tokens": 480,
+        "model.output_tokens": 96,
+        "model.fallback": false
+      },
+      "events": []
+    },
+    {
+      "trace_id": "aab539fe52f5054b465127bdfe7d28e7",
+      "span_id": "70313761344139d0",
+      "parent_span_id": "75fceddabf28a683",
+      "name": "tool.expense.lookup",
+      "component": "tool",
+      "start_time_ns": 1764576000310000000,
+      "end_time_ns": 1764576000610000000,
+      "duration_ms": 300.0,
+      "status": "ERROR",
+      "status_description": "tool_timeout",
+      "attributes": {
+        "component": "tool",
+        "tool.name": "expense.lookup",
+        "tool.attempt": 1,
+        "tool.timeout_ms": 300
+      },
+      "events": [
+        {
+          "name": "tool.timeout",
+          "timestamp_ns": 1764576000600000000,
+          "attributes": {
+            "attempt": 1
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "aab539fe52f5054b465127bdfe7d28e7",
+      "span_id": "f8da7833da6dac32",
+      "parent_span_id": "75fceddabf28a683",
+      "name": "tool.expense.lookup",
+      "component": "tool",
+      "start_time_ns": 1764576000620000000,
+      "end_time_ns": 1764576000920000000,
+      "duration_ms": 300.0,
+      "status": "ERROR",
+      "status_description": "tool_timeout",
+      "attributes": {
+        "component": "tool",
+        "tool.name": "expense.lookup",
+        "tool.attempt": 2,
+        "tool.timeout_ms": 300
+      },
+      "events": [
+        {
+          "name": "tool.timeout",
+          "timestamp_ns": 1764576000910000000,
+          "attributes": {
+            "attempt": 2
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "aab539fe52f5054b465127bdfe7d28e7",
+      "span_id": "5d9a530aa2f431d6",
+      "parent_span_id": "75fceddabf28a683",
+      "name": "cache.read",
+      "component": "cache",
+      "start_time_ns": 1764576000930000000,
+      "end_time_ns": 1764576000950000000,
+      "duration_ms": 20.0,
+      "status": "OK",
+      "status_description": "",
+      "attributes": {
+        "component": "cache",
+        "cache.hit": true,
+        "cache.fallback": true,
+        "cache.ttl_seconds": 300
+      },
+      "events": []
+    },
+    {
+      "trace_id": "aab539fe52f5054b465127bdfe7d28e7",
+      "span_id": "b6560a09a6cb6f84",
+      "parent_span_id": "75fceddabf28a683",
+      "name": "answer.compose",
+      "component": "agent",
+      "start_time_ns": 1764576000970000000,
+      "end_time_ns": 1764576000990000000,
+      "duration_ms": 20.0,
+      "status": "OK",
+      "status_description": "",
+      "attributes": {
+        "component": "agent",
+        "answer.outcome": "answered_degraded",
+        "answer.citation_count": 1
+      },
+      "events": []
+    }
+  ],
+  "log_count": 8,
+  "model_ok": true,
+  "tool_failed": true,
+  "cache_used": true,
+  "recommendation": "降低费用工具超时并增加熔断；缓存降级必须标注数据时间和陈旧风险。"
+}

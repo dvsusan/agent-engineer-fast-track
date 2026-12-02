@@ -1,0 +1,15 @@
+{
+  "current_version": "2.1.0",
+  "previous_version": "",
+  "status": "blocked",
+  "traffic_percent": 100,
+  "candidate_version": "",
+  "history": [
+    {
+      "release_id": "R10",
+      "stage": "preflight",
+      "outcome": "blocked",
+      "detail": "stack_gate"
+    }
+  ]
+}

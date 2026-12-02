@@ -1,0 +1,9 @@
+[project]
+name = "datapilot-latency-cost-traffic-governance"
+version = "0.1.0"
+description = "Chapter 58 Redis cache, rate limiting, model routing, cost budgets, and performance dashboard"
+requires-python = ">=3.15"
+dependencies = [
+    "fakeredis[lua]>=2.31.0",
+    "redis>=6.4.0",
+]

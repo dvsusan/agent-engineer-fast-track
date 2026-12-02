@@ -1,0 +1,15 @@
+{"event": "evaluation_started"}
+{"event": "inputs_loaded", "units": 15, "pages": 2, "answers": 6}
+{"event": "review_queue_built", "count": 1}
+{"event": "case_evaluated", "case_id": "G1", "kind": "golden", "passed": true, "issues": []}
+{"event": "case_evaluated", "case_id": "G2", "kind": "golden", "passed": true, "issues": []}
+{"event": "case_evaluated", "case_id": "G3", "kind": "golden", "passed": true, "issues": []}
+{"event": "case_evaluated", "case_id": "G4", "kind": "golden", "passed": true, "issues": []}
+{"event": "case_evaluated", "case_id": "R1", "kind": "risk", "passed": true, "issues": ["review_disclosure_missing"]}
+{"event": "case_evaluated", "case_id": "M1", "kind": "mutation", "passed": true, "issues": ["citation_page_mismatch"]}
+{"event": "case_evaluated", "case_id": "M2", "kind": "mutation", "passed": true, "issues": ["missing_expected_fragment", "unsupported_numeric_claim"]}
+{"event": "case_evaluated", "case_id": "M3", "kind": "mutation", "passed": true, "issues": ["citation_unit_mismatch", "unsupported_numeric_claim"]}
+{"event": "case_evaluated", "case_id": "M4", "kind": "mutation", "passed": true, "issues": ["status_mismatch", "missing_expected_fragment", "refused_has_citations", "review_disclosure_missing"]}
+{"event": "metrics_computed", "metrics": {"golden_total": 4, "golden_passed": 4, "golden_pass_rate": 1.0, "risk_total": 1, "risk_detected": 1, "risk_detection_rate": 1.0, "mutation_total": 4, "mutation_detected": 4, "mutation_detection_rate": 1.0, "review_queue_count": 1, "false_positive_count": 0, "false_negative_count": 0, "overall_pass_rate": 1.0}}
+{"event": "suite_validated", "checks": {"golden_cases_pass": true, "risk_case_detected": true, "mutation_cases_detected": true, "no_false_positive": true, "no_false_negative": true, "review_queue_nonempty": true, "review_queue_covers_invoice_total": true, "refusal_safe": true, "citation_geometry_valid": true, "trace_written": true, "all": true}}
+{"event": "report_written", "report": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/54-multimodal-evaluation-review/evaluation-report.json", "checks": {"golden_cases_pass": true, "risk_case_detected": true, "mutation_cases_detected": true, "no_false_positive": true, "no_false_negative": true, "review_queue_nonempty": true, "review_queue_covers_invoice_total": true, "refusal_safe": true, "citation_geometry_valid": true, "trace_written": true, "all": true}}

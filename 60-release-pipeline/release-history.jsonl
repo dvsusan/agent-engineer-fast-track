@@ -1,0 +1,21 @@
+{"detail": "10% traffic", "outcome": "started", "release_id": "R01", "stage": "canary"}
+{"detail": "50% traffic", "outcome": "passed", "release_id": "R01", "stage": "promote_50"}
+{"detail": "100% traffic", "outcome": "passed", "release_id": "R01", "stage": "promote_100"}
+{"detail": "2.1.0", "outcome": "passed", "release_id": "R01", "stage": "released"}
+{"detail": "10% traffic", "outcome": "started", "release_id": "R02", "stage": "canary"}
+{"detail": "error_rate:0.065>0.020", "outcome": "passed", "release_id": "R02", "stage": "rollback"}
+{"detail": "10% traffic", "outcome": "started", "release_id": "R03", "stage": "canary"}
+{"detail": "p95_ms:1800>1200", "outcome": "passed", "release_id": "R03", "stage": "rollback"}
+{"detail": "10% traffic", "outcome": "started", "release_id": "R04", "stage": "canary"}
+{"detail": "cost_usd:0.0500>0.0100", "outcome": "passed", "release_id": "R04", "stage": "rollback"}
+{"detail": "secret_leak", "outcome": "blocked", "release_id": "R05", "stage": "preflight"}
+{"detail": "test_failed", "outcome": "blocked", "release_id": "R06", "stage": "preflight"}
+{"detail": "approval_missing", "outcome": "blocked", "release_id": "R07", "stage": "preflight"}
+{"detail": "10% traffic", "outcome": "started", "release_id": "R08", "stage": "canary"}
+{"detail": "error_rate:0.080>0.020", "outcome": "passed", "release_id": "R08", "stage": "rollback"}
+{"detail": "already rolled back", "outcome": "ignored", "release_id": "R08", "stage": "rollback_repeat"}
+{"detail": "10% traffic", "outcome": "started", "release_id": "R09", "stage": "canary"}
+{"detail": "50% traffic", "outcome": "passed", "release_id": "R09", "stage": "promote_50"}
+{"detail": "100% traffic", "outcome": "passed", "release_id": "R09", "stage": "promote_100"}
+{"detail": "2.2.1", "outcome": "passed", "release_id": "R09", "stage": "released"}
+{"detail": "stack_gate", "outcome": "blocked", "release_id": "R10", "stage": "preflight"}

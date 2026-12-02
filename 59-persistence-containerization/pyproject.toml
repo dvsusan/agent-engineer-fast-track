@@ -1,0 +1,10 @@
+[project]
+name = "datapilot-persistence-containerization"
+version = "0.1.0"
+description = "Chapter 59 PostgreSQL, pgvector, Redis, Compose, health checks, and persistence verification"
+requires-python = ">=3.15"
+dependencies = [
+    "psycopg[binary]>=3.2.0",
+    "PyYAML>=6.0.2",
+    "redis>=6.4.0",
+]

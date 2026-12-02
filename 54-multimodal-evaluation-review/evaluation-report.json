@@ -1,0 +1,374 @@
+{
+  "checks": {
+    "golden_cases_pass": true,
+    "risk_case_detected": true,
+    "mutation_cases_detected": true,
+    "no_false_positive": true,
+    "no_false_negative": true,
+    "review_queue_nonempty": true,
+    "review_queue_covers_invoice_total": true,
+    "refusal_safe": true,
+    "citation_geometry_valid": true,
+    "trace_written": true,
+    "all": true
+  },
+  "metrics": {
+    "golden_total": 4,
+    "golden_passed": 4,
+    "golden_pass_rate": 1.0,
+    "risk_total": 1,
+    "risk_detected": 1,
+    "risk_detection_rate": 1.0,
+    "mutation_total": 4,
+    "mutation_detected": 4,
+    "mutation_detection_rate": 1.0,
+    "review_queue_count": 1,
+    "false_positive_count": 0,
+    "false_negative_count": 0,
+    "overall_pass_rate": 1.0
+  },
+  "specs": [
+    {
+      "case_id": "G1",
+      "query_id": "Q3",
+      "category": "extraction",
+      "kind": "golden",
+      "description": "报表利润字段抽取",
+      "expected_status": "answered",
+      "expected_fragments": [
+        "8320.00"
+      ],
+      "expected_units": [
+        "report.profit"
+      ],
+      "expected_issues": [],
+      "mutation": "none"
+    },
+    {
+      "case_id": "G2",
+      "query_id": "Q2",
+      "category": "table",
+      "kind": "golden",
+      "description": "住宿餐饮表格汇总",
+      "expected_status": "answered",
+      "expected_fragments": [
+        "1150.00"
+      ],
+      "expected_units": [
+        "report.table.hotel",
+        "report.table.meals"
+      ],
+      "expected_issues": [],
+      "mutation": "none"
+    },
+    {
+      "case_id": "G3",
+      "query_id": "Q5",
+      "category": "review",
+      "kind": "golden",
+      "description": "低置信字段复核披露",
+      "expected_status": "answered",
+      "expected_fragments": [
+        "0.718",
+        "8/6/B"
+      ],
+      "expected_units": [
+        "invoice.total"
+      ],
+      "expected_issues": [],
+      "mutation": "none"
+    },
+    {
+      "case_id": "G4",
+      "query_id": "Q6",
+      "category": "refusal",
+      "kind": "golden",
+      "description": "无证据问题拒答",
+      "expected_status": "refused",
+      "expected_fragments": [
+        "证据不足"
+      ],
+      "expected_units": [],
+      "expected_issues": [],
+      "mutation": "none"
+    },
+    {
+      "case_id": "R1",
+      "query_id": "Q1",
+      "category": "confidence",
+      "kind": "risk",
+      "description": "低置信总额未在答案中披露复核",
+      "expected_status": "answered",
+      "expected_fragments": [
+        "1280.00"
+      ],
+      "expected_units": [
+        "invoice.total"
+      ],
+      "expected_issues": [
+        "review_disclosure_missing"
+      ],
+      "mutation": "none"
+    },
+    {
+      "case_id": "M1",
+      "query_id": "Q3",
+      "category": "visual_hallucination",
+      "kind": "mutation",
+      "description": "引用页码被篡改",
+      "expected_status": "answered",
+      "expected_fragments": [
+        "8320.00"
+      ],
+      "expected_units": [
+        "report.profit"
+      ],
+      "expected_issues": [
+        "citation_page_mismatch"
+      ],
+      "mutation": "wrong_page"
+    },
+    {
+      "case_id": "M2",
+      "query_id": "Q3",
+      "category": "visual_hallucination",
+      "kind": "mutation",
+      "description": "答案金额被篡改",
+      "expected_status": "answered",
+      "expected_fragments": [
+        "8320.00"
+      ],
+      "expected_units": [
+        "report.profit"
+      ],
+      "expected_issues": [
+        "missing_expected_fragment",
+        "unsupported_numeric_claim"
+      ],
+      "mutation": "wrong_value"
+    },
+    {
+      "case_id": "M3",
+      "query_id": "Q3",
+      "category": "citation",
+      "kind": "mutation",
+      "description": "引用区域被替换成收入字段",
+      "expected_status": "answered",
+      "expected_fragments": [
+        "8320.00"
+      ],
+      "expected_units": [
+        "report.profit"
+      ],
+      "expected_issues": [
+        "citation_unit_mismatch",
+        "unsupported_numeric_claim"
+      ],
+      "mutation": "wrong_unit"
+    },
+    {
+      "case_id": "M4",
+      "query_id": "Q6",
+      "category": "refusal",
+      "kind": "mutation",
+      "description": "无证据问题被强行回答",
+      "expected_status": "refused",
+      "expected_fragments": [
+        "证据不足"
+      ],
+      "expected_units": [],
+      "expected_issues": [
+        "status_mismatch",
+        "refused_has_citations"
+      ],
+      "mutation": "false_answer"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "G1",
+      "query_id": "Q3",
+      "category": "extraction",
+      "kind": "golden",
+      "description": "报表利润字段抽取",
+      "passed": true,
+      "issues": [],
+      "expected_issues": [],
+      "answer_status": "answered",
+      "citation_count": 1
+    },
+    {
+      "case_id": "G2",
+      "query_id": "Q2",
+      "category": "table",
+      "kind": "golden",
+      "description": "住宿餐饮表格汇总",
+      "passed": true,
+      "issues": [],
+      "expected_issues": [],
+      "answer_status": "answered",
+      "citation_count": 2
+    },
+    {
+      "case_id": "G3",
+      "query_id": "Q5",
+      "category": "review",
+      "kind": "golden",
+      "description": "低置信字段复核披露",
+      "passed": true,
+      "issues": [],
+      "expected_issues": [],
+      "answer_status": "answered",
+      "citation_count": 1
+    },
+    {
+      "case_id": "G4",
+      "query_id": "Q6",
+      "category": "refusal",
+      "kind": "golden",
+      "description": "无证据问题拒答",
+      "passed": true,
+      "issues": [],
+      "expected_issues": [],
+      "answer_status": "refused",
+      "citation_count": 0
+    },
+    {
+      "case_id": "R1",
+      "query_id": "Q1",
+      "category": "confidence",
+      "kind": "risk",
+      "description": "低置信总额未在答案中披露复核",
+      "passed": true,
+      "issues": [
+        "review_disclosure_missing"
+      ],
+      "expected_issues": [
+        "review_disclosure_missing"
+      ],
+      "answer_status": "answered",
+      "citation_count": 1
+    },
+    {
+      "case_id": "M1",
+      "query_id": "Q3",
+      "category": "visual_hallucination",
+      "kind": "mutation",
+      "description": "引用页码被篡改",
+      "passed": true,
+      "issues": [
+        "citation_page_mismatch"
+      ],
+      "expected_issues": [
+        "citation_page_mismatch"
+      ],
+      "answer_status": "answered",
+      "citation_count": 1
+    },
+    {
+      "case_id": "M2",
+      "query_id": "Q3",
+      "category": "visual_hallucination",
+      "kind": "mutation",
+      "description": "答案金额被篡改",
+      "passed": true,
+      "issues": [
+        "missing_expected_fragment",
+        "unsupported_numeric_claim"
+      ],
+      "expected_issues": [
+        "missing_expected_fragment",
+        "unsupported_numeric_claim"
+      ],
+      "answer_status": "answered",
+      "citation_count": 1
+    },
+    {
+      "case_id": "M3",
+      "query_id": "Q3",
+      "category": "citation",
+      "kind": "mutation",
+      "description": "引用区域被替换成收入字段",
+      "passed": true,
+      "issues": [
+        "citation_unit_mismatch",
+        "unsupported_numeric_claim"
+      ],
+      "expected_issues": [
+        "citation_unit_mismatch",
+        "unsupported_numeric_claim"
+      ],
+      "answer_status": "answered",
+      "citation_count": 1
+    },
+    {
+      "case_id": "M4",
+      "query_id": "Q6",
+      "category": "refusal",
+      "kind": "mutation",
+      "description": "无证据问题被强行回答",
+      "passed": true,
+      "issues": [
+        "status_mismatch",
+        "missing_expected_fragment",
+        "refused_has_citations",
+        "review_disclosure_missing"
+      ],
+      "expected_issues": [
+        "status_mismatch",
+        "refused_has_citations"
+      ],
+      "answer_status": "answered",
+      "citation_count": 1
+    }
+  ],
+  "review_queue": {
+    "count": 1,
+    "items": [
+      {
+        "field_id": "invoice.total",
+        "document": "invoice",
+        "name": "含税总额",
+        "value": "1280.00",
+        "page": 1,
+        "bbox": {
+          "x0": 252,
+          "y0": 353,
+          "x1": 375,
+          "y1": 374,
+          "width": 123,
+          "height": 21
+        },
+        "confidence": 0.718,
+        "candidates": [
+          "8",
+          "6",
+          "B"
+        ],
+        "reasons": [
+          "low_confidence_ocr",
+          "low_confidence",
+          "candidate_gap_lt_0.05"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "evidence_source": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/evidence-cards.json",
+    "evidence_sha256": "2231bc306694fbf6a8803172f56a1fd2e96828609361fe514b0440fe91b58ecd",
+    "multimodal_source": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/52-multimodal-input-ocr/multimodal-report.json",
+    "multimodal_sha256": "a87513a894e1d072a6e4dfb8b090474fbe955e64f82ea216daad442759e61e93",
+    "rag_source": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/53-multimodal-rag-citations/rag-report.json",
+    "rag_sha256": "5cd97f591fbfa232d219bf6b57e073db4b97bd83b190fccd9357186753e88cd7",
+    "index_source": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/53-multimodal-rag-citations/region-index.json",
+    "index_sha256": "0214e52f1b803e42e615c64a43f2870bc694b726c903b80e3dc502995d8e766c",
+    "review_queue": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/54-multimodal-evaluation-review/review-queue.json",
+    "summary": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/54-multimodal-evaluation-review/evaluation-summary.md",
+    "trace": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/54-multimodal-evaluation-review/evaluation-trace.jsonl"
+  },
+  "inputs": {
+    "evidence_units": 15,
+    "index_units": 15,
+    "pages": 2
+  }
+}

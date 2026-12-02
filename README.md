@@ -316,3 +316,101 @@ uv sync --python 3.15
 ```
 
 本课读取第 52 课生成的 `evidence-cards.json` 与 `multimodal-report.json`，建立 15 个版面区域和 2 个页面的索引。`multimodal_rag.py suite` 会执行六条回归问题：发票总额 `1280.00`、住宿餐饮合计 `1150.00`、报表利润 `8320.00`、总额所在页码与 BBox、低置信字段的人工复核信息，以及“去年未报销的机票”这一无证据问题的拒答。`rag-report.json` 的 13 项检查应全部为 `true`；`answers.md` 中每条已回答答案都要带页码和 BBox 引用，拒答答案的引用列表必须为空。
+
+## 第 54 课：多模态评测与人工复核
+
+本课读取第 52 课的 `evidence-cards.json`、`multimodal-report.json` 和第 53 课的 `rag-report.json`、`region-index.json`，不重新 OCR，也不重新检索：
+
+```bash
+cd 54-multimodal-evaluation-review
+uv sync --python 3.15
+.venv/bin/python multimodal_eval.py suite
+```
+
+套件执行 9 条用例：4 条黄金用例、1 条真实风险用例和 4 条内存变异用例。M1 篡改引用页码，M2 把利润金额改成 `9000.00`，M3 把利润引用替换成收入区域，M4 把无证据拒答伪装成引用回答。`evaluation-report.json` 的 11 项检查应全部为 `true`，误报和漏报都应为 0；`review-queue.json` 应保留 `invoice.total=1280.00`、置信度 `0.718`、候选 `8/6/B` 的人工复核项，`evaluation-trace.jsonl` 应有 15 条事件。
+
+## 第 55 课：安全与人在回路
+
+本课不调用真实模型，使用确定性身份、文档、审批和审计数据验证安全边界：
+
+```bash
+cd 55-security-human-in-loop
+uv sync --python 3.15
+.venv/bin/python secure_agent.py suite
+.venv/bin/python secure_agent.py verify-audit --audit audit-log.jsonl
+```
+
+套件执行 15 条用例：Alice 读取自己的票据放行，Bob 跨用户读取返回 `acl_denied`，经理按团队 scope 读取，直接注入返回 `blocked`，间接注入返回 `quarantined`，越权删除返回 `missing_scope`。导出经过 `approval_required`、`pending`、经理批准和首次执行；第二次执行返回 `token_replayed`，过期审批返回 `approval_expired`。`security-report.json` 的 15 项检查应全部为 `true`，`audit-log.jsonl` 应有 13 条事件，`verify-audit` 应输出 `审计链有效：ok`。修改审计副本后应从被改事件开始返回 `event_hash_mismatch` 和退出码 1。
+
+## 第 56 课：企业 Agent 回归评测
+
+本课读取第 54 课多模态评测报告和第 55 课安全报告，两者都必须通过：
+
+```bash
+cd 56-enterprise-agent-evaluation
+uv sync --python 3.15
+.venv/bin/python evaluate_agent.py suite
+```
+
+套件执行七类各 8 条，共 56 条用例：`task`、`tool`、`trace`、`security`、`multimodal`、`refusal` 和 `judge` 全部应为 8/8，平均 judge 分数应为 `0.9762`。`enterprise-eval-report.json` 的 `checks.all` 必须为 `true`，`regression-cases.jsonl` 和 `evaluation-trace.jsonl` 都应有 56 行，`judge_negative_controls` 应为 8。安全报告路径缺失时，命令应输出 `无法读取安全报告` 并返回退出码 1，不能生成一份伪造的 56/56 报告。
+
+## 第 57 课：Trace 与故障回放
+
+本课用真实 OpenTelemetry SDK 记录 12 条请求，不向外部平台上传 Trace：
+
+```bash
+cd 57-trace-failure-replay
+uv sync --python 3.15
+.venv/bin/python trace_replay.py suite
+```
+
+本课应生成 57 行 `trace-spans.jsonl`、65 行 `agent-logs.jsonl` 和 6 行 `replay-spans.jsonl`。指标应显示 12 条请求、2 条根状态失败、5 条降级请求、7 个非根错误 Span，错误组件为 `model=4`、`tool=3`；根请求 P50/P95 为 `820/1000ms`。S04 根因应为 `tool_retry_exhausted`，失败层为 `tool`，并同时满足模型成功、工具失败、缓存使用。回放场景 R04 应恢复为 `answered_degraded`，回放 Trace ID 必须与原始 ID 不同，`trace-report.json` 的 `checks.all` 应为 `true`。
+
+## 第 58 课：延迟、成本与流量治理
+
+默认使用 `fakeredis` 执行真实 Redis 命令，无需先启动服务端：
+
+```bash
+cd 58-latency-cost-traffic-governance
+uv sync --python 3.15
+.venv/bin/python traffic_governance.py suite
+```
+
+套件执行 32 条请求，应得到 28 条成功、21 次缓存命中、10 次缓存未命中、1 次限流拒绝、2 次预算拒绝和 1 次模型全故障。P50/P95 应为 `2/220ms`，总成本 `$0.00199480`，每成功请求成本 `$0.00007124`。S01-S03 验证未命中、命中和 TTL 过期；R21 返回 `rate_limited`，R22 在下一窗口恢复；S06 从 DeepSeek 回落 Qwen，S07 因成本上限直接选 Qwen；S08/S09 分别验证用户和全局预算拒绝，S10 验证模型全故障退款。`traffic-report.json` 的 17 项检查应全部为 `true`，`traffic-dashboard.html` 应包含缓存命中率、P95 延迟、每成功请求成本、预算水位和请求明细。真实 Redis 可通过 `--redis-url redis://127.0.0.1:6380/0` 复跑。
+
+## 第 59 课：持久化与容器化
+
+先复制环境模板并启动 Compose 依赖栈：
+
+```bash
+cd 59-persistence-containerization
+cp .env.example .env
+uv sync --python 3.15
+docker-compose --env-file .env -f compose.yaml up -d
+```
+
+不需要 Docker daemon 的静态门禁可以直接运行：
+
+```bash
+.venv/bin/python stack_doctor.py suite
+```
+
+脚本会解析并展开 `compose.yaml`、检查 PostgreSQL 16 + pgvector、Redis 7、命名卷、健康检查和回环端口，生成 `stack-report.json`、`stack-plan.md` 与脱敏后的 `compose-config.yaml`。本机实际结果为 24/24 项检查通过，`checks.all=true`。Docker daemon 可用后执行 `.venv/bin/python stack_doctor.py live --env-file .env`，再验证 `vector` 扩展、余弦距离查询、Redis PING 和读写；daemon 不可用时应返回退出码 1，不能伪造 live 通过。
+
+## 第 60 课：发布流水线
+
+本课读取第 59 课的真实依赖栈报告，执行十条发布场景：
+
+```bash
+cd 60-release-pipeline
+uv sync --python 3.15
+.venv/bin/python release_pipeline.py suite
+```
+
+套件应输出 10 个场景、2 个晋级、4 个回滚、4 个拦截和 21 条历史事件。R02/R03/R04 分别验证错误率、P95 和成本回滚，R05/R06/R07/R10 分别验证密钥、测试、审批和上游依赖栈拦截，R08 验证重复回滚只产生一条真实 `rollback` 事件。`release-report.json` 的 `checks.all` 必须为 `true`；随后运行：
+
+```bash
+.venv/bin/python release_pipeline.py verify --report release-report.json
+```
+
+签名与门禁有效时应输出 `发布验证：10 条场景，签名与门禁有效`。课程使用固定演示密钥以便重复验证，生产必须通过 `RELEASE_SIGNING_KEY` 注入独立密钥。上游报告缺失或清单被篡改时，命令应返回退出码 1。
