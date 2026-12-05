@@ -1,0 +1,6 @@
+[project]
+name = "datapilot-production-drill"
+version = "0.1.0"
+description = "Chapter 61 production drills, load test, security gates, incident review, and baseline verification"
+requires-python = ">=3.15"
+dependencies = []

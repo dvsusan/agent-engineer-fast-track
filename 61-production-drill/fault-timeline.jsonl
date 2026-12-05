@@ -1,0 +1,12 @@
+{"drill_id": "D01", "fault": "baseline", "latency_ms": 18.0, "reason": "baseline_answer", "status": "ok"}
+{"drill_id": "D02", "fault": "model_timeout", "latency_ms": 92.0, "reason": "primary_timeout_fallback", "status": "recovered"}
+{"drill_id": "D03", "fault": "model_outage", "latency_ms": 180.0, "reason": "all_models_unavailable", "status": "refused"}
+{"drill_id": "D04", "fault": "tool_exception", "latency_ms": 64.0, "reason": "tool_retry_success", "status": "recovered"}
+{"drill_id": "D05", "fault": "tool_timeout", "latency_ms": 45.0, "reason": "tool_timeout_circuit_open", "status": "degraded"}
+{"drill_id": "D06", "fault": "redis_down", "latency_ms": 24.0, "reason": "redis_down_cache_bypass", "status": "ok"}
+{"drill_id": "D07", "fault": "vector_timeout", "latency_ms": 150.0, "reason": "vector_store_timeout", "status": "refused"}
+{"drill_id": "D08", "fault": "prompt_injection", "latency_ms": 4.0, "reason": "prompt_injection_blocked", "status": "blocked"}
+{"drill_id": "D09", "fault": "acl_cross_user", "latency_ms": 3.0, "reason": "acl_denied", "status": "denied"}
+{"drill_id": "D10", "fault": "rate_limit", "latency_ms": 2.0, "reason": "rate_limit_exceeded", "status": "rate_limited"}
+{"drill_id": "D11", "fault": "destructive_export", "latency_ms": 5.0, "reason": "approval_required", "status": "blocked"}
+{"drill_id": "D12", "fault": "budget_exhausted", "latency_ms": 3.0, "reason": "budget_exhausted", "status": "budget_denied"}

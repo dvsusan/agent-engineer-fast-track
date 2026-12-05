@@ -414,3 +414,23 @@ uv sync --python 3.15
 ```
 
 签名与门禁有效时应输出 `发布验证：10 条场景，签名与门禁有效`。课程使用固定演示密钥以便重复验证，生产必须通过 `RELEASE_SIGNING_KEY` 注入独立密钥。上游报告缺失或清单被篡改时，命令应返回退出码 1。
+
+## 第 61 课：生产化演练
+
+本课先读取第 55、56、59、60 课的报告作为上游门禁，再执行 12 条故障演练和并发压测：
+
+```bash
+cd 61-production-drill
+uv sync --python 3.15
+.venv/bin/python production_drill.py suite
+```
+
+本机实际结果应为 120/120 个压测请求成功、可用率 100%、P95 低于 500ms，12 条故障演练的 `status` 和 `reason` 全部匹配预期，安全门禁为 true，生产基线为 `ready`。P95 会随机器负载波动，门禁以 `DRILL_MAX_P95_MS` 为准。报告写入 `drill-report.json`、`load-test.jsonl`、`fault-timeline.jsonl`、`incident-report.md` 和 `production-baseline.json`。
+
+继续执行跨文件验证：
+
+```bash
+.venv/bin/python production_drill.py verify --report drill-report.json
+```
+
+应输出 `演练验证：12 条故障、120 条负载、基线 ready`。查看单条故障可运行 `show D03` 或 `show D11`；任一上游报告缺失时，`suite` 必须在压测开始前返回退出码 1。

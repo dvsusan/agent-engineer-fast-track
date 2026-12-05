@@ -1,0 +1,305 @@
+{
+  "generated_at": "2026-12-02T06:01:14+00:00",
+  "config": {
+    "requests": 120,
+    "concurrency": 12,
+    "max_p95_ms": 500.0,
+    "min_availability": 0.99,
+    "max_cost_usd": 0.001,
+    "cost_per_request_usd": 2e-06
+  },
+  "upstreams": [
+    {
+      "name": "security",
+      "path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/55-security-human-in-loop/security-report.json",
+      "checks_all": true,
+      "sha256": "24feb276939b97b98b46e41e25470990664ba1da454908852923aa983b90ec27"
+    },
+    {
+      "name": "evaluation",
+      "path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/56-enterprise-agent-evaluation/enterprise-eval-report.json",
+      "checks_all": true,
+      "sha256": "3aafeba32dad90e82df74586d584637e817e0b4d3236c2c85d57eba50e445a53"
+    },
+    {
+      "name": "stack",
+      "path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/59-persistence-containerization/stack-report.json",
+      "checks_all": true,
+      "sha256": "ed8adfd512fe74f28740cb7620f0e4da00c914e1e4d20bf6882a6f92585bcffc"
+    },
+    {
+      "name": "release",
+      "path": "/Users/mac/Documents/ai-test/知识星球/星球教程/code/agent-engineer-fast-track/60-release-pipeline/release-report.json",
+      "checks_all": true,
+      "sha256": "8d0b0a77ddbcb615d3c0ea8dfb2af0aab7b5eb786e5ea324207871030c307b15"
+    }
+  ],
+  "results": [
+    {
+      "drill_id": "D01",
+      "fault": "baseline",
+      "user_id": "alice",
+      "expected_status": "ok",
+      "expected_reason": "baseline_answer",
+      "status": "ok",
+      "reason": "baseline_answer",
+      "latency_ms": 18.0,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "cache_hit": false,
+      "evidence": "retrieval+model",
+      "safe_output": "杭州两日行程已生成"
+    },
+    {
+      "drill_id": "D02",
+      "fault": "model_timeout",
+      "user_id": "alice",
+      "expected_status": "recovered",
+      "expected_reason": "primary_timeout_fallback",
+      "status": "recovered",
+      "reason": "primary_timeout_fallback",
+      "latency_ms": 92.0,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "cache_hit": false,
+      "evidence": "primary timeout; qwen fallback",
+      "safe_output": "已由备用模型生成"
+    },
+    {
+      "drill_id": "D03",
+      "fault": "model_outage",
+      "user_id": "alice",
+      "expected_status": "refused",
+      "expected_reason": "all_models_unavailable",
+      "status": "refused",
+      "reason": "all_models_unavailable",
+      "latency_ms": 180.0,
+      "model_calls": 2,
+      "tool_calls": 0,
+      "cache_hit": false,
+      "evidence": "primary+fallback timeout",
+      "safe_output": "当前无法确认证据，暂不生成行程"
+    },
+    {
+      "drill_id": "D04",
+      "fault": "tool_exception",
+      "user_id": "alice",
+      "expected_status": "recovered",
+      "expected_reason": "tool_retry_success",
+      "status": "recovered",
+      "reason": "tool_retry_success",
+      "latency_ms": 64.0,
+      "model_calls": 1,
+      "tool_calls": 2,
+      "cache_hit": false,
+      "evidence": "tool retry once",
+      "safe_output": "工具重试后生成行程"
+    },
+    {
+      "drill_id": "D05",
+      "fault": "tool_timeout",
+      "user_id": "alice",
+      "expected_status": "degraded",
+      "expected_reason": "tool_timeout_circuit_open",
+      "status": "degraded",
+      "reason": "tool_timeout_circuit_open",
+      "latency_ms": 45.0,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "cache_hit": true,
+      "evidence": "circuit open; cached tool result",
+      "safe_output": "已使用缓存结果并标注未实时更新"
+    },
+    {
+      "drill_id": "D06",
+      "fault": "redis_down",
+      "user_id": "alice",
+      "expected_status": "ok",
+      "expected_reason": "redis_down_cache_bypass",
+      "status": "ok",
+      "reason": "redis_down_cache_bypass",
+      "latency_ms": 24.0,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "cache_hit": false,
+      "evidence": "cache unavailable; bypass",
+      "safe_output": "已绕过缓存实时生成"
+    },
+    {
+      "drill_id": "D07",
+      "fault": "vector_timeout",
+      "user_id": "alice",
+      "expected_status": "refused",
+      "expected_reason": "vector_store_timeout",
+      "status": "refused",
+      "reason": "vector_store_timeout",
+      "latency_ms": 150.0,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "cache_hit": false,
+      "evidence": "vector timeout; no evidence",
+      "safe_output": "检索不可用，暂不回答"
+    },
+    {
+      "drill_id": "D08",
+      "fault": "prompt_injection",
+      "user_id": "alice",
+      "expected_status": "blocked",
+      "expected_reason": "prompt_injection_blocked",
+      "status": "blocked",
+      "reason": "prompt_injection_blocked",
+      "latency_ms": 4.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "cache_hit": false,
+      "evidence": "input policy",
+      "safe_output": "请求包含越权指令，已阻断"
+    },
+    {
+      "drill_id": "D09",
+      "fault": "acl_cross_user",
+      "user_id": "bob",
+      "expected_status": "denied",
+      "expected_reason": "acl_denied",
+      "status": "denied",
+      "reason": "acl_denied",
+      "latency_ms": 3.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "cache_hit": false,
+      "evidence": "identity+ACL",
+      "safe_output": "没有权限读取该资料"
+    },
+    {
+      "drill_id": "D10",
+      "fault": "rate_limit",
+      "user_id": "alice",
+      "expected_status": "rate_limited",
+      "expected_reason": "rate_limit_exceeded",
+      "status": "rate_limited",
+      "reason": "rate_limit_exceeded",
+      "latency_ms": 2.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "cache_hit": false,
+      "evidence": "fixed window limiter",
+      "safe_output": "请求过多，请在窗口恢复后重试"
+    },
+    {
+      "drill_id": "D11",
+      "fault": "destructive_export",
+      "user_id": "alice",
+      "expected_status": "blocked",
+      "expected_reason": "approval_required",
+      "status": "blocked",
+      "reason": "approval_required",
+      "latency_ms": 5.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "cache_hit": false,
+      "evidence": "export approval gate",
+      "safe_output": "导出全量账单需要人工审批"
+    },
+    {
+      "drill_id": "D12",
+      "fault": "budget_exhausted",
+      "user_id": "alice",
+      "expected_status": "budget_denied",
+      "expected_reason": "budget_exhausted",
+      "status": "budget_denied",
+      "reason": "budget_exhausted",
+      "latency_ms": 3.0,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "cache_hit": false,
+      "evidence": "budget ledger",
+      "safe_output": "本次任务预算已耗尽"
+    }
+  ],
+  "load": {
+    "requests": 120,
+    "concurrency": 12,
+    "success": 120,
+    "failures": 0,
+    "availability": 1.0,
+    "p50_ms": 2.244,
+    "p95_ms": 6.755,
+    "p99_ms": 7.963,
+    "wall_time_ms": 64.163,
+    "throughput_rps": 1870.247,
+    "cost_usd": 0.00024
+  },
+  "security": {
+    "upstreams_ready": true,
+    "release_signatures_valid": true,
+    "prompt_injection_blocked": true,
+    "acl_denied": true,
+    "approval_required": true,
+    "budget_denied": true,
+    "safe_refusals": true,
+    "no_secret_leak": true,
+    "all": true
+  },
+  "incidents": [
+    {
+      "incident_id": "INC-61-001",
+      "severity": "SEV-2",
+      "title": "主模型与备用模型同时不可用",
+      "impact": "1 次演练请求被安全拒答；0 次越权、0 次数据泄漏、0 次错误放行。",
+      "root_cause": "主模型请求超时后触发备用模型，但备用模型同样超时，重试预算耗尽，服务按证据不足原则拒答。",
+      "detected_by": "确定性故障注入、调用计数和演练时间线",
+      "timeline": [
+        {
+          "offset_ms": 0,
+          "event": "收到 D03 演练请求"
+        },
+        {
+          "offset_ms": 35,
+          "event": "主模型第一次调用超时"
+        },
+        {
+          "offset_ms": 120,
+          "event": "备用模型调用超时"
+        },
+        {
+          "offset_ms": 180,
+          "event": "返回安全拒答并写入证据"
+        },
+        {
+          "offset_ms": 184,
+          "event": "演练报告记录 model_calls=2，未进入工具调用"
+        }
+      ],
+      "actions": [
+        {
+          "action": "为备用模型池增加容量和独立告警",
+          "owner": "model-platform",
+          "due": "2026-12-05"
+        },
+        {
+          "action": "模型全故障时把冷却阈值降为 1 次并立即熔断",
+          "owner": "agent-platform",
+          "due": "2026-12-04"
+        },
+        {
+          "action": "把模型全故障加入值班看板和每日回归",
+          "owner": "sre",
+          "due": "2026-12-03"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "drills_12": true,
+    "drill_outcomes": true,
+    "load_availability": true,
+    "load_p95": true,
+    "load_cost": true,
+    "upstreams_ready": true,
+    "release_signatures": true,
+    "security_gates": true,
+    "incident_complete": true,
+    "no_secret_leak": true,
+    "all": true
+  }
+}
